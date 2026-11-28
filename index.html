@@ -159,7 +159,7 @@
 <body>
   <div class="bg-layer"></div>
   <div class="crt-overlay"></div>
-  <video id="media-player" src="song.mp4" playsinline preload="auto" crossorigin="anonymous" style="display:none;"></video>
+  <video id="media-player" playsinline preload="metadata" crossorigin="anonymous" style="display:none;"></video>
 
   <main class="terminal-wrapper" id="terminal-box">
     <header class="terminal-header">
@@ -251,28 +251,83 @@
       el.href = "mailto:" + addr;
     })();
 
-    // Playlist & GitHub /music/ Auto-Discovery
-    let playlist = [{ name: "song.mp4", url: "song.mp4" }];
+    // Playlist & GitHub /music/ Auto-Discovery (Most Recent Upload First)
+    let playlist = [
+      { name: "midnight_manifesto_6.mp4", url: "music/midnight_manifesto_6.mp4", uploadedAt: 2 },
+      { name: "midnight_manifesto_4.mp4", url: "music/midnight_manifesto_4.mp4", uploadedAt: 1 }
+    ];
     let currentTrackIndex = -1;
+    let musicLoadPromise = null;
 
-    async function loadMusicFolder() {
-      let user = ENCODED_GH_USER ? atob(ENCODED_GH_USER) : "";
-      let repo = ENCODED_GH_REPO ? atob(ENCODED_GH_REPO) : "";
-      if (!user && window.location.hostname.endsWith(".github.io")) {
-        user = window.location.hostname.split(".")[0];
-      }
-      if (!user || !repo) return;
-      try {
-        const res = await fetch("https://api.github.com/repos/" + user + "/" + repo + "/contents/music");
-        if (!res.ok) return;
-        const files = await res.json();
-        if (Array.isArray(files)) {
-          const tracks = files
-            .filter(f => f.type === "file" && /\.(mp4|mp3|wav|ogg|webm|m4a)$/i.test(f.name))
-            .map(f => ({ name: f.name, url: "music/" + encodeURIComponent(f.name) }));
-          if (tracks.length > 0) playlist = tracks;
+    async function loadMusicFolder(forceRefresh = false) {
+      if (musicLoadPromise && !forceRefresh) return musicLoadPromise;
+      musicLoadPromise = (async () => {
+        let user = ENCODED_GH_USER ? atob(ENCODED_GH_USER) : "";
+        let repo = ENCODED_GH_REPO ? atob(ENCODED_GH_REPO) : "";
+        if (!user && window.location.hostname.endsWith(".github.io")) {
+          user = window.location.hostname.split(".")[0];
         }
-      } catch (e) {}
+        if (!user || !repo) return;
+        try {
+          const res = await fetch("https://api.github.com/repos/" + user + "/" + repo + "/contents/music");
+          if (!res.ok) {
+            try {
+              const saved = JSON.parse(localStorage.getItem("mm_music_playlist_v1") || "null");
+              if (Array.isArray(saved) && saved.length > 0) playlist = saved;
+            } catch (e) {}
+            if (currentTrackIndex === -1 && mediaPlayer.paused && playlist[0]) mediaPlayer.src = playlist[0].url;
+            return;
+          }
+          const files = await res.json();
+          if (!Array.isArray(files)) return;
+          const mediaFiles = files.filter(f => f.type === "file" && /\.(mp4|mp3|wav|ogg|webm|m4a)$/i.test(f.name));
+          if (mediaFiles.length === 0) return;
+
+          let tsCache = {};
+          try { tsCache = JSON.parse(localStorage.getItem("mm_music_ts_v1") || "{}") || {}; } catch (e) {}
+          let cacheDirty = false;
+
+          const tracks = await Promise.all(mediaFiles.map(async (f) => {
+            const cacheKey = f.sha || f.name;
+            let uploadedAt = typeof tsCache[cacheKey] === "number" ? tsCache[cacheKey] : 0;
+            if (!uploadedAt && mediaFiles.length <= 25) {
+              try {
+                const cRes = await fetch("https://api.github.com/repos/" + user + "/" + repo + "/commits?path=" + encodeURIComponent("music/" + f.name) + "&per_page=1");
+                if (cRes.ok) {
+                  const cJson = await cRes.json();
+                  const cObj = Array.isArray(cJson) && cJson[0] && cJson[0].commit;
+                  const iso = cObj && ((cObj.committer && cObj.committer.date) || (cObj.author && cObj.author.date));
+                  if (iso) {
+                    uploadedAt = Date.parse(iso) || 0;
+                    if (uploadedAt > 0) { tsCache[cacheKey] = uploadedAt; cacheDirty = true; }
+                  }
+                }
+              } catch (e) {}
+            }
+            return {
+              name: f.name,
+              url: "music/" + encodeURIComponent(f.name),
+              uploadedAt: uploadedAt
+            };
+          }));
+
+          if (cacheDirty) {
+            try { localStorage.setItem("mm_music_ts_v1", JSON.stringify(tsCache)); } catch (e) {}
+          }
+
+          tracks.sort((a, b) => {
+            if (b.uploadedAt !== a.uploadedAt) return b.uploadedAt - a.uploadedAt;
+            return b.name.localeCompare(a.name, undefined, { numeric: true, sensitivity: "base" });
+          });
+
+          playlist = tracks;
+          try { localStorage.setItem("mm_music_playlist_v1", JSON.stringify(tracks)); } catch (e) {}
+          if (currentTrackIndex === -1 && mediaPlayer.paused && playlist[0]) {
+            mediaPlayer.src = playlist[0].url;
+          }
+        } catch (e) {}
+      })();
+      return musicLoadPromise;
     }
     loadMusicFolder();
 
@@ -290,18 +345,24 @@
       });
     }
 
-    function playRandomTrack() {
+    function playNextTrack(forceAdvance = false) {
       if (playlist.length === 0) return;
-      let idx = Math.floor(Math.random() * playlist.length);
-      if (playlist.length > 1 && idx === currentTrackIndex) {
-        idx = (idx + 1) % playlist.length;
+      if (!forceAdvance && currentTrackIndex >= 0 && mediaPlayer.paused && !mediaPlayer.ended && mediaPlayer.currentTime > 0) {
+        initVis();
+        mediaPlayer.play().then(() => {
+          printLine('>> RESUMING TRANSMISSION: "' + formatTitle(playlist[currentTrackIndex].name) + '" [SIGNAL ACTIVE] &#128266;', "line system");
+        }).catch((err) => {
+          printLine(">> AUDIO ERROR: " + err.message, "line");
+        });
+        return;
       }
+      const idx = (currentTrackIndex < 0) ? 0 : ((currentTrackIndex + 1) % playlist.length);
       currentTrackIndex = idx;
       playTrack(playlist[idx]);
     }
 
     mediaPlayer.addEventListener("ended", () => {
-      playRandomTrack();
+      playNextTrack(true);
     });
 
     // Web Audio CRT Telemetry & Visualizer Engine
@@ -443,7 +504,7 @@
       printLine("midnighter@manifesto:~$ " + raw, "line dim");
       if (cmd === "play song" || cmd === "play" || cmd === "next" || cmd === "1") {
         await loadMusicFolder();
-        playRandomTrack();
+        playNextTrack(cmd === "next");
       } else if (cmd === "ls /music" || cmd === "ls music" || cmd === "ls" || cmd === "dir") {
         await loadMusicFolder();
         let out = ">> DIRECTORY LISTING OF /music/ (" + playlist.length + " TRACKS FOUND):<br/>";
