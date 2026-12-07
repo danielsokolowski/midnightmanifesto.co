@@ -454,7 +454,7 @@ body.theme-light #forensicPdf { background: #ffffff; border-top-color: rgba(147,
 body.public-static #btnRescan, body.public-static #evUploadBtnWrap, body.public-static #btnPickGlobe, body.public-static #btnEditLoc, body.public-static #btnActiveMeta, body.public-static .ev-info-btn, body.public-static .bm-del, body.public-static #btnCrewSync, body.public-static #ghKeyModal { display: none !important; }
 
 /* --- Mobile & Dynamic Canvas Centering Polish v3 --- */
-.cmd-header { position: sticky; top: -14px; z-index: 12; background: rgba(14, 11, 26, 0.96); padding-top: 4px; margin-top: -4px; backdrop-filter: blur(10px); }
+.cmd-header { position: static; background: transparent; padding-top: 0; margin-top: 0; backdrop-filter: none; }
 #btnCloseDrawer { min-width: 32px; min-height: 30px; font-weight: 800; border-color: rgba(168, 85, 247, 0.45); }
 @media (max-width: 900px) {
   .topbar { top: 6px; left: 6px; right: 6px; padding: 7px 9px; gap: 6px; }
@@ -477,3 +477,23 @@ body.public-static #btnRescan, body.public-static #evUploadBtnWrap, body.public-
   body:not(.vp-fullscreen) .cmd-drawer { top: auto !important; left: 6px !important; right: 6px !important; bottom: 6px !important; width: auto !important; height: 58vh !important; z-index: 25; padding: 11px 12px; border-top: 1.5px solid rgba(34, 211, 238, 0.55); box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.72); }
   body:not(.vp-fullscreen) .viewport-wrap { height: 210px !important; min-height: 185px !important; }
 }
+
+/* --- Light Skin Fix: Drawer Header & Discord Cards (Desktop + Mobile) --- */
+body.theme-light .cmd-header { background: transparent !important; border-bottom-color: rgba(148, 163, 184, 0.35) !important; color: #0f172a !important; }
+body.theme-light #dTitle { color: #0f172a !important; }
+body.theme-light #dRegion, body.theme-light #dRegion a { color: #0e7490 !important; }
+body.theme-light #btnCloseDrawer { background: #f1f5f9 !important; color: #0f172a !important; border-color: rgba(147, 51, 234, 0.42) !important; }
+body.theme-light #btnCloseDrawer:hover { background: #e2e8f0 !important; border-color: #9333ea !important; }
+body.theme-light #discordTopLinkBar { background: #f8fafc !important; border-color: rgba(99, 102, 241, 0.38) !important; box-shadow: 0 2px 10px rgba(88, 101, 242, 0.08) !important; color: #0f172a !important; }
+body.theme-light #dlpBadge { background: rgba(88, 101, 242, 0.14) !important; border-color: rgba(79, 70, 229, 0.45) !important; color: #3730a3 !important; }
+body.theme-light #dlpAuthor { color: #0e7490 !important; }
+body.theme-light #dlpMeta { color: #475569 !important; }
+body.theme-light #dlpBody { background: #ffffff !important; color: #1e293b !important; border: 1px solid rgba(148, 163, 184, 0.28) !important; border-left: 3px solid #6366f1 !important; }
+body.theme-light #btnOpenDiscordThread, body.theme-light #btnLegacyBottomDiscordThread { background: rgba(88, 101, 242, 0.14) !important; border-color: #6366f1 !important; color: #3730a3 !important; box-shadow: none !important; }
+body.theme-light #btnOpenDiscordThread:hover, body.theme-light #btnLegacyBottomDiscordThread:hover { background: rgba(88, 101, 242, 0.24) !important; color: #1e1b4b !important; }
+body.theme-light #btnOpenDiscordChannel { color: #4338ca !important; }
+body.theme-light #discordCtaBanner { background: #f8fafc !important; border-color: rgba(99, 102, 241, 0.42) !important; box-shadow: 0 4px 14px rgba(88, 101, 242, 0.1) !important; color: #0f172a !important; }
+body.theme-light #discordCtaBanner span, body.theme-light #discordCtaBanner div, body.theme-light #discordCtaBanner b { color: #0f172a !important; }
+body.theme-light #discordCtaBanner code { background: #e2e8f0; color: #3730a3; padding: 1px 5px; border-radius: 4px; }
+body.theme-light #btnJumpDiscordSighting { background: rgba(88, 101, 242, 0.15) !important; border-color: #6366f1 !important; color: #3730a3 !important; box-shadow: none !important; }
+body.theme-light #btnJoinDiscordInvite { background: #ffffff !important; border-color: rgba(100, 116, 139, 0.42) !important; color: #334155 !important; }
