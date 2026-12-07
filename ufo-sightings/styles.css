@@ -449,12 +449,6 @@ body.theme-light #forensicPdf { background: #ffffff; border-top-color: rgba(147,
   .cmd-drawer { top: 6px !important; left: 6px !important; right: 6px !important; bottom: 6px !important; width: auto !important; height: auto !important; z-index: 25; }
 }
 
-.companion-reticle { position: fixed; z-index: 6; transform: translate(-50%, -50%); pointer-events: auto; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; user-select: none; transition: opacity 0.2s; }
-.companion-ring { width: 58px; height: 58px; border-radius: 50%; border: 1.5px dashed rgba(56,189,248,0.78); box-shadow: 0 0 18px rgba(56,189,248,0.35), inset 0 0 12px rgba(168,85,247,0.28); transition: transform 0.18s, border-color 0.18s; }
-.companion-reticle:hover .companion-ring { transform: scale(1.14); border-color: #facc15; box-shadow: 0 0 24px rgba(250,204,21,0.55); }
-.companion-lbl { font-size: 10px; font-family: Consolas, monospace; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: rgba(7,6,13,0.86); border: 1px solid rgba(56,189,248,0.55); color: #e0f2fe; white-space: nowrap; text-shadow: 0 1px 3px #000; }
-.companion-reticle:hover .companion-lbl { border-color: #facc15; color: #fef08a; }
-body.vp-fullscreen .companion-reticle { display: none !important; }
 
 /* Public Static GitHub Pages Mode */
 body.public-static #btnRescan, body.public-static #evUploadBtnWrap, body.public-static #btnPickGlobe, body.public-static #btnEditLoc, body.public-static #btnActiveMeta, body.public-static .ev-info-btn, body.public-static .bm-del, body.public-static #btnCrewSync, body.public-static #ghKeyModal { display: none !important; }
