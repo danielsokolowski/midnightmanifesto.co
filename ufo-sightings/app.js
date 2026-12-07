@@ -372,9 +372,7 @@ const oMMCC = {
       }
 
       oMMCC.oUI.fRenderAll();
-      if (bPickFirst && oMMCC.oSightings.aAll.length && !oMMCC.oSightings.oSelected) {
-        oMMCC.oSightings.fSelect(oMMCC.oSightings.aAll[0], false);
-      }
+      /* Drawer stays hidden by default on boot; sync globe center immediately */ oMMCC.oGlobe.fSyncViewOffset();
     },
 
     faSaveLocation: async function(oLocPayload) {
@@ -399,7 +397,7 @@ const oMMCC = {
       oMMCC.oState.sActiveFileUrl = '';
       d.elAudio.pause();
       d.elAudioDeck.classList.add('hidden');
-      d.elDrawer.classList.remove('hidden');
+      d.elDrawer.classList.remove('hidden'); document.body.classList.add('drawer-open');
 
       d.elCategory.textContent = oItem.category + (oItem.waveId ? (' • ' + oItem.waveId) : '');
       d.elTitle.textContent = oItem.title;
@@ -459,7 +457,7 @@ const oMMCC = {
         oMMCC.oViewport.fUpdateHud();
       }
 
-      oMMCC.oUI.fRenderAll(); /*SELECT_SYNC_OFFSET*/ oMMCC.oGlobe.fSyncViewOffset();
+      oMMCC.oUI.fRenderAll(); /*SELECT_SYNC_OFFSET*/ oMMCC.oGlobe.fSyncViewOffset(); requestAnimationFrame(oMMCC.oGlobe.fSyncViewOffset);
       if (bFlyTo && oItem.hasCoords !== false) {
         oMMCC.oGlobe.fFlyTo(oItem.lat, oItem.lng, 1.35);
       }
@@ -700,6 +698,8 @@ const oMMCC = {
       oMMCC.oGlobe.oWorld.arcsData(oMMCC.oWaves.fBuildCorridorArcs(aPlotted));
     },
 
+    oViewportBox: null,
+
     fSyncViewOffset: function() {
       const oW = oMMCC.oGlobe.oWorld;
       if (!oW || typeof oW.camera !== 'function') return;
@@ -707,24 +707,59 @@ const oMMCC = {
       if (!oCam || typeof oCam.setViewOffset !== 'function') return;
       const nW = window.innerWidth || 1280;
       const nH = window.innerHeight || 720;
+      const elDrawer = oMMCC.oDom.elDrawer;
+      const bDrawerOpen = Boolean(elDrawer && !elDrawer.classList.contains('hidden'));
+      if (document.body) document.body.classList.toggle('drawer-open', bDrawerOpen);
       if (oMMCC.oState.bViewportFullscreen) {
+        oCam.zoom = 1;
         if (typeof oCam.clearViewOffset === 'function') oCam.clearViewOffset();
+        else oCam.updateProjectionMatrix();
         return;
       }
       const elTop = document.querySelector('.topbar');
       const elRail = document.querySelector('.left-rail');
-      const elDrawer = oMMCC.oDom.elDrawer;
-
-      const nLeftEdge = elRail ? elRail.getBoundingClientRect().right : 0;
-      const bDrawerOpen = elDrawer && !elDrawer.classList.contains('hidden');
-      const nRightEdge = bDrawerOpen ? elDrawer.getBoundingClientRect().left : nW;
-      const nTopEdge = elTop ? elTop.getBoundingClientRect().bottom : 0;
-
-      const nBoxW = Math.max(180, nRightEdge - nLeftEdge);
-      const nBoxH = Math.max(180, nH - nTopEdge);
+      let nLeftEdge = 0, nRightEdge = nW, nTopEdge = 0, nBottomEdge = nH;
+      if (elTop) {
+        const sTopDisp = window.getComputedStyle(elTop).display;
+        if (sTopDisp !== 'none') {
+          const rTop = elTop.getBoundingClientRect();
+          if (rTop.height > 0 && rTop.bottom > 0 && rTop.top < nH * 0.45) nTopEdge = Math.max(0, rTop.bottom);
+        }
+      }
+      if (elRail) {
+        const sRailDisp = window.getComputedStyle(elRail).display;
+        if (sRailDisp !== 'none') {
+          const rRail = elRail.getBoundingClientRect();
+          if (rRail.width > 0 && rRail.height > 0) {
+            const bBottomDocked = (rRail.width >= nW * 0.65) || (rRail.top > nH * 0.45);
+            if (bBottomDocked) {
+              if (!bDrawerOpen) nBottomEdge = Math.min(nBottomEdge, rRail.top);
+            } else {
+              nLeftEdge = Math.max(nLeftEdge, rRail.right);
+            }
+          }
+        }
+      }
+      if (bDrawerOpen && elDrawer) {
+        const rDrw = elDrawer.getBoundingClientRect();
+        if (rDrw.width > 0 && rDrw.height > 0) {
+          const bBottomSheet = (rDrw.width >= nW * 0.72) && (rDrw.top > 40);
+          const bRightPanel = !bBottomSheet && (rDrw.left > nLeftEdge + 110);
+          if (bBottomSheet) {
+            nBottomEdge = Math.min(nBottomEdge, rDrw.top);
+          } else if (bRightPanel) {
+            nRightEdge = Math.min(nRightEdge, rDrw.left);
+          }
+        }
+      }
+      const nBoxW = Math.max(140, nRightEdge - nLeftEdge);
+      const nBoxH = Math.max(140, nBottomEdge - nTopEdge);
       const nCenterX = nLeftEdge + (nBoxW / 2);
       const nCenterY = nTopEdge + (nBoxH / 2);
-
+      oMMCC.oGlobe.oViewportBox = { left: nLeftEdge, right: nRightEdge, top: nTopEdge, bottom: nBottomEdge, width: nBoxW, height: nBoxH, cx: nCenterX, cy: nCenterY };
+      const nBaseGlobePx = nH * 0.78;
+      const nTargetGlobePx = Math.min(nBoxW, nBoxH) * 0.86;
+      oCam.zoom = Math.max(0.38, Math.min(1.04, nTargetGlobePx / Math.max(1, nBaseGlobePx)));
       const nOffX = Math.round((nW / 2) - nCenterX);
       const nOffY = Math.round((nH / 2) - nCenterY);
       oCam.setViewOffset(nW, nH, nOffX, nOffY, nW, nH);
@@ -1821,7 +1856,7 @@ const oMMCC = {
       d.elBtnCloseDrawer.onclick = function() {
         /*CLOSE_STOP_ELA*/ oMMCC.oViewport.fStopVideoEla();
         if (st.bViewportFullscreen) oMMCC.oViewport.fToggleFullscreen(false);
-        d.elVideo.pause(); d.elAudio.pause(); d.elDrawer.classList.add('hidden'); /*CLOSE_OFFSET*/ oMMCC.oGlobe.fSyncViewOffset();
+        d.elVideo.pause(); d.elAudio.pause(); oMMCC.oSightings.oSelected = null; d.elDrawer.classList.add('hidden'); document.body.classList.remove('drawer-open'); oMMCC.oUI.fRenderAll(); /*CLOSE_OFFSET*/ oMMCC.oGlobe.fSyncViewOffset(); requestAnimationFrame(oMMCC.oGlobe.fSyncViewOffset);
       };
       d.elSearchBox.oninput = function(oEv) {
         st.sSearchTerm = oEv.target.value.trim().toLowerCase();
@@ -1949,7 +1984,7 @@ const oMMCC = {
       /*mmcc_skin_boot*/ try { const sSavedSkin = localStorage.getItem('mmcc_skin'); if (sSavedSkin) oMMCC.oGlobe.faApplySkin(sSavedSkin); } catch (oErr) {}
       oMMCC.oUI.fBindEvents();
       oMMCC.oSightings.faRefresh(true);
-      oMMCC.oSightings.fStartPoller(); /*BOOT_OFFSET*/ setTimeout(oMMCC.oGlobe.fSyncViewOffset, 120);
+      oMMCC.oSightings.fStartPoller(); /*BOOT_OFFSET*/ setTimeout(oMMCC.oGlobe.fSyncViewOffset, 80); setTimeout(oMMCC.oGlobe.fSyncViewOffset, 320); /*RO_SYNC_OFFSET*/ if (typeof ResizeObserver === "function") { const oRo = new ResizeObserver(function() { if (oMMCC.oGlobe.oWorld) { oMMCC.oGlobe.oWorld.width(window.innerWidth); oMMCC.oGlobe.oWorld.height(window.innerHeight); } oMMCC.oGlobe.fSyncViewOffset(); }); [document.body, document.querySelector(".topbar"), document.querySelector(".left-rail"), oMMCC.oDom.elDrawer].forEach(function(el) { if (el) oRo.observe(el); }); }
     }
   }
 };

@@ -204,7 +204,7 @@
       if (sNext === "MOON") { if (!aCachedEarthPolys && typeof oW.polygonsData === "function") aCachedEarthPolys = oW.polygonsData(); oW.polygonsData([]); oW.globeImageUrl(oMMCC.oMoon.fGetTextureUrl()).bumpImageUrl(oMMCC.oMoon.fGetBumpUrl()).atmosphereColor("#94a3b8").atmosphereAltitude(0.045); oMMCC.oMoon.fTuneMaterial(oW, true); setTimeout(function() { oMMCC.oMoon.fTuneMaterial(oW, true); }, 350); oW.pointOfView({ lat: 18.0, lng: -25.0, altitude: 2.0 }, 900); }
       else { oW.bumpImageUrl("./vendor/earth-topology.png").atmosphereAltitude(0.18); oMMCC.oMoon.fTuneMaterial(oW, false); if (aCachedEarthPolys) oW.polygonsData(aCachedEarthPolys); await oMMCC.oGlobe.faApplySkin(oMMCC.oState.sSkin || "night"); oW.pointOfView({ lat: 39.5, lng: -88.0, altitude: 2.05 }, 900); }
     }
-    oMMCC.oUI.fRenderAll(); const aCur = oMMCC.oSightings.fGetFiltered(); if (aCur.length) oMMCC.oSightings.fSelect(aCur[0], true);
+    oMMCC.oUI.fRenderAll(); oMMCC.oGlobe.fSyncViewOffset(); if (!sForceBody && oMMCC.oDom.elDrawer && !oMMCC.oDom.elDrawer.classList.contains("hidden")) { const aCur = oMMCC.oSightings.fGetFiltered(); if (aCur.length) oMMCC.oSightings.fSelect(aCur[0], true); }
   };
   const fOrigSelect = oMMCC.oSightings.fSelect;
   oMMCC.oSightings.fSelect = function(oItem, bFlyTo) {
@@ -330,8 +330,10 @@
         const nDistOrigin = oCam.position.length();
         const nScreenX = (oProjVec.x * 0.5 + 0.5) * window.innerWidth;
         const nScreenY = (-oProjVec.y * 0.5 + 0.5) * window.innerHeight;
-        const bOccludedByMainGlobe = (nDistCam > nDistOrigin) && (Math.hypot(nScreenX - window.innerWidth * 0.5, nScreenY - window.innerHeight * 0.5) < 115);
-        const bInBounds = oProjVec.z < 1 && nScreenX > 40 && nScreenX < window.innerWidth - 40 && nScreenY > 75 && nScreenY < window.innerHeight - 35 && !bOccludedByMainGlobe;
+        const vb = (oMMCC.oGlobe && oMMCC.oGlobe.oViewportBox) || { left: 0, right: window.innerWidth, top: 70, bottom: window.innerHeight - 25, cx: window.innerWidth * 0.5, cy: window.innerHeight * 0.5, width: window.innerWidth, height: window.innerHeight };
+        const nOccRad = Math.min(vb.width, vb.height) * 0.36;
+        const bOccludedByMainGlobe = (nDistCam > nDistOrigin) && (Math.hypot(nScreenX - vb.cx, nScreenY - vb.cy) < nOccRad);
+        const bInBounds = oProjVec.z < 1 && nScreenX > vb.left + 32 && nScreenX < vb.right - 32 && nScreenY > vb.top + 24 && nScreenY < vb.bottom - 24 && !bOccludedByMainGlobe;
         if (bInBounds) {
           c.elHud.style.display = "flex";
           c.elHud.style.left = nScreenX.toFixed(1) + "px";
@@ -369,7 +371,7 @@
     faBoot: async function() {
       const elCrewBtn = document.getElementById("btnCrewSync");
       if (!bIsLocal && elCrewBtn) elCrewBtn.style.display = "none";
-      try {
+      if (bIsLocal) try {
         const r = await fetch("/api/discord-config");
         if (r.ok) {
           const j = await r.json();
