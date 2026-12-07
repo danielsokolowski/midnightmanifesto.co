@@ -28,7 +28,7 @@
       "latestPostUrl": "https://discord.com/channels/965771016947253248/1579635731033366648/1579635731033366648",
       "discordAuthor": "stribe",
       "waveId": "",
-      "tamperScore": 18,
+      "tamperScore": 8,
       "verdict": "UNPLOTTED (DROP GPS MEDIA OR sightinglocation.json)",
       "source": "https://discord.com/channels/965771016947253248/1579635731033366648",
       "summary": "see time stamp starting from 23 seconds or so. [Witness: @stribe]",
@@ -842,7 +842,7 @@
       "color": "#f59e0b"
     }
   ],
-  "signature": "11703bdac0e7fc19",
+  "signature": "2b3e88b0e89a54ea",
   "stats": {
     "total": 19,
     "folderCount": 19,
