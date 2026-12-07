@@ -29,7 +29,7 @@
       "discordAuthor": "stribe",
       "waveId": "",
       "tamperScore": 75,
-      "verdict": "SYNTHETIC / TAMPER ALERT: AI/SYNTHETIC TAG (C2PA.ASSERTIONS) • OPSEC ~10KM OK • UNPLOTTED",
+      "verdict": "UNPLOTTED (DROP GPS MEDIA OR sightinglocation.json)",
       "source": "https://discord.com/channels/965771016947253248/1578970332294025226",
       "summary": "Submitted via Midnight Manifesto #ufo-sightings Discord channel. [Witness: @stribe]",
       "mediaUrl": "sightings/This%20is%20a%20test%20post%20with%20no%20ufo%20sighting/Two_Twenty_Terabytes.mp4",
