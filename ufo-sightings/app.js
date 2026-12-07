@@ -444,7 +444,7 @@ const oMMCC = {
         d.elVideo.style.display = 'block';
         d.elVideo.src = oItem.mediaUrl;
         d.elVideo.playbackRate = Number(d.elSpeedSelect.value);
-        d.elVideo.play().catch(function() {});
+        d.elVideo.pause(); d.elVideo.onloadeddata = function() { if (d.elVideo.paused && d.elVideo.currentTime === 0) { try { d.elVideo.currentTime = 0.001; } catch (oE) {} } oMMCC.oViewport.fUpdateHud(); };
         oMMCC.oViewport.fUpdateHud();
       } else if (oItem.mediaUrl && bExtImg) {
         oMMCC.oViewport.fClearStage();
@@ -905,7 +905,7 @@ const oMMCC = {
         d.elVideo.style.display = 'block';
         d.elVideo.src = oFile.url;
         d.elVideo.playbackRate = Number(d.elSpeedSelect.value);
-        d.elVideo.play().catch(function() {});
+        d.elVideo.pause(); d.elVideo.onloadeddata = function() { if (d.elVideo.paused && d.elVideo.currentTime === 0) { try { d.elVideo.currentTime = 0.001; } catch (oE) {} } oMMCC.oViewport.fUpdateHud(); };
       } else if (oFile.kind === 'image') {
         oMMCC.oViewport.fClearStage();
         oMMCC.oState.sMediaMode = 'img';
@@ -1005,7 +1005,7 @@ const oMMCC = {
         d.elVideo.style.display = 'block';
         d.elVideo.src = sBlobUrl;
         d.elVideo.playbackRate = Number(d.elSpeedSelect.value);
-        d.elVideo.play();
+        d.elVideo.pause(); d.elVideo.onloadeddata = function() { if (d.elVideo.paused && d.elVideo.currentTime === 0) { try { d.elVideo.currentTime = 0.001; } catch (oE) {} } oMMCC.oViewport.fUpdateHud(); };
       } else if (oFile.type.startsWith('image/')) {
         oMMCC.oViewport.fClearStage();
         oMMCC.oState.sMediaMode = 'img';
