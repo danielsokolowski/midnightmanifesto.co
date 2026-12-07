@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>MNX COMMAND CENTER // Midnight Manifesto</title>
+  <link rel="icon" type="image/webp" href="./media/logo.webp" />
+  <link rel="stylesheet" href="./styles.css?v=live2" />
+  <script src="./vendor/globe.gl.min.js"></script>
+  <script src="./vendor/mammoth.browser.min.js"></script>
+</head>
+<body>
+  <div id="globeViz"></div>
+  <div id="pickBanner" class="pick-banner hidden">
+    <span id="pickBannerTxt">CLICK ANYWHERE ON THE 3D GLOBE TO PIN LOCATION</span>
+    <button id="btnCancelPick" class="btn-crimson" style="padding:3px 9px;font-size:11px;">Cancel (Esc)</button>
+  </div>
+  <header class="topbar">
+    <div class="brand">
+      <img src="./media/logo.webp" alt="MNX Command" class="brand-logo" />
+      <div>
+        <div class="brand-title">MIDNIGHT MANIFESTO COMMAND CENTER</div>
+        <div class="brand-sub" id="statusSub">LOCAL AIRGAPPED 3D GLOBE • oMMCC SIGHTINGS/ FOLDER DB</div>
+      </div>
+    </div>
+    <div class="controls-bar">
+      <input id="searchBox" type="text" placeholder="Jump region / keyword (Florida, Kingston, Frosty)..." style="width:225px" />
+      <select id="waveSelect"><option value="">All Wave Corridors</option></select>
+      <button id="btnBody" class="btn-primary" title="Switch between 3D Earth and 3D Lunar Anomaly Globe">🌍 Earth</button>
+      <button id="btnTour" class="btn-cyan">Auto-Tour: OFF</button>
+      <button id="btnSkin">Skin: Night</button>
+      <button id="btnNewPin" class="btn-crimson" style="font-weight:800;padding:7px 14px;">＋ Post Sighting</button>
+    </div>
+  </header>
+  <aside class="left-rail">
+    <div class="rail-hdr">
+      <span>ANOMALY STREAM (<span id="countLbl">0</span>)</span>
+      <button id="btnRescan" title="Rescan sightings/ folders on disk" style="font-size:10px;padding:3px 7px;">Rescan Folders</button>
+    </div>
+    <div class="cat-pills">
+      <span class="pill active" data-cat="ALL">ALL</span>
+      <span class="pill" data-cat="UAP">UAP / ORB</span>
+      <span class="pill" data-cat="CRYPTID">CRYPTID</span>
+      <span class="pill" data-cat="STRANGENESS">STRANGENESS</span>
+      <span class="pill" data-cat="LUNAR">🌙 LUNAR</span>
+      <span class="pill" data-cat="LEGEND">⭐ LEGEND</span>
+      <span class="pill" data-cat="SOLAR">SOLAR</span>
+    </div>
+    <div class="feed-list" id="feedList"></div>
+  </aside>
+  <section class="cmd-drawer" id="cmdDrawer">
+    <div class="cmd-header">
+      <div>
+        <span class="cmd-tag" id="dCategory">UAP</span>
+        <h3 id="dTitle" style="font-size:15px;line-height:1.3;">Select a beacon</h3>
+        <div id="dRegion" style="font-size:11.5px;color:#22d3ee;margin-top:3px;">--</div>
+      </div>
+      <button id="btnCloseDrawer" style="padding:3px 8px;">X</button>
+    </div>
+          <div id="discordTopLinkBar" style="margin:8px 0 11px 0;padding:10px 12px;border-radius:9px;background:rgba(15,23,42,0.88);border:1px solid rgba(129,140,248,0.52);box-shadow:0 4px 16px rgba(88,101,242,0.16);display:flex;flex-direction:column;gap:7px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <span id="dlpBadge" style="font-size:10px;font-weight:800;letter-spacing:0.6px;padding:2px 6px;border-radius:4px;background:rgba(88,101,242,0.32);border:1px solid rgba(129,140,248,0.65);color:#e0e7ff;">💬 LATEST POST</span>
+            <span id="dlpAuthor" style="font-size:11.5px;font-weight:700;color:#67e8f9;"></span>
+          </div>
+          <span id="dlpMeta" style="font-size:10.5px;color:#94a3b8;font-family:Consolas,monospace;"></span>
+        </div>
+        <div id="dlpBody" style="font-size:12px;line-height:1.45;color:#e2e8f0;padding:6px 9px;border-left:2px solid #818cf8;background:rgba(30,41,59,0.55);border-radius:0 6px 6px 0;word-break:break-word;"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:1px;">
+          <a id="btnOpenDiscordThread" href="https://discord.com/channels/965771016947253248/1578955655547453593" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;text-decoration:none;padding:6px 12px;border-radius:7px;background:#5865F2;border:1px solid #818cf8;color:#ffffff !important;font-size:12px;font-weight:700;letter-spacing:0.2px;box-shadow:0 2px 12px rgba(88,101,242,0.38);">💬 Join the conversation ↗</a>
+          <a id="btnOpenDiscordChannel" href="https://discord.com/channels/965771016947253248/1578955655547453593" target="_blank" rel="noopener" style="display:none;align-items:center;gap:4px;text-decoration:none;font-size:11px;color:#93c5fd;font-weight:600;">#ufo-sightings Forum ↗</a>
+        </div>
+      </div><!-- END_DISC_BAR -->
+<div class="tamper-box">
+      <div style="display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;">
+        <span>TAMPER / SYNTHETIC SIGNAL CHECK</span><span id="dTamperPct">20%</span>
+      </div>
+      <div class="tamper-bar-bg"><div class="tamper-bar-fill" id="dTamperFill" style="width:20%;background:#10b981;"></div></div>
+      <div id="dVerdict" style="font-size:11px;color:#94a3b8;margin-top:5px;font-family:Consolas,monospace;">READY</div>
+    </div>
+    <div class="wave-kin-box hidden" id="waveKinBox"></div>
+    <div class="viewport-wrap" id="viewportWrap" title="Scroll to Zoom (1x-8x), Drag to Pan, or Drop PDF/Video/Audio/Img straight into this sighting folder!">
+      <button id="btnVpFull" class="vp-full-btn" title="Toggle Fullscreen Viewport (Shortcut: F or Esc)">⛶ Full</button>
+      <div class="viewport-stage" id="viewportStage">
+        <canvas id="forensicCanvas" width="640" height="360"></canvas>
+        <video id="forensicVideo" loop playsinline crossorigin="anonymous" style="display:none;"></video>
+        <img id="forensicImg" crossorigin="anonymous" style="display:none;" />
+        <iframe id="forensicPdf" style="display:none;"></iframe>
+        <pre id="forensicNote" class="forensic-note" style="display:none;"></pre>
+        <div id="forensicDocx" class="forensic-docx" style="display:none;"></div>
+      </div>
+      <div class="hud-overlay" id="hudOverlay">ZOOM 1.0x | SPD 1.00x | RAW</div>
+    </div>
+    <div class="video-seek-row hidden" id="videoSeekRow">
+      <span class="seek-time" id="seekTimeCur">00:00.00 • F0</span>
+      <div class="seek-track-wrap" id="seekTrackWrap"><input id="videoSeekSlider" class="video-seek-slider" type="range" min="0" max="1" step="0.001" value="0" title="Scrub video timeline (Left/Right: -1f/+1f • Shift+Left/Right: -10f/+10f)" /><div class="seek-ticks" id="seekTicks"></div></div>
+      <span class="seek-time seek-dur" id="seekTimeDur">00:00.00 (0f)</span>
+    </div>
+    <div class="bookmark-strip hidden" id="bookmarkStrip"></div>
+    <div class="audio-deck hidden" id="audioDeck">
+      <div class="audio-title"><span id="audioNowLbl">AUDIO EVIDENCE</span><a id="audioRawLink" href="#" target="_blank" class="ev-ext-link">Open Raw</a></div>
+      <audio id="forensicAudio" controls preload="metadata"></audio>
+    </div>
+    <div class="media-toolbar hidden" id="mediaToolbar">
+      <div class="tb-group" id="videoControls">
+        <button id="btnPlayPause" class="btn-cyan">Play/Pause</button>
+        <select id="speedSelect">
+          <option value="0.1">0.10x Crawl</option><option value="0.25">0.25x Slow-Mo</option>
+          <option value="0.5">0.50x Half</option><option value="1" selected>1.00x Real</option><option value="2">2.00x Fast</option>
+        </select>
+        <button id="btnStepBack" title="Step back 1 frame (Left Arrow • Shift+Left or Shift+Click for -10f)">-1f</button><button id="btnStepFwd" title="Step forward 1 frame (Right Arrow • Shift+Right or Shift+Click for +10f)">+1f</button>
+      </div>
+      <div class="tb-group" id="opticalControls">
+        <select id="filterSelect">
+          <option value="raw">Optical: RAW</option><option value="nvg">NVG / IR Boost</option>
+          <option value="edge">High-Contrast Edge</option><option value="ela">ELA Tamper Heatmap</option>
+          <option value="ns">Pre-Invert (NegativeScreen)</option>
+        </select>
+        <button id="btnResetZoom">1x</button>
+        <button id="btnPinFrame" class="btn-primary" title="Save Forensic PNG Snapshot + Pin Frame to Seekbar (Shortcut: B)">📌 Pin Frame</button>
+        <label id="tempInspectWrap" style="cursor:pointer;background:rgba(168,85,247,0.22);border:1px solid #a855f7;padding:5px 8px;border-radius:6px;font-size:11px;" title="Preview a local file without saving">
+          Temp Inspect <input id="filePicker" type="file" accept="video/*,image/*,audio/*,.pdf,.docx,.txt,.md" style="display:none;" />
+        </label>
+      </div>
+      <button id="btnActiveMeta" class="btn-cyan hidden" title="Inspect Active File Metadata & SHA-256 (Shortcut: I)">(i) Meta</button>
+      <div class="fs-file-nav hidden" id="fsFileNav">
+        <button id="btnPrevFile" class="btn-cyan" title="Previous file in folder (Shortcut: [)"><</button>
+        <span id="fsFileInd" class="fs-file-ind">1 / 1</span>
+        <button id="btnNextFile" class="btn-cyan" title="Next file in folder (Shortcut: ])">></button>
+      </div>
+    </div>
+    <div class="evidence-box" id="evidenceBox">
+      <div class="ev-hdr">
+        <span id="evTitle">CASE FOLDER EVIDENCE (0)</span>
+        <label id="evUploadBtnWrap" style="cursor:pointer;background:rgba(6,182,212,0.2);border:1px solid #06b6d4;color:#cffafe;padding:3px 8px;border-radius:5px;font-size:10.5px;font-family:Segoe UI,sans-serif;font-weight:600;">
+          + Drop / Save Files <input id="folderUploadInput" type="file" multiple style="display:none;" />
+        </label>
+      </div>
+      <div class="ev-path" id="evFolderPath">sightings/</div>
+      <div class="ev-chips" id="evidenceList"></div>
+    </div>
+    <div class="meta-desc" id="dSummary"></div>
+    <div class="loc-bar">
+      <span id="dCoords">LAT -- / LNG --</span>
+      <div class="loc-actions" id="locActions">
+        <button id="btnPickGlobe" class="btn-mini btn-cyan" title="Click directly on the 3D Globe to pin or move this sighting">Pin on Globe</button>
+        <button id="btnEditLoc" class="btn-mini" title="Type city name, coordinates, or wave corridor">Set / Edit Loc</button>
+      </div>
+    </div>
+    <div style="font-size:10.5px;color:#94a3b8;font-family:Consolas,monospace;word-break:break-word;" id="dSource"></div>
+  </section>
+  <div class="modal-backdrop hidden" id="pinModal">
+    <div class="modal-card ig-modal-card" style="width:min(445px,92vw);max-height:90vh;overflow:auto;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <h3 id="modalHeading" style="font-size:16px;color:#f8fafc;margin:0;">＋ Post Sighting</h3>
+        <span class="opsec-shield" id="opsecStatusBadge">🛡️ ~10km Sector Ring</span>
+      </div>
+      <div id="discordCtaBanner" style="padding:16px;border-radius:12px;background:rgba(15,23,42,0.94);border:1px solid rgba(129,140,248,0.68);box-shadow:0 0 24px rgba(88,101,242,0.22);display:flex;flex-direction:column;gap:12px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span style="font-size:13.5px;font-weight:800;color:#f8fafc;">💬 Submit in Discord #ufo-sightings</span>
+          <span style="font-size:10px;padding:2px 7px;border-radius:999px;background:rgba(34,211,238,0.16);border:1px solid rgba(34,211,238,0.5);color:#67e8f9;font-family:Consolas,monospace;font-weight:700;">AUTO-SYNCED</span>
+        </div>
+        <div style="font-size:12.5px;color:#e2e8f0;line-height:1.55;">
+          All UAP, orb, and lunar reports flow through our Discord forum so the crew can inspect raw footage together:<br/>
+          <span style="color:#a5b4fc;font-weight:700;">1.</span> Create a post in <b style="color:#fff;">#ufo-sightings</b> and attach your clip or photo.<br/>
+          <span style="color:#a5b4fc;font-weight:700;">2.</span> Note the nearby town/highway and compass direction (e.g. <code>near Kingston looking NW</code>).<br/>
+          <span style="color:#a5b4fc;font-weight:700;">3.</span> Our bridge syncs every 45s and plots a fuzzy <code>~10km</code> sector beacon onto the 3D Globe.
+        </div>
+        <a id="btnJumpDiscordSighting" href="https://discord.com/channels/965771016947253248/1578955655547453593" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;padding:11px 14px;border-radius:9px;background:#5865F2;border:1px solid #818cf8;color:#ffffff !important;font-weight:800;font-size:13.5px;letter-spacing:0.2px;box-shadow:0 4px 18px rgba(88,101,242,0.5);">🚀 Open #ufo-sightings on Discord</a>
+        <a id="btnJoinDiscordInvite" href="https://discord.gg/2H7Qshhqhx" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;padding:8px 12px;border-radius:8px;background:rgba(30,41,59,0.85);border:1px solid rgba(148,163,184,0.4);color:#cbd5e1 !important;font-weight:600;font-size:12px;">🎟️ Not in the server yet? Join Midnight Manifesto Discord ↗</a>
+      </div>
+
+      <!-- Hidden Local Form (Preserved intact for DOM bindings & optional ?workbench=1 local mode) -->
+      <div id="legacyLocalPostSection" style="display:none;" hidden>
+        <label id="modalFilesWrap" class="ig-dropzone">
+          <div class="ig-drop-icons">📷 ＋ 🎥</div>
+          <div id="igDropMain" class="ig-drop-main">Tap to Add Video or Photo</div>
+          <div id="igDropSub" class="ig-drop-sub">Auto-pins ~10km sector in browser RAM</div>
+          <input id="mFiles" type="file" multiple accept="image/*,video/*,audio/*,.pdf,.docx,.txt,.md" style="display:none;" />
+        </label>
+        <label id="modalTitleWrap">Short Title (optional)
+          <input id="mTitle" type="text" placeholder="e.g. Orange Orb Over Hwy 401" />
+        </label>
+        <div style="display:flex;gap:8px;align-items:flex-end;">
+          <label style="flex:1;">Near Area / Highway
+            <input id="mGeoQuery" type="text" placeholder="e.g. Near Route 66, OK or Hwy 401" />
+          </label>
+          <button id="btnGeoLookup" type="button" class="btn-cyan">Snap ~10km</button>
+        </div>
+        <div>
+          <div style="font-size:11px;color:#94a3b8;margin-bottom:4px;">Estimated Distance (optional)</div>
+          <div id="distPills" class="tpill-row">
+            <button type="button" class="tpill" data-val="Under 500m">< 500m</button>
+            <button type="button" class="tpill" data-val="1-5 miles">1-5 mi</button>
+            <button type="button" class="tpill" data-val="High Alt / Horizon">High Alt / Horizon</button>
+            <button type="button" class="tpill" data-val="Unsure">Unsure</button>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:11px;color:#94a3b8;margin-bottom:4px;">Looking Direction / Sight-Line Cone (optional)</div>
+          <div id="dirPills" class="tpill-row">
+            <button type="button" class="tpill" data-val="N" data-deg="0">N</button>
+            <button type="button" class="tpill" data-val="NE" data-deg="45">NE</button>
+            <button type="button" class="tpill" data-val="E" data-deg="90">E</button>
+            <button type="button" class="tpill" data-val="SE" data-deg="135">SE</button>
+            <button type="button" class="tpill" data-val="S" data-deg="180">S</button>
+            <button type="button" class="tpill" data-val="SW" data-deg="225">SW</button>
+            <button type="button" class="tpill" data-val="W" data-deg="270">W</button>
+            <button type="button" class="tpill" data-val="NW" data-deg="315">NW</button>
+          </div>
+        </div>
+        <label>Quick Notes (optional)
+          <textarea id="mSummary" rows="2" placeholder="What did it look like?"></textarea>
+        </label>
+        <details id="mAdvDetails" class="adv-details">
+          <summary>Advanced Sector & Category</summary>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;">
+            <label>Target Body <select id="mBody"><option value="EARTH">Earth</option><option value="MOON">Moon</option></select></label>
+            <label>Category <select id="mCat"><option value="UAP">UAP / ORB</option><option value="CRYPTID">CRYPTID</option><option value="STRANGENESS">STRANGENESS</option><option value="LUNAR">LUNAR</option><option value="LEGEND">LEGEND</option><option value="SOLAR">SOLAR</option></select></label>
+            <label>Region Label <input id="mRegion" type="text" /></label>
+            <label>Wave Corridor <input id="mWave" type="text" list="waveCorridorList" /><datalist id="waveCorridorList"></datalist></label>
+            <label>Sector Lat <input id="mLat" type="number" step="any" /></label>
+            <label>Sector Lng <input id="mLng" type="number" step="any" /></label>
+          </div>
+        </details>
+        <div style="display:flex;justify-content:flex-end;margin-top:6px;">
+          <button id="btnSavePin" type="button" class="btn-primary">🚀 Post Sighting</button>
+        </div>
+      </div>
+
+      <div class="modal-actions" style="display:flex;justify-content:flex-end;gap:8px;margin-top:2px;">
+        <button id="btnCancelModal" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop meta-backdrop hidden" id="metaModal">
+    <div class="modal-card meta-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <div><span class="badge" id="metaKindTag">FILE</span> <strong id="metaFileTitle">Forensic Metadata</strong></div>
+        <button id="btnCloseMeta" type="button">Close</button>
+      </div>
+      <div style="font-size:11px;font-family:Consolas,monospace;word-break:break-all;color:#94a3b8;">SHA-256: <span id="metaShaVal">--</span></div>
+      <div id="metaGrid" style="max-height:50vh;overflow:auto;"></div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;">
+        <button id="btnPlotMetaGps" type="button" class="btn-cyan hidden">Plot GPS</button>
+        <button id="btnCopySha" type="button">Copy SHA-256</button>
+        <button id="btnCopyMetaJson" type="button" class="btn-primary">Copy JSON</button>
+      </div>
+    </div>
+  </div>
+  
+  <script src="./app.js?v=live2"></script>
+  <script src="./mmcc_opsec_moon.js?v=live2"></script>
+</body>
+</html>

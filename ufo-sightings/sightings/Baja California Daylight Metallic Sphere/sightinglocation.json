@@ -1,0 +1,12 @@
+{
+  "lat": 30.8406,
+  "lng": -115.2838,
+  "region": "Baja California, Mexico",
+  "category": "UAP",
+  "date": "2026-11-24T17:50:00Z",
+  "waveId": "WAVE-PACIFIC",
+  "tamperScore": 46,
+  "verdict": "CAUTION / POSSIBLE DRONE",
+  "source": "Social Feed Archive",
+  "summary": "Daylight metallic sphere holding low altitude over scrubland; flagged for similarity to prior-year Baja sphere."
+}

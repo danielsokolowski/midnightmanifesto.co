@@ -1,0 +1,556 @@
+// ============================================================================
+// oMMCC Upgrade Module: 3D Moon Toggle, 2-Tap IG Modal, OPSEC RAM Scrubber & Sight-Lines
+// ============================================================================
+(function() {
+  if (!window.oMMCC) return;
+  oMMCC.oConfig.oCatColors.LUNAR = '#38bdf8';
+  oMMCC.oState.sActiveBody = 'EARTH';
+  oMMCC.oState.sPickedDist = '';
+  oMMCC.oState.sPickedDir = '';
+  oMMCC.oState.nPickedDirDeg = null;
+  oMMCC.oState.aScrubbedFiles = null;
+
+  // --- 1. Real NASA LROC 2K Color Mosaic + LOLA Laser Altimeter Elevation Relief ---
+  oMMCC.oMoon = {
+    sMoonTexUrl: './vendor/moon-lroc.jpg?v=lroc2k',
+    sMoonBumpUrl: './vendor/moon-bump.jpg?v=lroc2k',
+    fGetTextureUrl: function() { return oMMCC.oMoon.sMoonTexUrl; },
+    fGetBumpUrl: function() { return oMMCC.oMoon.sMoonBumpUrl; },
+    fTuneMaterial: function(oW, bIsMoon) {
+      try {
+        if (!oW || typeof oW.globeMaterial !== "function") return;
+        const mat = oW.globeMaterial();
+        if (!mat) return;
+        if (mat.bumpScale !== undefined) mat.bumpScale = bIsMoon ? 5.5 : 3.0;
+        if (mat.shininess !== undefined) mat.shininess = bIsMoon ? 2 : 12;
+        mat.needsUpdate = true;
+      } catch (e) {}
+    }
+  };
+
+  // --- 2. OPSEC Client-Side GPS Extractor + ~10km Ring Fuzzer + Binary Metadata Scrubber ---
+  oMMCC.oOpsec = {
+    fFuzz10Km: function(nLat, nLng) {
+      const nJitLat = (Math.random() - 0.5) * 0.08;
+      const nJitLng = (Math.random() - 0.5) * 0.08;
+      return {
+        lat: Number((Math.round(nLat * 10) / 10 + nJitLat).toFixed(3)),
+        lng: Number((Math.round(nLng * 10) / 10 + nJitLng).toFixed(3))
+      };
+    },
+    fReadJpegAndScrub: function(u8) {
+      if (u8.length < 16 || u8[0] !== 0xFF || u8[1] !== 0xD8) return { gps: null, bytes: u8, scrubbed: false };
+      const out = new Uint8Array(u8);
+      let pos = 2, foundGps = null, scrubbed = false;
+      const dv = new DataView(out.buffer, out.byteOffset, out.byteLength);
+      while (pos + 4 < out.length) {
+        if (out[pos] !== 0xFF) break;
+        const marker = out[pos + 1];
+        if (marker === 0xDA || marker === 0xD9) break;
+        const segLen = dv.getUint16(pos + 2, false);
+        if (segLen < 2 || pos + 2 + segLen > out.length) break;
+        if (marker === 0xE1 && segLen > 14 && out[pos+4]===0x45 && out[pos+5]===0x78 && out[pos+6]===0x69 && out[pos+7]===0x66) {
+          const tiff = pos + 10;
+          const le = (out[tiff] === 0x49 && out[tiff+1] === 0x49);
+          const u16 = function(o) { return dv.getUint16(tiff + o, le); };
+          const u32 = function(o) { return dv.getUint32(tiff + o, le); };
+          if (tiff + 8 <= out.length) {
+            const ifd0 = u32(4);
+            if (tiff + ifd0 + 2 <= out.length) {
+              const cnt0 = u16(ifd0);
+              for (let i = 0; i < cnt0; i++) {
+                const ent = ifd0 + 2 + i * 12;
+                if (tiff + ent + 12 > out.length) break;
+                if (u16(ent) === 0x8825) {
+                  const gpsIfd = u32(ent + 8);
+                  if (gpsIfd && tiff + gpsIfd + 2 <= out.length) {
+                    const gCnt = u16(gpsIfd);
+                    let latRef = 'N', lngRef = 'E', latOff = 0, lngOff = 0;
+                    for (let j = 0; j < gCnt; j++) {
+                      const gEnt = gpsIfd + 2 + j * 12;
+                      if (tiff + gEnt + 12 > out.length) break;
+                      const gTag = u16(gEnt);
+                      if (gTag === 1) latRef = String.fromCharCode(out[tiff + gEnt + 8]);
+                      if (gTag === 2) latOff = u32(gEnt + 8);
+                      if (gTag === 3) lngRef = String.fromCharCode(out[tiff + gEnt + 8]);
+                      if (gTag === 4) lngOff = u32(gEnt + 8);
+                    }
+                    const fDms = function(o) {
+                      return (u32(o)/(u32(o+4)||1)) + (u32(o+8)/(u32(o+12)||1))/60 + (u32(o+16)/(u32(o+20)||1))/3600;
+                    };
+                    if (latOff && lngOff && tiff + latOff + 24 <= out.length && tiff + lngOff + 24 <= out.length) {
+                      let lat = fDms(latOff), lng = fDms(lngOff);
+                      if (latRef === 'S') lat = -lat;
+                      if (lngRef === 'W') lng = -lng;
+                      if (Number.isFinite(lat) && Number.isFinite(lng) && (lat !== 0 || lng !== 0)) foundGps = { lat, lng };
+                      out.fill(0, tiff + latOff, tiff + latOff + 24);
+                      out.fill(0, tiff + lngOff, tiff + lngOff + 24);
+                    }
+                    out.fill(0, tiff + gpsIfd + 2, Math.min(out.length, tiff + gpsIfd + 2 + gCnt * 12));
+                  }
+                  // Neutralize GPS IFD pointer tag in-place without changing JPEG DCT bytes (preserves ELA!)
+                  dv.setUint16(tiff + ent, 0x0000, le);
+                  dv.setUint32(tiff + ent + 8, 0, le);
+                  scrubbed = true;
+                }
+              }
+            }
+          }
+        }
+        pos += 2 + segLen;
+      }
+      return { gps: foundGps, bytes: out, scrubbed };
+    },
+    fReadMp4AndScrub: function(u8) {
+      const out = new Uint8Array(u8);
+      let foundGps = null, scrubbed = false;
+      const scanRegions = u8.length <= 1048576 ? [[0, u8.length]] : [[0, 524288], [u8.length - 524288, u8.length]];
+      const rx = /([+-]d{2}.d{3,8})([+-]d{3}.d{3,8})(?:[+-]d+(?:.d+)?)?//g;
+      for (const [start, end] of scanRegions) {
+        let s = '';
+        for (let i = start; i < end; i++) s += String.fromCharCode(out[i]);
+        let m;
+        while ((m = rx.exec(s)) !== null) {
+          const lat = parseFloat(m[1]), lng = parseFloat(m[2]);
+          if (!foundGps && Number.isFinite(lat) && Number.isFinite(lng) && Math.abs(lat) <= 90 && Math.abs(lng) <= 180) {
+            foundGps = { lat, lng };
+          }
+          // Overwrite exact ISO-6709 string in-place with '+00.0000+000.0000/' of identical byte length
+          const absIdx = start + m.index;
+          const len = m[0].length;
+          const mask = ('+00.0000+000.0000/').padEnd(len, ' ').slice(0, len);
+          for (let k = 0; k < len; k++) out[absIdx + k] = mask.charCodeAt(k);
+          scrubbed = true;
+        }
+      }
+      return { gps: foundGps, bytes: out, scrubbed };
+    },
+    faProcessFiles: async function(fileList) {
+      const cleaned = [];
+      let firstGps = null;
+      let anyScrubbed = false;
+      for (const f of Array.from(fileList || [])) {
+        const ext = (f.name.match(/.[^.]+$/) || [''])[0].toLowerCase();
+        if (['.jpg', '.jpeg', '.mp4', '.mov', '.m4v', '.3gp'].includes(ext) && f.size <= 250 * 1024 * 1024) {
+          const buf = await f.arrayBuffer();
+          const u8 = new Uint8Array(buf);
+          const res = (ext === '.jpg' || ext === '.jpeg') ? oMMCC.oOpsec.fReadJpegAndScrub(u8) : oMMCC.oOpsec.fReadMp4AndScrub(u8);
+          if (res.gps && !firstGps) firstGps = res.gps;
+          if (res.scrubbed) anyScrubbed = true;
+          cleaned.push(new File([res.bytes], f.name, { type: f.type || 'application/octet-stream', lastModified: Date.now() }));
+        } else {
+          cleaned.push(f);
+        }
+      }
+      return { files: cleaned, gps: firstGps, anyScrubbed };
+    }
+  };
+})();
+
+(function() {
+  if (!window.oMMCC) return;
+  oMMCC.oGitHub = {
+    fLoadCfg: function() { try { return JSON.parse(localStorage.getItem("mmcc_gh_crew") || "null"); } catch (e) { return null; } },
+    fSaveCfg: function(oCfg) { if (!oCfg || !oCfg.token || !oCfg.repo) localStorage.removeItem("mmcc_gh_crew"); else localStorage.setItem("mmcc_gh_crew", JSON.stringify(oCfg)); oMMCC.oGitHub.fSyncBtnLabel(); },
+    fSyncBtnLabel: function() { const elBtn = document.getElementById("btnCrewSync"); if (!elBtn) return; const cfg = oMMCC.oGitHub.fLoadCfg(); elBtn.textContent = (cfg && cfg.token && cfg.repo) ? "🔑 GitHub: ARMED" : "🔑 GitHub Key"; elBtn.className = (cfg && cfg.token && cfg.repo) ? "btn-cyan" : ""; },
+    fToBase64: function(u8) { let bin = ""; const chunk = 32768; for (let i = 0; i < u8.length; i += chunk) bin += String.fromCharCode.apply(null, u8.subarray(i, Math.min(u8.length, i + chunk))); return btoa(bin); },
+    faPutFile: async function(cfg, relPath, u8Bytes, msg) {
+      let cleanRepo = String(cfg.repo || "").trim(); while (cleanRepo.startsWith("/")) cleanRepo = cleanRepo.slice(1); while (cleanRepo.endsWith("/")) cleanRepo = cleanRepo.slice(0, -1);
+      const branch = String(cfg.branch || "main").trim() || "main";
+      const apiUrl = "https://api.github.com/repos/" + cleanRepo + "/contents/" + relPath.split("/").map(encodeURIComponent).join("/");
+      const hdrs = { "Authorization": "Bearer " + cfg.token.trim(), "Accept": "application/vnd.github+json", "Content-Type": "application/json" };
+      let sha = undefined;
+      try { const rGet = await fetch(apiUrl + "?ref=" + encodeURIComponent(branch), { headers: hdrs }); if (rGet.ok) { const j = await rGet.json(); if (j && j.sha) sha = j.sha; } } catch (e) {}
+      const body = { message: msg, content: oMMCC.oGitHub.fToBase64(u8Bytes), branch: branch }; if (sha) body.sha = sha;
+      const rPut = await fetch(apiUrl, { method: "PUT", headers: hdrs, body: JSON.stringify(body) }); return rPut.ok;
+    },
+    faSyncSighting: async function(folderName, oMetaObj, aFiles) {
+      const cfg = oMMCC.oGitHub.fLoadCfg(); if (!cfg || !cfg.token || !cfg.repo) return false;
+      const enc = new TextEncoder();
+      await oMMCC.oGitHub.faPutFile(cfg, "sightings/" + folderName + "/sightinglocation.json", enc.encode(JSON.stringify(oMetaObj, null, 2) + "\n"), "MNX Sighting: " + folderName);
+      for (const f of Array.from(aFiles || [])) { if (f.size > 65 * 1024 * 1024) continue; const u8 = new Uint8Array(await f.arrayBuffer()); await oMMCC.oGitHub.faPutFile(cfg, "sightings/" + folderName + "/" + f.name, u8, "MNX Evidence: " + f.name); }
+      return true;
+    }
+  };
+  const fProjectPoint = function(lat, lng, brgDeg, distKm, bMoon) {
+    const R = bMoon ? 1737.4 : 6371.0; const dR = distKm / R; const brng = (brgDeg * Math.PI) / 180; const lat1 = (lat * Math.PI) / 180; const lon1 = (lng * Math.PI) / 180;
+    const lat2 = Math.asin(Math.sin(lat1) * Math.cos(dR) + Math.cos(lat1) * Math.sin(dR) * Math.cos(brng));
+    const lon2 = lon1 + Math.atan2(Math.sin(brng) * Math.sin(dR) * Math.cos(lat1), Math.cos(dR) - Math.sin(lat1) * Math.sin(lat2));
+    return { lat: (lat2 * 180) / Math.PI, lng: ((((lon2 * 180) / Math.PI) + 540) % 360) - 180 };
+  };
+  const fOrigGetFiltered = oMMCC.oSightings.fGetFiltered;
+  oMMCC.oSightings.fGetFiltered = function() { const aBase = fOrigGetFiltered.call(oMMCC.oSightings); const sTargetBody = oMMCC.oState.sActiveBody || "EARTH"; return aBase.filter(function(oItem) { const sItemBody = String(oItem.body || (oItem.category === "LUNAR" ? "MOON" : "EARTH")).toUpperCase(); return sItemBody === sTargetBody; }); };
+  let aCachedEarthPolys = null;
+  const fOrigUpdateLayers = oMMCC.oGlobe.fUpdateLayers;
+  oMMCC.oGlobe.fUpdateLayers = function(aPlotted) {
+    const oW = oMMCC.oGlobe.oWorld; if (!oW) return; fOrigUpdateLayers.call(oMMCC.oGlobe, aPlotted);
+    oW.ringsData(aPlotted.slice(0, 60)).ringMaxRadius(function(oD) { return oD.opsecScrubbed ? 2.4 : 3.2; }).ringPropagationSpeed(1.35).ringRepeatPeriod(1050);
+    const aWaveArcs = oMMCC.oWaves.fBuildCorridorArcs(aPlotted); const bMoon = (oMMCC.oState.sActiveBody === "MOON");
+    for (const oS of aPlotted) {
+      if (oS.bearingDeg !== null && oS.bearingDeg !== undefined && Number.isFinite(Number(oS.bearingDeg))) {
+        const nKm = oS.distanceEst === "Under 500m" ? 45 : (oS.distanceEst === "1-5 miles" ? 110 : 260);
+        const oEnd = fProjectPoint(oS.lat, oS.lng, Number(oS.bearingDeg), nKm, bMoon);
+        aWaveArcs.push({ waveId: "SIGHTLINE", waveName: "WITNESS SIGHT-LINE (" + (oS.bearing || Math.round(oS.bearingDeg) + " deg") + (oS.distanceEst ? " • " + oS.distanceEst : "") + ")", fromId: oS.id, toId: oS.id, fromTitle: oS.title, toTitle: "Projected Sight-Line", startLat: oS.lat, startLng: oS.lng, endLat: oEnd.lat, endLng: oEnd.lng, distKm: nKm, bearingDeg: Number(oS.bearingDeg), cardinal: oS.bearing || oMMCC.oWaves.fCardinal(Number(oS.bearingDeg)), deltaHours: 0, speedKmh: 0, mach: 0, color: "#22d3ee" });
+      }
+    }
+    oW.arcsData(aWaveArcs);
+  };
+  const fOrigApplySkin = oMMCC.oGlobe.faApplySkin;
+  oMMCC.oGlobe.faApplySkin = async function(sSkinMode) { await fOrigApplySkin.call(oMMCC.oGlobe, sSkinMode); if (oMMCC.oState.sActiveBody === "MOON" && oMMCC.oGlobe.oWorld) { oMMCC.oGlobe.oWorld.globeImageUrl(oMMCC.oMoon.fGetTextureUrl()).bumpImageUrl(oMMCC.oMoon.fGetBumpUrl()).atmosphereColor("#94a3b8").atmosphereAltitude(0.045); oMMCC.oMoon.fTuneMaterial(oMMCC.oGlobe.oWorld, true); } };
+  oMMCC.oGlobe.fToggleBody = async function(sForceBody) {
+    const oW = oMMCC.oGlobe.oWorld; const sNext = sForceBody || (oMMCC.oState.sActiveBody === "EARTH" ? "MOON" : "EARTH"); oMMCC.oState.sActiveBody = sNext;
+    const elBtn = document.getElementById("btnBody"); if (elBtn) elBtn.textContent = (sNext === "MOON") ? "🌙 Moon" : "🌍 Earth";
+    if (oW) {
+      if (sNext === "MOON") { if (!aCachedEarthPolys && typeof oW.polygonsData === "function") aCachedEarthPolys = oW.polygonsData(); oW.polygonsData([]); oW.globeImageUrl(oMMCC.oMoon.fGetTextureUrl()).bumpImageUrl(oMMCC.oMoon.fGetBumpUrl()).atmosphereColor("#94a3b8").atmosphereAltitude(0.045); oMMCC.oMoon.fTuneMaterial(oW, true); setTimeout(function() { oMMCC.oMoon.fTuneMaterial(oW, true); }, 350); oW.pointOfView({ lat: 18.0, lng: -25.0, altitude: 2.0 }, 900); }
+      else { oW.bumpImageUrl("./vendor/earth-topology.png").atmosphereAltitude(0.18); oMMCC.oMoon.fTuneMaterial(oW, false); if (aCachedEarthPolys) oW.polygonsData(aCachedEarthPolys); await oMMCC.oGlobe.faApplySkin(oMMCC.oState.sSkin || "night"); oW.pointOfView({ lat: 39.5, lng: -88.0, altitude: 2.05 }, 900); }
+    }
+    oMMCC.oUI.fRenderAll(); const aCur = oMMCC.oSightings.fGetFiltered(); if (aCur.length) oMMCC.oSightings.fSelect(aCur[0], true);
+  };
+  const fOrigSelect = oMMCC.oSightings.fSelect;
+  oMMCC.oSightings.fSelect = function(oItem, bFlyTo) {
+    const sNeedBody = String(oItem.body || (oItem.category === "LUNAR" ? "MOON" : "EARTH")).toUpperCase(); if (sNeedBody !== oMMCC.oState.sActiveBody) oMMCC.oGlobe.fToggleBody(sNeedBody);
+    fOrigSelect.call(oMMCC.oSightings, oItem, bFlyTo);
+    const aExtra = []; if (oItem.opsecScrubbed) aExtra.push("🛡️ ~" + (oItem.radiusKm || 10) + "KM OPSEC RING"); if (oItem.distanceEst) aExtra.push("DIST: " + oItem.distanceEst); if (oItem.bearing) aExtra.push("LOOKING: " + oItem.bearing);
+    if (aExtra.length && oMMCC.oDom.elCoords && oItem.hasCoords !== false) oMMCC.oDom.elCoords.textContent = "SECTOR " + Number(oItem.lat).toFixed(2) + ", " + Number(oItem.lng).toFixed(2) + " • " + aExtra.join(" • ");
+  };
+  const fWireUpgrades = function() {
+    const d = oMMCC.oDom; const elBtnBody = document.getElementById("btnBody"); if (elBtnBody) elBtnBody.onclick = function() { oMMCC.oGlobe.fToggleBody(); };
+    const fBindPillGroup = function(sId, fnSet) { const elWrap = document.getElementById(sId); if (!elWrap) return; elWrap.querySelectorAll(".tpill").forEach(function(btn) { btn.onclick = function() { const bWas = btn.classList.contains("active"); elWrap.querySelectorAll(".tpill").forEach(function(x) { x.classList.remove("active"); }); if (!bWas) { btn.classList.add("active"); fnSet(btn.dataset.val || "", btn.dataset.deg); } else fnSet("", null); }; }); };
+    fBindPillGroup("distPills", function(val) { oMMCC.oState.sPickedDist = val; });
+    fBindPillGroup("dirPills", function(val, deg) { oMMCC.oState.sPickedDir = val; oMMCC.oState.nPickedDirDeg = (deg !== null && deg !== undefined && deg !== "") ? Number(deg) : null; });
+    const elDropMain = document.getElementById("igDropMain"); const elDropSub = document.getElementById("igDropSub"); const elBodySel = document.getElementById("mBody");
+    const fReset2TapState = function(nLat, nLng) { oMMCC.oState.sPickedDist = ""; oMMCC.oState.sPickedDir = ""; oMMCC.oState.nPickedDirDeg = null; oMMCC.oState.aScrubbedFiles = null; document.querySelectorAll(".tpill.active").forEach(function(b) { b.classList.remove("active"); }); if (d.elModalFilesWrap) d.elModalFilesWrap.classList.remove("has-files"); if (elDropMain) elDropMain.textContent = "Tap to Add Video or Photo"; if (elDropSub) elDropSub.textContent = "Auto-pins ~10km sector & scrubs exact home GPS in browser RAM"; if (elBodySel) elBodySel.value = oMMCC.oState.sActiveBody || "EARTH"; if (d.elModalCat) d.elModalCat.value = (oMMCC.oState.sActiveBody === "MOON") ? "LUNAR" : "UAP"; if (typeof nLat === "number" && typeof nLng === "number") { const oFuzz = oMMCC.oOpsec.fFuzz10Km(nLat, nLng); d.elModalLat.value = oFuzz.lat; d.elModalLng.value = oFuzz.lng; } };
+    const bShowLegacyForm = (location.search.indexOf("workbench=1") !== -1); const elLegSec = document.getElementById("legacyLocalPostSection"); if (elLegSec && bShowLegacyForm) { elLegSec.removeAttribute("hidden"); elLegSec.style.cssText = "display:flex;flex-direction:column;gap:10px;"; }
+    const elPinBd = document.getElementById("pinModal"); if (elPinBd && !elPinBd._bdWired) { elPinBd._bdWired = true; elPinBd.addEventListener("click", function(ev) { if (ev.target === elPinBd) elPinBd.classList.add("hidden"); }); }
+    const fOrigOpenCreate = oMMCC.oUI.fOpenCreateModal; oMMCC.oUI.fOpenCreateModal = function(nLat, nLng) { fOrigOpenCreate.call(oMMCC.oUI, nLat, nLng); d.elModalHeading.textContent = "＋ Post Sighting"; d.elBtnSavePin.textContent = "🚀 Post Sighting"; fReset2TapState(nLat, nLng); };
+    const fOrigGeo = oMMCC.oUI.faRunGeoLookup; oMMCC.oUI.faRunGeoLookup = async function() { await fOrigGeo.call(oMMCC.oUI); const nLat = parseFloat(d.elModalLat.value), nLng = parseFloat(d.elModalLng.value); if (Number.isFinite(nLat) && Number.isFinite(nLng)) { const oFuzz = oMMCC.oOpsec.fFuzz10Km(nLat, nLng); d.elModalLat.value = oFuzz.lat; d.elModalLng.value = oFuzz.lng; if (d.elModalRegion.value && !d.elModalRegion.value.includes("Ring")) d.elModalRegion.value = "Near " + d.elModalRegion.value + " (~10km Ring)"; } };
+    if (d.elModalFiles) {
+      d.elModalFiles.addEventListener("change", async function() {
+        const files = d.elModalFiles.files; if (!files || !files.length) return; if (d.elModalFilesWrap) d.elModalFilesWrap.classList.add("has-files");
+        if (elDropMain) elDropMain.textContent = "Scrubbing Metadata (" + files.length + " file(s))...";
+        const oRes = await oMMCC.oOpsec.faProcessFiles(files); oMMCC.oState.aScrubbedFiles = oRes.files;
+        if (elDropMain) elDropMain.textContent = "✅ " + oRes.files.map(function(f) { return f.name; }).join(", ");
+        if (oRes.gps) { const oFuzz = oMMCC.oOpsec.fFuzz10Km(oRes.gps.lat, oRes.gps.lng); d.elModalLat.value = oFuzz.lat; d.elModalLng.value = oFuzz.lng; if (elDropSub) elDropSub.textContent = "🛡️ Exact GPS wiped in RAM -> Snapped to ~10km sector (" + oFuzz.lat + ", " + oFuzz.lng + ")"; try { const r = await fetch("/api/reverse-fuzzy?lat=" + oFuzz.lat + "&lng=" + oFuzz.lng); const j = await r.json(); if (j && j.ok && j.region) { d.elModalRegion.value = j.region; d.elModalGeoQuery.value = j.region; } } catch (e) {} }
+        else { if (elDropSub) elDropSub.textContent = oRes.anyScrubbed ? "🛡️ Metadata scrubbed clean" : "🛡️ No embedded home GPS detected"; }
+      });
+    }
+    const fOrigUpload = oMMCC.oEvidence.faUploadFiles; oMMCC.oEvidence.faUploadFiles = async function(sFolderName, oFileList) { const aClean = (Array.isArray(oFileList) && oFileList._alreadyScrubbed) ? oFileList : (await oMMCC.oOpsec.faProcessFiles(oFileList)).files; return fOrigUpload.call(oMMCC.oEvidence, sFolderName, aClean); };
+    d.elBtnSavePin.onclick = async function() {
+      const st = oMMCC.oState; const sLatRaw = d.elModalLat.value.trim(); const sLngRaw = d.elModalLng.value.trim(); const sBodyVal = elBodySel ? elBodySel.value : (st.sActiveBody || "EARTH");
+      if (st.sModalEditFolder) { await oMMCC.oSightings.faSaveLocation({ folderName: st.sModalEditFolder, body: sBodyVal, category: d.elModalCat.value, region: d.elModalRegion.value.trim(), lat: sLatRaw === "" ? "" : Number(sLatRaw), lng: sLngRaw === "" ? "" : Number(sLngRaw), distanceEst: st.sPickedDist || "", bearing: st.sPickedDir || "", bearingDeg: st.nPickedDirDeg, waveId: d.elModalWave.value.trim(), summary: d.elModalSummary.value.trim(), coordSource: "OPSEC ~10km Sector Editor" }); d.elPinModal.classList.add("hidden"); return; }
+      const sOrigBtn = d.elBtnSavePin.textContent; d.elBtnSavePin.textContent = "Posting & Scrubbing...";
+      const sAutoTitle = d.elModalTitle.value.trim() || ((sBodyVal === "MOON" ? "Lunar Anomaly " : (d.elModalCat.value + " Sighting ")) + new Date().toISOString().replace("T", " ").slice(0, 16));
+      const aNoteParts = []; if (st.sPickedDist) aNoteParts.push("Est. Distance: " + st.sPickedDist); if (st.sPickedDir) aNoteParts.push("Looking: " + st.sPickedDir + " (" + st.nPickedDirDeg + " deg)");
+      const sFinalSummary = [aNoteParts.join(" • "), d.elModalSummary.value.trim()].filter(Boolean).join(" — ");
+      const oBody = { title: sAutoTitle, body: sBodyVal, category: d.elModalCat.value, region: d.elModalRegion.value.trim() || d.elModalGeoQuery.value.trim() || (sLatRaw ? ("Near Sector " + Number(sLatRaw).toFixed(2) + ", " + Number(sLngRaw).toFixed(2) + " (~10km Ring)") : ""), lat: sLatRaw === "" ? "" : Number(sLatRaw), lng: sLngRaw === "" ? "" : Number(sLngRaw), radiusKm: 10, distanceEst: st.sPickedDist || "", bearing: st.sPickedDir || "", bearingDeg: st.nPickedDirDeg, opsecScrubbed: true, waveId: d.elModalWave.value.trim(), summary: sFinalSummary };
+      const oRes = await fetch("/api/sightings", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(oBody) }); const oJson = await oRes.json();
+      let aUploadFiles = st.aScrubbedFiles; if (!aUploadFiles && d.elModalFiles.files && d.elModalFiles.files.length) aUploadFiles = (await oMMCC.oOpsec.faProcessFiles(d.elModalFiles.files)).files;
+      if (oJson.ok && oJson.folderName && aUploadFiles && aUploadFiles.length) { aUploadFiles._alreadyScrubbed = true; await oMMCC.oEvidence.faUploadFiles(oJson.folderName, aUploadFiles); d.elModalFiles.value = ""; }
+      if (oJson.ok && oJson.folderName && oMMCC.oGitHub.fLoadCfg()) { d.elBtnSavePin.textContent = "Syncing to GitHub..."; try { await oMMCC.oGitHub.faSyncSighting(oJson.folderName, oBody, aUploadFiles || []); } catch (e) {} }
+      d.elBtnSavePin.textContent = sOrigBtn; d.elPinModal.classList.add("hidden"); await oMMCC.oSightings.faRefresh(false);
+      const oTarget = (oJson.folderName && oMMCC.oSightings.aAll.find(function(oS) { return oS.folderName === oJson.folderName; })) || oJson.entry; if (oTarget) oMMCC.oSightings.fSelect(oTarget, true);
+    };
+    const elBtnCrew = document.getElementById("btnCrewSync"); const elGhModal = document.getElementById("ghKeyModal");
+    if (elBtnCrew && elGhModal) {
+      oMMCC.oGitHub.fSyncBtnLabel();
+      elBtnCrew.onclick = function() { const cfg = oMMCC.oGitHub.fLoadCfg() || {}; document.getElementById("ghRepo").value = cfg.repo || ""; document.getElementById("ghBranch").value = cfg.branch || "main"; document.getElementById("ghToken").value = cfg.token || ""; elGhModal.classList.remove("hidden"); };
+      (document.getElementById("btnCloseGhKey") || {}).onclick = function() { elGhModal.classList.add("hidden"); };
+      (document.getElementById("btnClearGhKey") || {}).onclick = function() { oMMCC.oGitHub.fSaveCfg(null); elGhModal.classList.add("hidden"); };
+      if (document.getElementById("btnSaveGhKey")) (document.getElementById("btnSaveGhKey") || {}).onclick = function() { oMMCC.oGitHub.fSaveCfg({ repo: document.getElementById("ghRepo").value.trim(), branch: document.getElementById("ghBranch").value.trim() || "main", token: document.getElementById("ghToken").value.trim() }); elGhModal.classList.add("hidden"); };
+    }
+  };
+  if (document.readyState === "loading") window.addEventListener("DOMContentLoaded", fWireUpgrades); else setTimeout(fWireUpgrades, 0);
+})();
+
+(function() {
+  if (!window.oMMCC) return;
+  oMMCC.oConfig.oCatColors.LEGEND = "#facc15";
+  oMMCC.oCompanion = {
+    oMesh: null, oMoonTex: null, oEarthTex: null, elHud: null, nAngle: 0.62,
+    fLoadTexFromBase: function(oBaseMap, sUrl) {
+      if (!oBaseMap || typeof oBaseMap.clone !== "function") return null;
+      const oTex = oBaseMap.clone();
+      const img = new Image(); img.crossOrigin = "anonymous";
+      img.onload = function() { oTex.image = img; oTex.needsUpdate = true; };
+      img.src = sUrl;
+      return oTex;
+    },
+    fSyncMode: function() {
+      const c = oMMCC.oCompanion; if (!c.oMesh) return;
+      const bOnMoon = (oMMCC.oState.sActiveBody === "MOON");
+      if (bOnMoon && c.oEarthTex) { c.oMesh.material.map = c.oEarthTex; c.oMesh.material.bumpMap = null; c.oMesh.scale.set(1.45, 1.45, 1.45); }
+      else if (!bOnMoon && c.oMoonTex) { c.oMesh.material.map = c.oMoonTex; c.oMesh.material.bumpMap = c.oMoonBump || null; c.oMesh.scale.set(1, 1, 1); }
+      c.oMesh.material.needsUpdate = true;
+      if (c.elHud) {
+        const elLbl = c.elHud.querySelector(".companion-lbl");
+        if (elLbl) elLbl.textContent = bOnMoon ? "🌍 EARTHRISE • Click to Fly" : "🌕 MOON • Click to Fly";
+      }
+    },
+    fBoot: function() {
+      const oW = oMMCC.oGlobe && oMMCC.oGlobe.oWorld;
+      if (!oW || typeof oW.scene !== "function") { setTimeout(oMMCC.oCompanion.fBoot, 350); return; }
+      const oScene = oW.scene();
+      let oGlobeMesh = null;
+      oScene.traverse(function(obj) {
+        if (!oGlobeMesh && obj && obj.isMesh && obj.geometry && obj.material && obj.material.map) oGlobeMesh = obj;
+      });
+      if (!oGlobeMesh || !oGlobeMesh.material || !oGlobeMesh.material.map) { setTimeout(oMMCC.oCompanion.fBoot, 400); return; }
+      const SphereGeo = oGlobeMesh.geometry.constructor;
+      const MatCls = oGlobeMesh.material.constructor;
+      const oBaseMap = oGlobeMesh.material.map;
+      const c = oMMCC.oCompanion;
+      c.oMoonTex = c.fLoadTexFromBase(oBaseMap, oMMCC.oMoon.fGetTextureUrl());
+      c.oMoonBump = c.fLoadTexFromBase(oBaseMap, oMMCC.oMoon.fGetBumpUrl());
+      c.oEarthTex = c.fLoadTexFromBase(oBaseMap, "./vendor/earth-night.jpg");
+      const oGeo = new SphereGeo(22, 48, 32);
+      const oMat = new MatCls({ map: c.oMoonTex, bumpMap: c.oMoonBump, bumpScale: 1.6 });
+      if (oMat.shininess !== undefined) oMat.shininess = 4;
+      c.oMesh = new oGlobeMesh.constructor(oGeo, oMat);
+      oScene.add(c.oMesh);
+      const elHud = document.createElement("div");
+      elHud.className = "companion-reticle";
+      elHud.title = "Click to fly between 3D Earth and 3D Moon";
+      elHud.innerHTML = "<div class=companion-ring></div><div class=companion-lbl>🌕 MOON • Click to Fly</div>";
+      elHud.onclick = function(ev) { ev.stopPropagation(); oMMCC.oGlobe.fToggleBody(); };
+      document.body.appendChild(elHud);
+      c.elHud = elHud;
+      c.fSyncMode();
+      const fOrigToggle = oMMCC.oGlobe.fToggleBody;
+      oMMCC.oGlobe.fToggleBody = async function(sForce) { await fOrigToggle.call(oMMCC.oGlobe, sForce); c.fSyncMode(); };
+      const oProjVec = c.oMesh.position.clone();
+      const fTickOrbit = function() {
+        requestAnimationFrame(fTickOrbit);
+        const oCam = oW.camera(); if (!oCam || !c.oMesh) return;
+        c.nAngle += 0.00055;
+        const nR = 265;
+        c.oMesh.position.set(Math.cos(c.nAngle) * nR, 74 * Math.sin(c.nAngle * 0.7 + 0.6), Math.sin(c.nAngle) * nR);
+        c.oMesh.rotation.y += 0.0022;
+        oProjVec.copy(c.oMesh.position).project(oCam);
+        const nDistCam = oCam.position.distanceTo(c.oMesh.position);
+        const nDistOrigin = oCam.position.length();
+        const nScreenX = (oProjVec.x * 0.5 + 0.5) * window.innerWidth;
+        const nScreenY = (-oProjVec.y * 0.5 + 0.5) * window.innerHeight;
+        const bOccludedByMainGlobe = (nDistCam > nDistOrigin) && (Math.hypot(nScreenX - window.innerWidth * 0.5, nScreenY - window.innerHeight * 0.5) < 115);
+        const bInBounds = oProjVec.z < 1 && nScreenX > 40 && nScreenX < window.innerWidth - 40 && nScreenY > 75 && nScreenY < window.innerHeight - 35 && !bOccludedByMainGlobe;
+        if (bInBounds) {
+          c.elHud.style.display = "flex";
+          c.elHud.style.left = nScreenX.toFixed(1) + "px";
+          c.elHud.style.top = nScreenY.toFixed(1) + "px";
+        } else {
+          c.elHud.style.display = "none";
+        }
+      };
+      requestAnimationFrame(fTickOrbit);
+    }
+  };
+  setTimeout(oMMCC.oCompanion.fBoot, 550);
+})();
+
+(function() {
+  if (!window.oMMCC) return;
+  const DEFAULT_DISCORD_URL = "https://discord.com/channels/965771016947253248/1578955655547453593";
+  // Static GitHub Pages fallback when /api/state is unavailable
+  const bIsLocal = (location.hostname === "127.0.0.1" || location.hostname === "localhost" || location.hostname.startsWith("192.168.") || location.hostname.startsWith("100."));
+  const fNativeFetch = window.fetch.bind(window);
+  window.fetch = async function(input, init) {
+    const sUrl = typeof input === "string" ? input : (input && input.url ? input.url : "");
+    try {
+      const r = await fNativeFetch(input, init);
+      if (r.ok || bIsLocal) return r;
+      if (sUrl.includes("/api/state")) return fNativeFetch("./data/static_state.json");
+      return r;
+    } catch (e) {
+      if (sUrl.includes("/api/state")) return fNativeFetch("./data/static_state.json");
+      throw e;
+    }
+  };
+  oMMCC.oDiscordUI = {
+    sTargetUrl: DEFAULT_DISCORD_URL,
+    faBoot: async function() {
+      const elCrewBtn = document.getElementById("btnCrewSync");
+      if (!bIsLocal && elCrewBtn) elCrewBtn.style.display = "none";
+      try {
+        const r = await fetch("/api/discord-config");
+        if (r.ok) {
+          const j = await r.json();
+          if (j && j.config) {
+            oMMCC.oDiscordUI.sTargetUrl = j.config.inviteUrl || j.config.channelUrl || DEFAULT_DISCORD_URL;
+            const elJump = document.getElementById("btnJumpDiscordSighting");
+            if (elJump) elJump.href = oMMCC.oDiscordUI.sTargetUrl;
+            if (elCrewBtn) elCrewBtn.textContent = j.config.hasBotToken ? "⚙️ Discord: ARMED" : "⚙️ Discord + GitHub";
+          }
+        }
+      } catch (e) {}
+      // On public web / GitHub Pages, clicking + Post Sighting opens Discord #ufo-sighting directly or streamlined CTA!
+      if (!bIsLocal && oMMCC.oDom.elBtnNewPin) { oMMCC.oDom.elBtnNewPin.onclick = function() { oMMCC.oUI.fOpenCreateModal(); }; }
+      // Wire Sync Config Modal
+      const elModal = document.getElementById("ghKeyModal");
+      const elStatus = document.getElementById("discSyncStatus");
+      if (elCrewBtn && elModal && bIsLocal) {
+        elCrewBtn.onclick = async function() {
+          elStatus.textContent = "Loading server sync config...";
+          elModal.classList.remove("hidden");
+          try {
+            const r = await fetch("/api/discord-config"); const j = await r.json();
+            if (j && j.config) {
+              document.getElementById("discChannelUrl").value = j.config.channelUrl || DEFAULT_DISCORD_URL;
+              document.getElementById("discInviteUrl").value = j.config.inviteUrl || "";
+              document.getElementById("discBotToken").value = j.config.hasBotToken ? "__KEEP__" : "";
+              document.getElementById("ghRepo").value = j.config.ghRepo || "";
+              document.getElementById("ghBranch").value = j.config.ghBranch || "main";
+              document.getElementById("ghToken").value = j.config.hasGhToken ? "__KEEP__" : "";
+              elStatus.textContent = j.config.hasBotToken ? "✅ Discord Bot Token stored — polling #ufo-sighting every " + j.config.pollSeconds + "s" : "Paste Discord Bot Token to start auto-ingesting #ufo-sighting threads.";
+            }
+          } catch (e) { elStatus.textContent = "Could not reach local server."; }
+        };
+        const fSave = async function() {
+          elStatus.textContent = "Saving...";
+          const r = await fetch("/api/discord-config", {
+            method: "POST", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              inviteUrl: document.getElementById("discInviteUrl").value.trim(),
+              botToken: document.getElementById("discBotToken").value.trim(),
+              ghRepo: document.getElementById("ghRepo").value.trim(),
+              ghBranch: document.getElementById("ghBranch").value.trim() || "main",
+              ghToken: document.getElementById("ghToken").value.trim()
+            })
+          });
+          const j = await r.json();
+          if (j && j.ok) {
+            oMMCC.oDiscordUI.sTargetUrl = j.config.inviteUrl || j.config.channelUrl || DEFAULT_DISCORD_URL;
+            const elJump = document.getElementById("btnJumpDiscordSighting"); if (elJump) elJump.href = oMMCC.oDiscordUI.sTargetUrl;
+            elCrewBtn.textContent = j.config.hasBotToken ? "⚙️ Discord: ARMED" : "⚙️ Discord + GitHub";
+            elStatus.textContent = "✅ Saved! Click Sync Now to test #ufo-sighting.";
+          }
+        };
+        (document.getElementById("btnSaveGhKey") || {}).onclick = fSave;
+        if (document.getElementById("btnSyncDiscordNow")) (document.getElementById("btnSyncDiscordNow") || {}).onclick = async function() {
+          await fSave();
+          elStatus.textContent = "⚡ Scanning Discord #ufo-sighting (1578955655547453593)...";
+          const r = await fetch("/api/discord-sync", { method: "POST" });
+          const j = await r.json();
+          elStatus.textContent = j.ok ? ("✅ #" + (j.channelName || "ufo-sighting") + ": " + j.threadsScanned + " thread(s) checked • +" + j.newFolders + " folder(s), +" + j.newFiles + " file(s)!") : ("⚠️ " + j.error);
+          if (j.ok && (j.newFolders > 0 || j.newFiles > 0)) await oMMCC.oSightings.faRefresh(false);
+        };
+      }
+      // Inject Discord Thread button into right-hand Forensic Drawer when a sighting came from #ufo-sighting
+      const fPrevSel = oMMCC.oSightings.fSelect;
+      oMMCC.oSightings.fSelect = function(oItem, bFlyTo) {
+        fPrevSel.call(oMMCC.oSightings, oItem, bFlyTo);
+        let elThBtn = document.getElementById("btnLegacyBottomDiscordThread");
+        if (!elThBtn && oMMCC.oDom.elLocActions) {
+          elThBtn = document.createElement("a");
+          elThBtn.id = "btnLegacyBottomDiscordThread";
+          elThBtn.target = "_blank"; elThBtn.rel = "noopener";
+          elThBtn.className = "btn-mini";
+          elThBtn.style.cssText = "background:#5865F2;border:1px solid #818cf8;color:#fff;text-decoration:none;font-weight:700;";
+          elThBtn.textContent = "💬 Discord Thread";
+          oMMCC.oDom.elLocActions.prepend(elThBtn);
+        }
+        if (elThBtn) {
+          const sThUrl = oItem.discordThreadUrl || (String(oItem.source || "").startsWith("https://discord.com/channels/") ? oItem.source : "");
+          elThBtn.style.display = sThUrl ? "inline-flex" : "none";
+          if (sThUrl) elThBtn.href = sThUrl;
+        }
+      };
+    }
+  };
+  setTimeout(function() { oMMCC.oDiscordUI.faBoot(); }, 250);
+})();
+
+// >>> TOP_DRAWER_DISCORD_BAR
+(function() {
+  if (!window.oMMCC || !oMMCC.oSightings) return;
+  const FORUM_CHANNEL_URL = "https://discord.com/channels/965771016947253248/1578955655547453593";
+  const GUILD_PREFIX = "https://discord.com/channels/965771016947253248/";
+  const fFmtPostDate = function(sIso) {
+    if (!sIso) return "";
+    const d = new Date(sIso);
+    if (isNaN(d.getTime())) return String(sIso).slice(0, 16);
+    return d.toLocaleString(undefined, { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" });
+  };
+  const fExtractThreadId = function(oItem) {
+    if (!oItem) return "";
+    if (oItem.discordThreadId) return String(oItem.discordThreadId);
+    const sCand = String(oItem.discordThreadUrl || oItem.source || "");
+    const iPos = sCand.indexOf(GUILD_PREFIX);
+    if (iPos !== -1) {
+      const sId = sCand.slice(iPos + GUILD_PREFIX.length).split("/")[0].split("?")[0].trim();
+      if (sId && sId !== "1578955655547453593") return sId;
+    }
+    return "";
+  };
+  const fPaintDiscordCard = function(oItem, oLiveOverride) {
+    const elBadge = document.getElementById("dlpBadge");
+    const elAuthor = document.getElementById("dlpAuthor");
+    const elMeta = document.getElementById("dlpMeta");
+    const elBody = document.getElementById("dlpBody");
+    const elThreadBtn = document.getElementById("btnOpenDiscordThread");
+    const elChanBtn = document.getElementById("btnOpenDiscordChannel");
+    const elRegion = document.getElementById("dRegion");
+    if (!elThreadBtn) return;
+    const sThreadId = fExtractThreadId(oItem);
+    const sThreadUrl = sThreadId ? (GUILD_PREFIX + sThreadId) : "";
+    if (sThreadId && oItem) {
+      const src = Object.assign({}, oItem, oLiveOverride || {});
+      const sTargetHref = src.latestPostUrl || sThreadUrl;
+      const sWho = src.latestPostAuthor || src.discordAuthor || "witness";
+      const sWhen = fFmtPostDate(src.latestPostTs || src.ts || src.date);
+      const nCnt = Number(src.discordReplyCount || 1);
+      const sRawSnip = String(src.latestPostText || src.summary || oItem.title || "");
+      const iWit = sRawSnip.indexOf("[Witness:");
+      const sSnippet = (iWit !== -1 ? sRawSnip.slice(0, iWit) : sRawSnip).trim();
+      if (elBadge) elBadge.textContent = "💬 LATEST POST";
+      if (elAuthor) { elAuthor.textContent = "@" + sWho; elAuthor.style.display = "inline"; }
+      if (elMeta) elMeta.textContent = (sWhen ? sWhen : "") + (nCnt > 0 ? (" • " + nCnt + (nCnt === 1 ? " post" : " posts")) : "");
+      if (elBody) { elBody.textContent = "“" + sSnippet + "”"; elBody.style.display = "block"; }
+      elThreadBtn.href = sTargetHref;
+      elThreadBtn.textContent = "💬 Join the conversation ↗";
+      elThreadBtn.style.background = "#5865F2";
+      if (elChanBtn) { elChanBtn.href = FORUM_CHANNEL_URL; elChanBtn.style.display = "inline-flex"; }
+      if (elRegion && elRegion.textContent && elRegion.textContent.indexOf("Discord") !== -1) {
+        const sRegTxt = elRegion.textContent.split("#ufo-sightings").join("__UFOS__").split("#ufo-sighting").join("#ufo-sightings").split("__UFOS__").join("#ufo-sightings");
+        elRegion.innerHTML = "";
+        const elRegLink = document.createElement("a");
+        elRegLink.href = sThreadUrl; elRegLink.target = "_blank"; elRegLink.rel = "noopener";
+        elRegLink.style.cssText = "color:#38bdf8;text-decoration:underline;text-underline-offset:2px;font-weight:600;";
+        elRegLink.textContent = sRegTxt;
+        elRegion.appendChild(elRegLink);
+      }
+    } else {
+      if (elBadge) elBadge.textContent = "📡 #UFO-SIGHTINGS FORUM";
+      if (elAuthor) { elAuthor.textContent = ""; elAuthor.style.display = "none"; }
+      if (elMeta) elMeta.textContent = "Community Evidence Channel";
+      if (elBody) { elBody.textContent = ""; elBody.style.display = "none"; }
+      elThreadBtn.href = FORUM_CHANNEL_URL;
+      elThreadBtn.textContent = "💬 Join the conversation in #ufo-sightings ↗";
+      elThreadBtn.style.background = "rgba(88,101,242,0.34)";
+      if (elChanBtn) elChanBtn.style.display = "none";
+    }
+  };
+  let sActiveFetchThread = "";
+  const fHandleSelect = function(oItem) {
+    fPaintDiscordCard(oItem, null);
+    const sThreadId = fExtractThreadId(oItem);
+    sActiveFetchThread = sThreadId;
+    if (sThreadId && (location.hostname === "127.0.0.1" || location.hostname === "localhost")) {
+      fetch("/api/discord-thread-latest?threadId=" + encodeURIComponent(sThreadId)).then(function(r) { return r.json(); }).then(function(j) {
+        if (j && j.ok && sActiveFetchThread === sThreadId) {
+          Object.assign(oItem, j);
+          fPaintDiscordCard(oItem, j);
+        }
+      }).catch(function() {});
+    }
+  };
+  const fPrevSelect = oMMCC.oSightings.fSelect;
+  oMMCC.oSightings.fSelect = function(oItem, bFlyTo) {
+    const r = fPrevSelect.apply(this, arguments);
+    fHandleSelect(oItem);
+    return r;
+  };
+  setTimeout(function() {
+    const cur = (oMMCC.oSightings && oMMCC.oSightings.oSelected) || (oMMCC.oSightings.aAll && oMMCC.oSightings.aAll[0]) || null;
+    if (cur) fHandleSelect(cur);
+  }, 600);
+})();
+// <<< TOP_DRAWER_DISCORD_BAR

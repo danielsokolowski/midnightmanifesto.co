@@ -1,0 +1,16 @@
+{
+  "title": "1966 Lunar Orbiter II \"Blair Cuspids\" Obelisk Spires",
+  "category": "LEGEND",
+  "body": "MOON",
+  "lat": 2.15,
+  "lng": 20.85,
+  "radiusKm": 12,
+  "opsecScrubbed": false,
+  "coordSource": "NASA Frame LO-II-P-6-H-1 (2.68N, 24.05E)",
+  "date": "1966-11-20T18:35:00Z",
+  "region": "Western Mare Tranquillitatis (Moon)",
+  "tamperScore": 6,
+  "verdict": "LEGEND SITE // NASA ORBITER II GEOMETRIC SHADOWS",
+  "source": "NASA Lunar Orbiter II Frame LO-II-P-6-H-1 / William Blair",
+  "summary": "Eight geometric, high-albedo vertical projections casting long pyramidal/obelisk shadows across western Mare Tranquillitatis, tallest estimated at ~213 meters (700 ft) via low-sun-angle shadow trigonometry."
+}
