@@ -29,7 +29,7 @@
       "discordAuthor": "stribe",
       "waveId": "",
       "tamperScore": 75,
-      "verdict": "UNPLOTTED (DROP GPS MEDIA OR sightinglocation.json)",
+      "verdict": "SYNTHETIC / TAMPER ALERT: AI/SYNTHETIC TAG (C2PA.ASSERTIONS) • OPSEC ~10KM OK • UNPLOTTED",
       "source": "https://discord.com/channels/965771016947253248/1578970332294025226",
       "summary": "Submitted via Midnight Manifesto #ufo-sightings Discord channel. [Witness: @stribe]",
       "mediaUrl": "sightings/This%20is%20a%20test%20post%20with%20no%20ufo%20sighting/Two_Twenty_Terabytes.mp4",
@@ -109,8 +109,8 @@
       "latestPostUrl": "",
       "discordAuthor": "",
       "waveId": "",
-      "tamperScore": 29,
-      "verdict": "UPLOAD SCAN: STRIPPED CONTAINER META",
+      "tamperScore": 30,
+      "verdict": "UPLOAD SCAN: STRIPPED VIDEO META",
       "source": "sightings/Texas UFO Sighting",
       "summary": "This is an exampmle",
       "mediaUrl": "sightings/Texas%20UFO%20Sighting/701ABA96-72DA-493A-A7CB-B4DDC013C4A4.mov",
@@ -797,7 +797,7 @@
       "color": "#f59e0b"
     }
   ],
-  "signature": "661a4c693caa6467",
+  "signature": "2fd11119a7204212",
   "stats": {
     "total": 18,
     "folderCount": 18,
