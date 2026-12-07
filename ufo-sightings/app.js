@@ -1858,7 +1858,7 @@ const oMMCC = {
         if (st.bViewportFullscreen) oMMCC.oViewport.fToggleFullscreen(false);
         d.elVideo.pause(); d.elAudio.pause(); oMMCC.oSightings.oSelected = null; d.elDrawer.classList.add('hidden'); document.body.classList.remove('drawer-open'); oMMCC.oUI.fRenderAll(); /*CLOSE_OFFSET*/ oMMCC.oGlobe.fSyncViewOffset(); requestAnimationFrame(oMMCC.oGlobe.fSyncViewOffset);
       };
-      d.elSearchBox.oninput = function(oEv) {
+      if (d.elSearchBox) d.elSearchBox.oninput = function(oEv) {
         st.sSearchTerm = oEv.target.value.trim().toLowerCase();
         oMMCC.oUI.fRenderAll();
         const aHits = oMMCC.oSightings.fGetFiltered().filter(function(oX) { return oX.hasCoords !== false; });
@@ -1884,7 +1884,7 @@ const oMMCC = {
         const sNext = aOrder[(nCur + 1) % aOrder.length];
         oMMCC.oGlobe.faApplySkin(sNext);
       };
-      d.elBtnTour.onclick = function(oEv) {
+      if (d.elBtnTour) d.elBtnTour.onclick = function(oEv) {
         if (st.nTourTimerId) {
           clearInterval(st.nTourTimerId); st.nTourTimerId = null; oEv.target.textContent = 'Auto-Tour: OFF';
         } else {
