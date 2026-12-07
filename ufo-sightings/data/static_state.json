@@ -109,8 +109,8 @@
       "latestPostUrl": "",
       "discordAuthor": "",
       "waveId": "",
-      "tamperScore": 29,
-      "verdict": "UPLOAD SCAN: STRIPPED CONTAINER META",
+      "tamperScore": 30,
+      "verdict": "UPLOAD SCAN: STRIPPED VIDEO META",
       "source": "sightings/Texas UFO Sighting",
       "summary": "This is an exampmle",
       "mediaUrl": "sightings/Texas%20UFO%20Sighting/701ABA96-72DA-493A-A7CB-B4DDC013C4A4.mov",
@@ -797,7 +797,7 @@
       "color": "#f59e0b"
     }
   ],
-  "signature": "0aaa7f06abe9617c",
+  "signature": "0973e7abf078a0ad",
   "stats": {
     "total": 18,
     "folderCount": 18,
