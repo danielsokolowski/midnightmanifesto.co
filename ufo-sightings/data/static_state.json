@@ -46,149 +46,6 @@
       ]
     },
     {
-      "id": "dir-481cb12e8d",
-      "folderName": "Texas UFO Sighting",
-      "isFolder": true,
-      "hasCoords": true,
-      "coordSource": "UI Globe Click",
-      "ts": "2026-12-02T20:16:38.500Z",
-      "title": "Texas UFO Sighting",
-      "category": "UAP",
-      "region": "Conway County, Arkansas, US",
-      "lat": 35.11427,
-      "lng": -92.86102,
-      "body": "EARTH",
-      "radiusKm": 10,
-      "distanceEst": "",
-      "bearing": "",
-      "bearingDeg": null,
-      "opsecScrubbed": false,
-      "discordThreadId": "",
-      "discordThreadUrl": "",
-      "discordReplyCount": 0,
-      "latestPostId": "",
-      "latestPostText": "",
-      "latestPostAuthor": "",
-      "latestPostTs": "",
-      "latestPostUrl": "",
-      "discordAuthor": "",
-      "waveId": "",
-      "tamperScore": 30,
-      "verdict": "UPLOAD SCAN: STRIPPED VIDEO META",
-      "source": "sightings/Texas UFO Sighting",
-      "summary": "This is an exampmle",
-      "mediaUrl": "sightings/Texas%20UFO%20Sighting/701ABA96-72DA-493A-A7CB-B4DDC013C4A4.mov",
-      "bookmarks": [
-        {
-          "id": "bm-mxb4k80j-7ro",
-          "mediaMode": "img",
-          "sourceFile": "snap_F807_NS_33833.png",
-          "snapFile": "snap_IMG_RAW_16975.png",
-          "snapUrl": "sightings/Texas%20UFO%20Sighting/snap_IMG_RAW_16975.png",
-          "timeSec": 0,
-          "frame": 0,
-          "filter": "RAW",
-          "createdAt": "2026-12-06T00:50:17.107Z"
-        },
-        {
-          "id": "bm-mx6nq99f-kku",
-          "mediaMode": "video",
-          "sourceFile": "701ABA96-72DA-493A-A7CB-B4DDC013C4A4.mov",
-          "snapFile": "snap_F752_NS_80466.png",
-          "snapUrl": "sightings/Texas%20UFO%20Sighting/snap_F752_NS_80466.png",
-          "timeSec": 25.052,
-          "frame": 752,
-          "filter": "NS",
-          "createdAt": "2026-12-02T21:48:00.483Z"
-        },
-        {
-          "id": "bm-mx6nregw-nh3",
-          "mediaMode": "video",
-          "sourceFile": "701ABA96-72DA-493A-A7CB-B4DDC013C4A4.mov",
-          "snapFile": "snap_F807_NS_33833.png",
-          "snapUrl": "sightings/Texas%20UFO%20Sighting/snap_F807_NS_33833.png",
-          "timeSec": 26.914,
-          "frame": 807,
-          "filter": "NS",
-          "createdAt": "2026-12-02T21:48:53.888Z"
-        }
-      ],
-      "files": [
-        {
-          "name": "701ABA96-72DA-493A-A7CB-B4DDC013C4A4.mov",
-          "ext": ".mov",
-          "kind": "video",
-          "size": 6853345,
-          "mtime": "2026-12-02T19:37:48.665Z",
-          "url": "sightings/Texas%20UFO%20Sighting/701ABA96-72DA-493A-A7CB-B4DDC013C4A4.mov"
-        },
-        {
-          "name": "sample image.jpg",
-          "ext": ".jpg",
-          "kind": "image",
-          "size": 4064,
-          "mtime": "2026-12-02T20:15:10.614Z",
-          "url": "sightings/Texas%20UFO%20Sighting/sample%20image.jpg"
-        },
-        {
-          "name": "snap_F752_NS_80466.png",
-          "ext": ".png",
-          "kind": "image",
-          "size": 137826,
-          "mtime": "2026-12-02T21:48:00.476Z",
-          "url": "sightings/Texas%20UFO%20Sighting/snap_F752_NS_80466.png"
-        },
-        {
-          "name": "snap_F807_NS_33833.png",
-          "ext": ".png",
-          "kind": "image",
-          "size": 179413,
-          "mtime": "2026-12-02T21:48:53.884Z",
-          "url": "sightings/Texas%20UFO%20Sighting/snap_F807_NS_33833.png"
-        },
-        {
-          "name": "snap_IMG_RAW_16975.png",
-          "ext": ".png",
-          "kind": "image",
-          "size": 208551,
-          "mtime": "2026-12-06T00:50:17.104Z",
-          "url": "sightings/Texas%20UFO%20Sighting/snap_IMG_RAW_16975.png"
-        },
-        {
-          "name": "file-sample_100kB.docx",
-          "ext": ".docx",
-          "kind": "docx",
-          "size": 112607,
-          "mtime": "2026-12-03T00:48:03.365Z",
-          "url": "sightings/Texas%20UFO%20Sighting/file-sample_100kB.docx"
-        },
-        {
-          "name": "file-sample_150kB.pdf",
-          "ext": ".pdf",
-          "kind": "pdf",
-          "size": 142786,
-          "mtime": "2026-12-02T19:41:41.689Z",
-          "url": "sightings/Texas%20UFO%20Sighting/file-sample_150kB.pdf"
-        },
-        {
-          "name": "sample.txt",
-          "ext": ".txt",
-          "kind": "text",
-          "size": 19,
-          "mtime": "2026-12-02T20:25:17.984Z",
-          "url": "sightings/Texas%20UFO%20Sighting/sample.txt"
-        },
-        {
-          "name": "Sample2.txt",
-          "ext": ".txt",
-          "kind": "text",
-          "size": 28,
-          "mtime": "2026-12-06T00:46:58.605Z",
-          "url": "sightings/Texas%20UFO%20Sighting/Sample2.txt"
-        }
-      ]
-    },
-    {
       "id": "dir-38bc98649f",
       "folderName": "Lake Erie Stationary Dual Amber Orbs & Low Helo Intercept",
       "isFolder": true,
@@ -761,12 +618,12 @@
       "color": "#f59e0b"
     }
   ],
-  "signature": "f21aff96615acbb3",
+  "signature": "0882b3402c68f55f",
   "stats": {
-    "total": 17,
-    "folderCount": 17,
-    "plottedCount": 17,
-    "evidenceFilesCount": 10,
+    "total": 16,
+    "folderCount": 16,
+    "plottedCount": 16,
+    "evidenceFilesCount": 1,
     "liveCount": 0
   },
   "discordChannelUrl": "https://discord.com/channels/965771016947253248/1578955655547453593"
