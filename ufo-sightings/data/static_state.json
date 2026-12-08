@@ -46,51 +46,6 @@
       ]
     },
     {
-      "id": "dir-cdb06d2bd4",
-      "folderName": "Minnesota UFO Sighting",
-      "isFolder": true,
-      "hasCoords": true,
-      "coordSource": "Discord #ufo-sightings (~10km OPSEC)",
-      "ts": "2026-12-07T23:08:26.491000+00:00",
-      "title": "Minnesota UFO Sighting",
-      "category": "UAP",
-      "region": "Near Minnesota, USA (~10km Ring)",
-      "lat": 46.385,
-      "lng": -94.597,
-      "body": "EARTH",
-      "radiusKm": 10,
-      "distanceEst": "",
-      "bearing": "",
-      "bearingDeg": 0,
-      "opsecScrubbed": true,
-      "discordThreadId": "1579635731033366648",
-      "discordThreadUrl": "https://discord.com/channels/965771016947253248/1579635731033366648",
-      "discordReplyCount": 4,
-      "latestPostId": "1579696864155013361",
-      "latestPostText": "Damn okay i'll fix it",
-      "latestPostAuthor": "stribe",
-      "latestPostTs": "2026-12-08T03:11:21.763000+00:00",
-      "latestPostUrl": "https://discord.com/channels/965771016947253248/1579635731033366648/1579696864155013361",
-      "discordAuthor": "stribe",
-      "waveId": "",
-      "tamperScore": 9,
-      "verdict": "UPLOAD SCAN: NATIVE CAPTURE META • OPSEC ~10KM OK",
-      "source": "https://discord.com/channels/965771016947253248/1579635731033366648",
-      "summary": "see time stamp starting from 23 seconds or so. [Witness: @stribe]",
-      "mediaUrl": "sightings/Minnesota%20UFO%20Sighting/eb8b708b-af06-45a9-9f76-a4fad6951dc3.mp4",
-      "bookmarks": [],
-      "files": [
-        {
-          "name": "eb8b708b-af06-45a9-9f76-a4fad6951dc3.mp4",
-          "ext": ".mp4",
-          "kind": "video",
-          "size": 4232763,
-          "mtime": "2026-12-07T23:08:25.636Z",
-          "url": "sightings/Minnesota%20UFO%20Sighting/eb8b708b-af06-45a9-9f76-a4fad6951dc3.mp4"
-        }
-      ]
-    },
-    {
       "id": "dir-38bc98649f",
       "folderName": "Lake Erie Stationary Dual Amber Orbs & Low Helo Intercept",
       "isFolder": true,
@@ -663,12 +618,12 @@
       "color": "#f59e0b"
     }
   ],
-  "signature": "0b4f5730e3b7d5fe",
+  "signature": "f00b1be98f3df53d",
   "stats": {
-    "total": 17,
-    "folderCount": 17,
-    "plottedCount": 17,
-    "evidenceFilesCount": 2,
+    "total": 16,
+    "folderCount": 16,
+    "plottedCount": 16,
+    "evidenceFilesCount": 1,
     "liveCount": 0
   },
   "discordChannelUrl": "https://discord.com/channels/965771016947253248/1578955655547453593"
