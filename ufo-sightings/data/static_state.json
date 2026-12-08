@@ -20,12 +20,12 @@
       "opsecScrubbed": true,
       "discordThreadId": "1579635731033366648",
       "discordThreadUrl": "https://discord.com/channels/965771016947253248/1579635731033366648",
-      "discordReplyCount": 1,
-      "latestPostId": "1579635731033366648",
-      "latestPostText": "see time stamp starting from 23 seconds or so.",
-      "latestPostAuthor": "stribe",
-      "latestPostTs": "2026-12-07T23:08:26.491000+00:00",
-      "latestPostUrl": "https://discord.com/channels/965771016947253248/1579635731033366648/1579635731033366648",
+      "discordReplyCount": 3,
+      "latestPostId": "1579696050367889449",
+      "latestPostText": "<@1161469361861709906> has reached level **6**. GG!",
+      "latestPostAuthor": "Arcane",
+      "latestPostTs": "2026-12-08T03:08:07.741000+00:00",
+      "latestPostUrl": "https://discord.com/channels/965771016947253248/1579635731033366648/1579696050367889449",
       "discordAuthor": "stribe",
       "waveId": "",
       "tamperScore": 9,
@@ -761,7 +761,7 @@
       "color": "#f59e0b"
     }
   ],
-  "signature": "44e0bc105b1256ce",
+  "signature": "f21aff96615acbb3",
   "stats": {
     "total": 17,
     "folderCount": 17,
