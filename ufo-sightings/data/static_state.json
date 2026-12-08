@@ -46,51 +46,6 @@
       ]
     },
     {
-      "id": "dir-e72bbd6950",
-      "folderName": "This is a test post with no ufo sighting",
-      "isFolder": true,
-      "hasCoords": false,
-      "coordSource": "",
-      "ts": "2026-12-06T03:04:23.069000+00:00",
-      "title": "This is a test post with no ufo sighting",
-      "category": "UAP",
-      "region": "Discord #ufo-sightings (Unplotted)",
-      "lat": 0,
-      "lng": 0,
-      "body": "EARTH",
-      "radiusKm": 10,
-      "distanceEst": "",
-      "bearing": "",
-      "bearingDeg": 0,
-      "opsecScrubbed": true,
-      "discordThreadId": "1578970332294025226",
-      "discordThreadUrl": "https://discord.com/channels/965771016947253248/1578970332294025226",
-      "discordReplyCount": 3,
-      "latestPostId": "1579008541883105373",
-      "latestPostText": "The official website and open will be soon. He's just working at a couple fixes",
-      "latestPostAuthor": "𝙳͕𝚎̇𝚌̍𝚔̩𝚎̩𝚛 𝙼̩𝚊̞𝚌",
-      "latestPostTs": "2026-12-06T05:36:12.945000+00:00",
-      "latestPostUrl": "https://discord.com/channels/965771016947253248/1578970332294025226/1579008541883105373",
-      "discordAuthor": "stribe",
-      "waveId": "",
-      "tamperScore": 75,
-      "verdict": "SYNTHETIC / TAMPER ALERT: AI/SYNTHETIC TAG (C2PA.ASSERTIONS) • OPSEC ~10KM OK • UNPLOTTED",
-      "source": "https://discord.com/channels/965771016947253248/1578970332294025226",
-      "summary": "Submitted via Midnight Manifesto #ufo-sightings Discord channel. [Witness: @stribe]",
-      "mediaUrl": "sightings/This%20is%20a%20test%20post%20with%20no%20ufo%20sighting/Two_Twenty_Terabytes.mp4",
-      "bookmarks": [],
-      "files": [
-        {
-          "name": "Two_Twenty_Terabytes.mp4",
-          "ext": ".mp4",
-          "kind": "video",
-          "size": 9842433,
-          "mtime": "2026-12-06T03:04:17.599Z",
-          "url": "sightings/This%20is%20a%20test%20post%20with%20no%20ufo%20sighting/Two_Twenty_Terabytes.mp4"
-        }
-      ]
-    },
-    {
       "id": "dir-76f632976e",
       "folderName": "Upcoming Episode",
       "isFolder": true,
@@ -842,12 +797,12 @@
       "color": "#f59e0b"
     }
   ],
-  "signature": "80127e3ab467ecc8",
+  "signature": "9a60496baca73b59",
   "stats": {
-    "total": 19,
-    "folderCount": 19,
+    "total": 18,
+    "folderCount": 18,
     "plottedCount": 17,
-    "evidenceFilesCount": 11,
+    "evidenceFilesCount": 10,
     "liveCount": 0
   },
   "discordChannelUrl": "https://discord.com/channels/965771016947253248/1578955655547453593"
