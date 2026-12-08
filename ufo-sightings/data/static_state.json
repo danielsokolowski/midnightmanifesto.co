@@ -28,7 +28,7 @@
       "latestPostUrl": "https://discord.com/channels/965771016947253248/1579635731033366648/1579635731033366648",
       "discordAuthor": "stribe",
       "waveId": "",
-      "tamperScore": 9,
+      "tamperScore": 8,
       "verdict": "UNPLOTTED (DROP GPS MEDIA OR sightinglocation.json)",
       "source": "https://discord.com/channels/965771016947253248/1579635731033366648",
       "summary": "see time stamp starting from 23 seconds or so. [Witness: @stribe]",
@@ -154,8 +154,8 @@
       "latestPostUrl": "",
       "discordAuthor": "",
       "waveId": "",
-      "tamperScore": 30,
-      "verdict": "UPLOAD SCAN: STRIPPED VIDEO META",
+      "tamperScore": 29,
+      "verdict": "UPLOAD SCAN: STRIPPED CONTAINER META",
       "source": "sightings/Texas UFO Sighting",
       "summary": "This is an exampmle",
       "mediaUrl": "sightings/Texas%20UFO%20Sighting/701ABA96-72DA-493A-A7CB-B4DDC013C4A4.mov",
@@ -842,7 +842,7 @@
       "color": "#f59e0b"
     }
   ],
-  "signature": "1b453e27db57ff46",
+  "signature": "f70e61956a9a08a0",
   "stats": {
     "total": 19,
     "folderCount": 19,
