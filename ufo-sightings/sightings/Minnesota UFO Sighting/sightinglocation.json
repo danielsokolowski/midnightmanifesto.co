@@ -2,7 +2,7 @@
   "title": "Minnesota UFO Sighting",
   "category": "UAP",
   "body": "EARTH",
-  "region": "Discord #ufo-sightings (Unplotted)",
+  "region": "Near Minnesota, USA (~10km Ring)",
   "radiusKm": 10,
   "bearing": "",
   "bearingDeg": null,
@@ -18,8 +18,26 @@
   "latestPostUrl": "https://discord.com/channels/965771016947253248/1579635731033366648/1579635731033366648",
   "coordSource": "Discord #ufo-sightings (~10km OPSEC)",
   "date": "2026-12-07T23:08:26.491000+00:00",
-  "tamperScore": 18,
-  "verdict": "DISCORD #UFO-SIGHTINGS // OPSEC SCRUBBED",
+  "tamperScore": 9,
+  "verdict": "UPLOAD SCAN: NATIVE CAPTURE META • OPSEC ~10KM OK",
   "source": "https://discord.com/channels/965771016947253248/1579635731033366648",
-  "summary": "see time stamp starting from 23 seconds or so. [Witness: @stribe]"
+  "summary": "see time stamp starting from 23 seconds or so. [Witness: @stribe]",
+  "forensicScan": {
+    "sig": "v2|eb8b708b-af06-45a9-9f76-a4fad6951dc3.mp4:4232763",
+    "scannedAt": "2026-12-08T00:41:25.237Z",
+    "primaryScore": 9,
+    "filesScanned": 1,
+    "items": [
+      {
+        "file": "eb8b708b-af06-45a9-9f76-a4fad6951dc3.mp4",
+        "score": 9,
+        "flags": [
+          "NATIVE CAPTURE META",
+          "OPSEC ~10KM OK"
+        ]
+      }
+    ]
+  },
+  "lat": 46.385,
+  "lng": -94.597
 }
