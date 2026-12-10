@@ -124,7 +124,7 @@
     .cmd-chip {
       display: inline-block; color: #fff; background: rgba(255, 51, 255, 0.34);
       border: 1px solid var(--mag-hi); padding: 3px 11px; margin: 4px 6px 4px 0;
-      border-radius: 4px; cursor: pointer; font-weight: bold; text-shadow: var(--glow);
+      border-radius: 4px; cursor: pointer; font-weight: bold; text-decoration: none; text-shadow: var(--glow);
       box-shadow: 0 0 10px rgba(255, 0, 255, 0.35);
     }
     .cmd-chip:hover { background: #fff; color: #14001f; text-shadow: none; box-shadow: 0 0 16px #ff66ff; }
@@ -166,12 +166,6 @@
       <div><span class="status-dot"></span>MIDNIGHT_MANIFESTO<span class="tty-node"> // TTY-NODE-01</span></div>
       <div class="header-right">
         <span class="baud-status">BAUD: 28800 // CARRIER: LOCKED</span>
-        <a href="https://www.youtube.com/@MidnightManifesto-MNX" target="_blank" rel="noopener noreferrer" class="yt-pill" id="yt-pill-btn" title="Watch Midnight Manifesto on YouTube">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.5 31.5 0 0 0 0 12a31.5 31.5 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.5 31.5 0 0 0 24 12a31.5 31.5 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/>
-          </svg>
-          YOUTUBE
-        </a>
       </div>
     </header>
     <section class="terminal-body" id="terminal-output"></section>
@@ -192,6 +186,7 @@
 
     const DISCORD_URL = "https://discord.gg/2H7Qshhqhx";
     const YOUTUBE_URL = "https://www.youtube.com/@MidnightManifesto-MNX";
+    const UFO_SIGHTINGS_URL = "https://discord.com/channels/965771016947253248/1578955655547453593";
     const WELCOME_MESSAGE = ((document.querySelector('meta[name="description"]')?.getAttribute("content") || "").trim() + " ");
     const ENCODED_USER = "ZGVja2VyLm1hYy5yZXNlYXJjaA==";
     const ENCODED_DOMAIN = "Z21haWwuY29t";              
@@ -240,7 +235,6 @@
     const terminalBox = document.getElementById("terminal-box");
     const mediaPlayer = document.getElementById("media-player");
     const logoBtn = document.getElementById("logo-btn");
-    const ytPillBtn = document.getElementById("yt-pill-btn");
     const canvas = document.getElementById("visualizer");
     const ctx = canvas.getContext("2d");
 
@@ -486,14 +480,15 @@
 
     function printMenu() {
       printLine(
-        'AVAILABLE COMMANDS (TYPE BELOW OR TAP TO EXECUTE):<br/>' +
-        '<span class="cmd-chip" data-cmd="play song">[ play song ]</span>' +
-        '<span class="cmd-chip" data-cmd="ls /music">[ ls /music ]</span>' +
-        '<span class="cmd-chip" data-cmd="join discord">[ join discord ]</span>' +
-        '<span class="cmd-chip" data-cmd="youtube">[ youtube ]</span>' +
-        '<span class="cmd-chip" data-cmd="stop">[ stop ]</span>' +
-        '<span class="cmd-chip" data-cmd="contact">[ contact ]</span>' +
-        '<span class="cmd-chip" data-cmd="help">[ help ]</span>',
+        "AVAILABLE COMMANDS (TYPE BELOW OR TAP TO EXECUTE):<br/>" +
+        "<span class=\"cmd-chip\" data-cmd=\"play song\">[ play song ]</span>" +
+        "<span class=\"cmd-chip\" data-cmd=\"stop\">[ stop ]</span>" +
+        "<span class=\"cmd-chip\" data-cmd=\"ls /music\">[ ls /music ]</span>" +
+        "<span class=\"cmd-chip\" data-cmd=\"join discord\">[ join discord ]</span>" +
+        "<span class=\"cmd-chip\" data-cmd=\"youtube\">[ youtube ]</span>" +
+        "<span class=\"cmd-chip\" data-cmd=\"contact\">[ contact ]</span>" +
+        "<span class=\"cmd-chip\" data-cmd=\"help\">[ help ]</span>" +
+        "<a href=\"" + UFO_SIGHTINGS_URL + "\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cmd-chip\" data-cmd=\"#ufo-sightings\">[ #ufo-sightings ]</a>",
         "line system"
       );
     }
@@ -514,6 +509,9 @@
         printLine(out, "line system");
       } else if (cmd === "stop" || cmd === "pause") {
         mediaPlayer.pause(); printLine(">> TRANSMISSION PAUSED.", "line");
+      } else if (cmd === "#ufo-sightings" || cmd === "ufo-sightings" || cmd === "ufo sightings" || cmd === "sightings") {
+        printLine(">> ROUTING TO #ufo-sightings... LAUNCHING DISCORD CHANNEL &#128760;", "line system");
+        window.open(UFO_SIGHTINGS_URL, "_blank", "noopener,noreferrer");
       } else if (cmd === "join discord" || cmd === "discord" || cmd === "join" || cmd === "2") {
         printLine(">> ROUTING TO #rules-guidelines... LAUNCHING DISCORD PORTAL &#128760;", "line system");
         window.open(DISCORD_URL, "_blank", "noopener,noreferrer");
@@ -547,6 +545,12 @@
     outputEl.addEventListener("click", (e) => {
       const c = e.target.closest(".cmd-chip");
       if (!c) return;
+      if (c.tagName === "A") {
+        ensureAudio(); beep(880, 0.03, "square", 0.03);
+        printLine("midnighter@manifesto:~$ " + (c.dataset.cmd || "#ufo-sightings"), "line dim");
+        printLine(">> ROUTING TO #ufo-sightings... LAUNCHING DISCORD CHANNEL &#128760;", "line system");
+        return;
+      }
       if (c.dataset.cmd) {
         execCmd(c.dataset.cmd);
       } else if (c.dataset.track !== undefined) {
@@ -556,11 +560,6 @@
           playTrack(playlist[idx]);
         }
       }
-    });
-    ytPillBtn.addEventListener("click", () => {
-      ensureAudio();
-      beep(880, 0.03, "square", 0.03);
-      printLine(">> TUNING VIDEO FREQUENCY... LAUNCHING YOUTUBE CHANNEL &#128250;", "line system");
     });
     terminalBox.addEventListener("click", (e) => {
       ensureAudio(); if (!e.target.closest(".cmd-chip, .yt-pill")) cmdInput.focus();
