@@ -122,12 +122,11 @@
       </div>
       <div class="tb-group" id="opticalControls">
         <select id="filterSelect">
-          <option value="raw">Optical: RAW</option><option value="nvg">NVG / IR Boost</option><option value="nvg_wp">NVG White Phosphor (Sky)</option>
+          <option value="raw">Optical: RAW</option><option value="nvg">NVG / IR Boost</option>
           <option value="edge">High-Contrast Edge</option><option value="ela">ELA Tamper Heatmap</option>
           <option value="ns">Pre-Invert (NegativeScreen)</option>
         </select>
-        <button id="btnNvgGain" class="btn-cyan hidden" title="Cycle Night-Vision Starlight Gain: 4x • 10x • 20x • 35x MAX">Gain: 10x</button>
-        <button id="btnResetZoom">1x</button>
+        <button id="btnNvgGain" class="btn-cyan hidden" style="display:none;" title="Cycle Night-Vision Starlight Gain: 4x • 10x • 20x • 35x MAX">Gain: 10x</button>
         <button id="btnPinFrame" class="btn-primary" title="Save Forensic PNG Snapshot + Pin Frame to Seekbar (Shortcut: B)">📌 Pin Frame</button>
         <label id="tempInspectWrap" style="cursor:pointer;background:rgba(168,85,247,0.22);border:1px solid #a855f7;padding:5px 8px;border-radius:6px;font-size:11px;" title="Preview a local file without saving">
           Temp Inspect <input id="filePicker" type="file" accept="video/*,image/*,audio/*,.pdf,.docx,.txt,.md" style="display:none;" />

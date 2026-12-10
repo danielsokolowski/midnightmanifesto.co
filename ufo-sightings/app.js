@@ -100,7 +100,6 @@ const oMMCC = {
       d.elBtnStepFwd = document.getElementById('btnStepFwd');
       d.elFilterSelect = document.getElementById('filterSelect');
       d.elBtnNvgGain = document.getElementById('btnNvgGain');
-      d.elBtnResetZoom = document.getElementById('btnResetZoom');
       d.elFilePicker = document.getElementById('filePicker');
       d.elEvidenceBox = document.getElementById('evidenceBox');
       d.elEvTitle = document.getElementById('evTitle');
@@ -1043,7 +1042,7 @@ const oMMCC = {
       { label: '20x', shortLabel: '20X', k: 38, gamma: 0.45, toe: 0.0065 },
       { label: '35x MAX', shortLabel: '35X', k: 75, gamma: 0.37, toe: 0.0038 }
     ],
-    fIsNvgFilter: function(sFlt) { return sFlt === 'nvg' || sFlt === 'nvg_wp'; },
+    fIsNvgFilter: function(sFlt) { return sFlt === 'nvg'; },
     fGetNvgGainPreset: function() {
       const vp = oMMCC.oViewport;
       return vp.aNvgGains[vp.nNvgGainIdx] || vp.aNvgGains[1];
@@ -1056,13 +1055,6 @@ const oMMCC = {
       const nToeW = nU2 / (nU2 + nT2);
       const nAuto = (nClamped * oG.k) / (1 + nClamped * (oG.k - 1));
       const nL = Math.min(1, nToeW * Math.pow(nAuto, oG.gamma));
-      if (sMode === 'nvg_wp') {
-        return [
-          Math.min(1, 0.82 * nL + 0.18 * Math.pow(nL, 2.0)),
-          Math.min(1, 0.97 * Math.pow(nL, 0.96) + 0.03 * nL),
-          Math.min(1, Math.pow(nL, 0.92))
-        ];
-      }
       return [
         Math.min(1, 0.16 * nL + 0.72 * Math.pow(nL, 2.3)),
         Math.min(1, Math.pow(nL, 0.90) * 1.04),
@@ -1207,7 +1199,7 @@ const oMMCC = {
       const nBarH = Math.max(24, Math.round(nH * 0.042));
       oCtx.fillStyle = 'rgba(4, 8, 22, 0.8)'; oCtx.fillRect(0, nH - nBarH, nW, nBarH);
       oCtx.fillStyle = '#22d3ee'; oCtx.font = 'bold ' + Math.max(11, Math.round(nBarH * 0.52)) + 'px Consolas, monospace';
-      oCtx.fillText('MNX FORENSIC // ' + (oSel ? oSel.title : 'TEMP') + ' • ' + (st.sMediaMode === 'video' ? oMMCC.oViewport.fFormatSeekTime(nT, true) : 'STILL') + ' • ' + (oMMCC.oViewport.fIsNvgFilter(sFlt) ? ((sFlt === 'nvg_wp' ? 'NVG-WP-' : 'NVG-') + oMMCC.oViewport.fGetNvgGainPreset().shortLabel) : sFlt.toUpperCase()), 12, nH - Math.round(nBarH * 0.3));
+      oCtx.fillText('MNX FORENSIC // ' + (oSel ? oSel.title : 'TEMP') + ' • ' + (st.sMediaMode === 'video' ? oMMCC.oViewport.fFormatSeekTime(nT, true) : 'STILL') + ' • ' + (oMMCC.oViewport.fIsNvgFilter(sFlt) ? ('NVG-' + oMMCC.oViewport.fGetNvgGainPreset().shortLabel) : sFlt.toUpperCase()), 12, nH - Math.round(nBarH * 0.3));
       const sPng = elC.toDataURL('image/png');
       if (!MMCC_IS_LOCAL || !oSel || !oSel.folderName) {
         const elDl = document.createElement('a'); elDl.href = sPng; elDl.download = 'mnx_snap_F' + nF + '.png'; elDl.click(); return;
@@ -1376,8 +1368,9 @@ const oMMCC = {
       if (d.elVideoSeekRow) { d.elVideoSeekRow.classList.toggle('hidden', !bIsVideo); if (bIsVideo) oMMCC.oViewport.fSyncSeekBar(); }
         d.elOpticalControls.classList.toggle('hidden', !bHasOptics);
         if (d.elBtnNvgGain) {
-          const bShowGain = bHasOptics && oMMCC.oViewport.fIsNvgFilter(d.elFilterSelect.value);
+          const bShowGain = Boolean(bHasOptics && d.elFilterSelect && d.elFilterSelect.value === 'nvg');
           d.elBtnNvgGain.classList.toggle('hidden', !bShowGain);
+          d.elBtnNvgGain.style.display = bShowGain ? '' : 'none';
           d.elBtnNvgGain.textContent = 'Gain: ' + oMMCC.oViewport.fGetNvgGainPreset().label;
         }
         d.elFsFileNav.classList.toggle('hidden', !bIsFull);
@@ -1432,7 +1425,7 @@ const oMMCC = {
       /*MODE_TAG_PAN*/ d.elViewportWrap.dataset.mode = st.sMediaMode;
       d.elViewportWrap.style.cursor = 'grab';
       const bIsNvg = oMMCC.oViewport.fIsNvgFilter(sFlt);
-      const sHudFlt = bIsNvg ? ((sFlt === 'nvg_wp' ? 'NVG-WP ' : 'NVG ') + oMMCC.oViewport.fGetNvgGainPreset().shortLabel) : sFlt.toUpperCase();
+      const sHudFlt = bIsNvg ? ('NVG ' + oMMCC.oViewport.fGetNvgGainPreset().shortLabel) : sFlt.toUpperCase();
       d.elHud.textContent = 'ZOOM ' + st.nZoom.toFixed(1) + 'x | SPD ' + sSpd + 'x | ' + sHudFlt + ' | ' + st.sMediaMode.toUpperCase();
       d.elViewportStage.style.transform = 'translate(' + st.nPanX + 'px,' + st.nPanY + 'px) scale(' + st.nZoom + ')';
 
@@ -1944,9 +1937,6 @@ const oMMCC = {
         }
         /*BLUR_FLT*/ oEv.target.blur();
         oMMCC.oViewport.fUpdateHud();
-      };
-      d.elBtnResetZoom.onclick = function() {
-        st.nZoom = 1; st.nPanX = 0; st.nPanY = 0; oMMCC.oViewport.fUpdateHud();
       };
       d.elBtnCloseDrawer.onclick = function() {
         /*CLOSE_STOP_ELA*/ oMMCC.oViewport.fStopVideoEla();
