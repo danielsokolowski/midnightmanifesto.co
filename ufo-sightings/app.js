@@ -99,6 +99,7 @@ const oMMCC = {
       d.elBtnStepBack = document.getElementById('btnStepBack');
       d.elBtnStepFwd = document.getElementById('btnStepFwd');
       d.elFilterSelect = document.getElementById('filterSelect');
+      d.elBtnNvgGain = document.getElementById('btnNvgGain');
       d.elBtnResetZoom = document.getElementById('btnResetZoom');
       d.elFilePicker = document.getElementById('filePicker');
       d.elEvidenceBox = document.getElementById('evidenceBox');
@@ -1034,6 +1035,88 @@ const oMMCC = {
 
   oViewport: {
     sLastTicksKey: '',
+    nNvgGainIdx: 1,
+    sLastNvgSig: '',
+    aNvgGains: [
+      { label: '4x', shortLabel: '4X', k: 6, gamma: 0.68, toe: 0.011 },
+      { label: '10x', shortLabel: '10X', k: 18, gamma: 0.55, toe: 0.009 },
+      { label: '20x', shortLabel: '20X', k: 38, gamma: 0.45, toe: 0.0065 },
+      { label: '35x MAX', shortLabel: '35X', k: 75, gamma: 0.37, toe: 0.0038 }
+    ],
+    fIsNvgFilter: function(sFlt) { return sFlt === 'nvg' || sFlt === 'nvg_wp'; },
+    fGetNvgGainPreset: function() {
+      const vp = oMMCC.oViewport;
+      return vp.aNvgGains[vp.nNvgGainIdx] || vp.aNvgGains[1];
+    },
+    fEvalNvgChannel: function(nU, sMode, oG) {
+      if (nU <= 0) return [0, 0, 0];
+      const nClamped = Math.min(1, nU);
+      const nU2 = nClamped * nClamped;
+      const nT2 = oG.toe * oG.toe;
+      const nToeW = nU2 / (nU2 + nT2);
+      const nAuto = (nClamped * oG.k) / (1 + nClamped * (oG.k - 1));
+      const nL = Math.min(1, nToeW * Math.pow(nAuto, oG.gamma));
+      if (sMode === 'nvg_wp') {
+        return [
+          Math.min(1, 0.82 * nL + 0.18 * Math.pow(nL, 2.0)),
+          Math.min(1, 0.97 * Math.pow(nL, 0.96) + 0.03 * nL),
+          Math.min(1, Math.pow(nL, 0.92))
+        ];
+      }
+      return [
+        Math.min(1, 0.16 * nL + 0.72 * Math.pow(nL, 2.3)),
+        Math.min(1, Math.pow(nL, 0.90) * 1.04),
+        Math.min(1, 0.24 * nL + 0.66 * Math.pow(nL, 2.05))
+      ];
+    },
+    fSyncNvgSvgFilter: function(sMode) {
+      const vp = oMMCC.oViewport;
+      const oG = vp.fGetNvgGainPreset();
+      const sSig = sMode + ':' + vp.nNvgGainIdx;
+      if (vp.sLastNvgSig === sSig) return;
+      const elR = document.getElementById('mnxNvgFuncR');
+      const elG = document.getElementById('mnxNvgFuncG');
+      const elB = document.getElementById('mnxNvgFuncB');
+      if (!elR || !elG || !elB) return;
+      const aR = [], aG = [], aB = [];
+      const nSteps = 128;
+      for (let i = 0; i <= nSteps; i++) {
+        const aRgb = vp.fEvalNvgChannel(i / nSteps, sMode, oG);
+        aR.push(aRgb[0].toFixed(4));
+        aG.push(aRgb[1].toFixed(4));
+        aB.push(aRgb[2].toFixed(4));
+      }
+      elR.setAttribute('tableValues', aR.join(' '));
+      elG.setAttribute('tableValues', aG.join(' '));
+      elB.setAttribute('tableValues', aB.join(' '));
+      vp.sLastNvgSig = sSig;
+    },
+    fApplyNvgToCanvas: function(oCtx, nW, nH, sMode) {
+      const vp = oMMCC.oViewport;
+      const oG = vp.fGetNvgGainPreset();
+      const aLutR = new Uint8ClampedArray(256), aLutG = new Uint8ClampedArray(256), aLutB = new Uint8ClampedArray(256);
+      for (let i = 0; i < 256; i++) {
+        const aRgb = vp.fEvalNvgChannel(i / 255, sMode, oG);
+        aLutR[i] = Math.round(aRgb[0] * 255);
+        aLutG[i] = Math.round(aRgb[1] * 255);
+        aLutB[i] = Math.round(aRgb[2] * 255);
+      }
+      const oImg = oCtx.getImageData(0, 0, nW, nH);
+      const aD = oImg.data;
+      for (let p = 0; p < aD.length; p += 4) {
+        const nPhot = Math.min(255, Math.round(0.52 * aD[p] + 0.56 * aD[p + 1] + 0.52 * aD[p + 2]));
+        aD[p] = aLutR[nPhot];
+        aD[p + 1] = aLutG[nPhot];
+        aD[p + 2] = aLutB[nPhot];
+      }
+      oCtx.putImageData(oImg, 0, 0);
+    },
+    fCycleNvgGain: function() {
+      const vp = oMMCC.oViewport;
+      vp.nNvgGainIdx = (vp.nNvgGainIdx + 1) % vp.aNvgGains.length;
+      vp.sLastNvgSig = '';
+      vp.fUpdateHud();
+    },
     fGetActiveFileName: function() {
       const oSel = oMMCC.oSightings.oSelected;
       if (!oSel || !Array.isArray(oSel.files)) return '';
@@ -1115,14 +1198,16 @@ const oMMCC = {
       const nW = Math.max(32, Math.round(nSW * nSc)), nH = Math.max(32, Math.round(nSH * nSc));
       const elC = document.createElement('canvas'); elC.width = nW; elC.height = nH;
       const oCtx = elC.getContext('2d');
-      if (sFlt !== 'ela') { const sCf = window.getComputedStyle(elSrc).filter; if (sCf && sCf !== 'none') oCtx.filter = sCf; }
+      const bNvgSnap = oMMCC.oViewport.fIsNvgFilter(sFlt);
+      if (sFlt !== 'ela' && !bNvgSnap) { const sCf = window.getComputedStyle(elSrc).filter; if (sCf && sCf !== 'none') oCtx.filter = sCf; }
       oCtx.drawImage(elSrc, 0, 0, nW, nH); oCtx.filter = 'none';
+      if (bNvgSnap) { try { oMMCC.oViewport.fApplyNvgToCanvas(oCtx, nW, nH, sFlt); } catch (oE) {} }
       const nT = (st.sMediaMode === 'video') ? (Number(d.elVideo.currentTime) || 0) : 0;
       const nF = (st.sMediaMode === 'video') ? Math.round(nT * (oMMCC.oViewport.nVideoFps || 30)) : 0;
       const nBarH = Math.max(24, Math.round(nH * 0.042));
       oCtx.fillStyle = 'rgba(4, 8, 22, 0.8)'; oCtx.fillRect(0, nH - nBarH, nW, nBarH);
       oCtx.fillStyle = '#22d3ee'; oCtx.font = 'bold ' + Math.max(11, Math.round(nBarH * 0.52)) + 'px Consolas, monospace';
-      oCtx.fillText('MNX FORENSIC // ' + (oSel ? oSel.title : 'TEMP') + ' • ' + (st.sMediaMode === 'video' ? oMMCC.oViewport.fFormatSeekTime(nT, true) : 'STILL') + ' • ' + sFlt.toUpperCase(), 12, nH - Math.round(nBarH * 0.3));
+      oCtx.fillText('MNX FORENSIC // ' + (oSel ? oSel.title : 'TEMP') + ' • ' + (st.sMediaMode === 'video' ? oMMCC.oViewport.fFormatSeekTime(nT, true) : 'STILL') + ' • ' + (oMMCC.oViewport.fIsNvgFilter(sFlt) ? ((sFlt === 'nvg_wp' ? 'NVG-WP-' : 'NVG-') + oMMCC.oViewport.fGetNvgGainPreset().shortLabel) : sFlt.toUpperCase()), 12, nH - Math.round(nBarH * 0.3));
       const sPng = elC.toDataURL('image/png');
       if (!MMCC_IS_LOCAL || !oSel || !oSel.folderName) {
         const elDl = document.createElement('a'); elDl.href = sPng; elDl.download = 'mnx_snap_F' + nF + '.png'; elDl.click(); return;
@@ -1290,6 +1375,11 @@ const oMMCC = {
         d.elVideoControls.classList.toggle('hidden', !bIsVideo);
       if (d.elVideoSeekRow) { d.elVideoSeekRow.classList.toggle('hidden', !bIsVideo); if (bIsVideo) oMMCC.oViewport.fSyncSeekBar(); }
         d.elOpticalControls.classList.toggle('hidden', !bHasOptics);
+        if (d.elBtnNvgGain) {
+          const bShowGain = bHasOptics && oMMCC.oViewport.fIsNvgFilter(d.elFilterSelect.value);
+          d.elBtnNvgGain.classList.toggle('hidden', !bShowGain);
+          d.elBtnNvgGain.textContent = 'Gain: ' + oMMCC.oViewport.fGetNvgGainPreset().label;
+        }
         d.elFsFileNav.classList.toggle('hidden', !bIsFull);
 
         const bHasActFile = Boolean(oMMCC.oSightings.oSelected && oMMCC.oSightings.oSelected.folderName && oMMCC.oViewport.fGetActiveFileName());
@@ -1341,11 +1431,13 @@ const oMMCC = {
       const sFlt = d.elFilterSelect.value;
       /*MODE_TAG_PAN*/ d.elViewportWrap.dataset.mode = st.sMediaMode;
       d.elViewportWrap.style.cursor = 'grab';
-      d.elHud.textContent = 'ZOOM ' + st.nZoom.toFixed(1) + 'x | SPD ' + sSpd + 'x | ' + sFlt.toUpperCase() + ' | ' + st.sMediaMode.toUpperCase();
+      const bIsNvg = oMMCC.oViewport.fIsNvgFilter(sFlt);
+      const sHudFlt = bIsNvg ? ((sFlt === 'nvg_wp' ? 'NVG-WP ' : 'NVG ') + oMMCC.oViewport.fGetNvgGainPreset().shortLabel) : sFlt.toUpperCase();
+      d.elHud.textContent = 'ZOOM ' + st.nZoom.toFixed(1) + 'x | SPD ' + sSpd + 'x | ' + sHudFlt + ' | ' + st.sMediaMode.toUpperCase();
       d.elViewportStage.style.transform = 'translate(' + st.nPanX + 'px,' + st.nPanY + 'px) scale(' + st.nZoom + ')';
 
       let sCss = 'none';
-      if (sFlt === 'nvg') sCss = 'brightness(1.75) contrast(1.35) saturate(0.4) hue-rotate(70deg)';
+      if (bIsNvg) { oMMCC.oViewport.fSyncNvgSvgFilter(sFlt); sCss = 'url(#mnxNvgFilter)'; }
       else if (sFlt === 'edge') sCss = 'contrast(2.4) brightness(1.15) grayscale(0.8)';
       else if (sFlt === 'ns') sCss = 'invert(1) hue-rotate(180deg)';
       d.elVideo.style.filter = sCss;
@@ -1829,6 +1921,9 @@ const oMMCC = {
       };
       d.elBtnStepBack.onclick = function(oEv) { oMMCC.oViewport.fStepVideoFrames(oEv && oEv.shiftKey ? -10 : -1); };
       d.elBtnStepFwd.onclick = function(oEv) { oMMCC.oViewport.fStepVideoFrames(oEv && oEv.shiftKey ? 10 : 1); };
+      if (d.elBtnNvgGain) {
+        d.elBtnNvgGain.onclick = function(oEv) { oMMCC.oViewport.fCycleNvgGain(); oEv.target.blur(); };
+      }
       d.elFilterSelect.onchange = function(oEv) {
         if (oEv.target.value === 'ela') {
           if (st.sMediaMode === 'video') {

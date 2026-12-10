@@ -10,6 +10,18 @@
   <script src="./vendor/mammoth.browser.min.js"></script>
 </head>
 <body>
+  <svg id="mnxOpticalDefs" aria-hidden="true" width="0" height="0" style="position:fixed;width:0;height:0;overflow:hidden;pointer-events:none;">
+    <defs>
+      <filter id="mnxNvgFilter" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feColorMatrix id="mnxNvgPreMatrix" type="matrix" values="0.52 0.56 0.52 0 0  0.52 0.56 0.52 0 0  0.52 0.56 0.52 0 0  0 0 0 1 0" result="photons" />
+        <feComponentTransfer in="photons">
+          <feFuncR id="mnxNvgFuncR" type="table" tableValues="0 1" />
+          <feFuncG id="mnxNvgFuncG" type="table" tableValues="0 1" />
+          <feFuncB id="mnxNvgFuncB" type="table" tableValues="0 1" />
+        </feComponentTransfer>
+      </filter>
+    </defs>
+  </svg>
   <div id="globeViz"></div>
   <div id="pickBanner" class="pick-banner hidden">
     <span id="pickBannerTxt">CLICK ANYWHERE ON THE 3D GLOBE TO PIN LOCATION</span>
@@ -110,10 +122,11 @@
       </div>
       <div class="tb-group" id="opticalControls">
         <select id="filterSelect">
-          <option value="raw">Optical: RAW</option><option value="nvg">NVG / IR Boost</option>
+          <option value="raw">Optical: RAW</option><option value="nvg">NVG / IR Boost</option><option value="nvg_wp">NVG White Phosphor (Sky)</option>
           <option value="edge">High-Contrast Edge</option><option value="ela">ELA Tamper Heatmap</option>
           <option value="ns">Pre-Invert (NegativeScreen)</option>
         </select>
+        <button id="btnNvgGain" class="btn-cyan hidden" title="Cycle Night-Vision Starlight Gain: 4x • 10x • 20x • 35x MAX">Gain: 10x</button>
         <button id="btnResetZoom">1x</button>
         <button id="btnPinFrame" class="btn-primary" title="Save Forensic PNG Snapshot + Pin Frame to Seekbar (Shortcut: B)">📌 Pin Frame</button>
         <label id="tempInspectWrap" style="cursor:pointer;background:rgba(168,85,247,0.22);border:1px solid #a855f7;padding:5px 8px;border-radius:6px;font-size:11px;" title="Preview a local file without saving">
