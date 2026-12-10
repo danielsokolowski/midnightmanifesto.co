@@ -186,7 +186,7 @@
 
     const DISCORD_URL = "https://discord.gg/2H7Qshhqhx";
     const YOUTUBE_URL = "https://www.youtube.com/@MidnightManifesto-MNX";
-    const UFO_SIGHTINGS_URL = "https://discord.com/channels/965771016947253248/1578955655547453593";
+    const UFO_SIGHTINGS_URL = "https://midnightmanifesto.co/ufo-sightings/";
     const WELCOME_MESSAGE = ((document.querySelector('meta[name="description"]')?.getAttribute("content") || "").trim() + " ");
     const ENCODED_USER = "ZGVja2VyLm1hYy5yZXNlYXJjaA==";
     const ENCODED_DOMAIN = "Z21haWwuY29t";              
@@ -510,7 +510,7 @@
       } else if (cmd === "stop" || cmd === "pause") {
         mediaPlayer.pause(); printLine(">> TRANSMISSION PAUSED.", "line");
       } else if (cmd === "#ufo-sightings" || cmd === "ufo-sightings" || cmd === "ufo sightings" || cmd === "sightings") {
-        printLine(">> ROUTING TO #ufo-sightings... LAUNCHING DISCORD CHANNEL &#128760;", "line system");
+        printLine(">> ROUTING TO #ufo-sightings... LAUNCHING SIGHTINGS PORTAL &#128760;", "line system");
         window.open(UFO_SIGHTINGS_URL, "_blank", "noopener,noreferrer");
       } else if (cmd === "join discord" || cmd === "discord" || cmd === "join" || cmd === "2") {
         printLine(">> ROUTING TO #rules-guidelines... LAUNCHING DISCORD PORTAL &#128760;", "line system");
@@ -548,7 +548,7 @@
       if (c.tagName === "A") {
         ensureAudio(); beep(880, 0.03, "square", 0.03);
         printLine("midnighter@manifesto:~$ " + (c.dataset.cmd || "#ufo-sightings"), "line dim");
-        printLine(">> ROUTING TO #ufo-sightings... LAUNCHING DISCORD CHANNEL &#128760;", "line system");
+        printLine(">> ROUTING TO #ufo-sightings... LAUNCHING SIGHTINGS PORTAL &#128760;", "line system");
         return;
       }
       if (c.dataset.cmd) {
