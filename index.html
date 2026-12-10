@@ -29,7 +29,7 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
-      width: 100%; height: 100%; overflow: hidden;
+      width: 100%; max-width: 100vw; height: 100%; overflow: hidden; overflow-x: clip;
       background: #0c0014; color: var(--text-bright);
       font-family: "Courier New", Courier, monospace; user-select: none;
     }
@@ -59,10 +59,10 @@
       width: min(92vw, 880px); height: min(82vh, 640px); margin: 5vh auto 0;
       background: rgba(18, 0, 28, 0.68); border: 2px solid var(--mag-hi); border-radius: 14px;
       box-shadow: 0 0 32px rgba(255, 51, 255, 0.55), inset 0 0 35px rgba(255, 51, 255, 0.25);
-      backdrop-filter: blur(3px); display: flex; flex-direction: column; overflow: hidden;
+      backdrop-filter: blur(3px); display: flex; flex-direction: column; overflow: hidden; overflow: clip;
     }
     .terminal-header {
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; width: 100%; min-width: 0;
       padding: 8px 16px; background: rgba(255, 51, 255, 0.24);
       border-bottom: 1px solid var(--mag-dim); font-size: 0.84rem;
       color: #fff; font-weight: bold; letter-spacing: 1.5px; text-shadow: var(--glow);
@@ -102,10 +102,10 @@
       background: #fff; box-shadow: var(--glow); margin-right: 8px;
     }
     .terminal-body {
-      flex: 1; padding: 20px 24px; overflow-y: auto;
+      flex: 1; width: 100%; min-width: 0; padding: 20px 24px; overflow-y: auto; overflow-x: hidden;
       font-size: 1.06rem; line-height: 1.65; color: var(--text-bright); text-shadow: var(--glow);
     }
-    .line { margin-bottom: 8px; word-wrap: break-word; }
+    .line { margin-bottom: 8px; max-width: 100%; word-wrap: break-word; overflow-wrap: break-word; }
     .line.dim { color: #f2a6ff; opacity: 0.95; font-size: 0.94rem; }
     .line.system { color: #ffffff; font-weight: bold; }
     .alien-banner {
@@ -120,21 +120,24 @@
     }
     .alien-svg-wrap svg { width: 100%; height: 100%; overflow: visible; }
     @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
-    .welcome-text { color: #ffffff; font-size: 1.08rem; line-height: 1.6; text-shadow: var(--glow); }
+    .welcome-text { flex: 1; min-width: 0; color: #ffffff; font-size: 1.08rem; line-height: 1.6; text-shadow: var(--glow); }
     .cmd-chip {
       display: inline-block; color: #fff; background: rgba(255, 51, 255, 0.34);
       border: 1px solid var(--mag-hi); padding: 3px 11px; margin: 4px 6px 4px 0;
+      max-width: 100%; overflow-wrap: anywhere;
       border-radius: 4px; cursor: pointer; font-weight: bold; text-decoration: none; text-shadow: var(--glow);
       box-shadow: 0 0 10px rgba(255, 0, 255, 0.35);
     }
     .cmd-chip:hover { background: #fff; color: #14001f; text-shadow: none; box-shadow: 0 0 16px #ff66ff; }
+    .chip-list { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 6px; margin-top: 6px; width: 100%; min-width: 0; }
+    .chip-list .cmd-chip { margin: 0; }
     .prompt-row {
-      display: none; align-items: center; padding: 12px 24px;
-      border-top: 1px solid var(--mag-dim); background: rgba(32, 0, 48, 0.9);
+      display: none; align-items: center; width: 100%; min-width: 0; padding: 12px 24px;
+      border-top: 1px solid var(--mag-dim); background: rgba(32, 0, 48, 0.9); overflow: hidden;
     }
-    .prompt-label { color: #fff; font-weight: bold; margin-right: 10px; text-shadow: var(--glow); }
+    .prompt-label { color: #fff; font-weight: bold; margin-right: 10px; white-space: nowrap; flex-shrink: 0; text-shadow: var(--glow); }
     .prompt-input {
-      flex: 1; background: transparent; border: none; outline: none; color: #fff;
+      flex: 1 1 0%; min-width: 0; width: 0; background: transparent; border: none; outline: none; color: #fff;
       font-family: inherit; font-size: 1.08rem; text-shadow: var(--glow); caret-color: #fff;
     }
     .cursor {
@@ -154,6 +157,16 @@
       z-index: 7; font-size: 0.82rem; font-weight: bold; letter-spacing: 2px; color: #fff; text-shadow: var(--glow);
     }
     .crt-footer a { color: #ffb3ff; text-decoration: none; border-bottom: 1px dotted #fff; }
+    @media (max-width: 520px) {
+      .terminal-body { padding: 14px; font-size: 0.95rem; }
+      .alien-banner { gap: 12px; padding: 12px; }
+      .alien-svg-wrap { width: 58px; height: 70px; }
+      .welcome-text { font-size: 0.95rem; }
+      .prompt-row { padding: 10px 12px; }
+      .prompt-label { font-size: 0.82rem; margin-right: 6px; }
+      .prompt-input { font-size: 1rem; }
+      .crt-footer { font-size: 0.72rem; letter-spacing: 1px; padding: 0 8px; }
+    }
   </style>
 </head>
 <body>
@@ -171,7 +184,7 @@
     <section class="terminal-body" id="terminal-output"></section>
     <form class="prompt-row" id="prompt-form" autocomplete="off">
       <span class="prompt-label">midnighter@manifesto:~$</span>
-      <input type="text" id="cmd-input" class="prompt-input" placeholder="type a command or tap above..." autofocus />
+      <input type="text" id="cmd-input" class="prompt-input" placeholder="type a command or tap above..." />
     </form>
   </main>
 
@@ -475,20 +488,22 @@
       if (bc) bc.remove();
       await sleep(250);
       printMenu();
-      promptForm.style.display = "flex"; cmdInput.focus();
+      promptForm.style.display = "flex"; terminalBox.scrollLeft = 0; if (!window.matchMedia("(pointer: coarse)").matches) cmdInput.focus({ preventScroll: true });
     }
 
     function printMenu() {
       printLine(
-        "AVAILABLE COMMANDS (TYPE BELOW OR TAP TO EXECUTE):<br/>" +
-        "<span class=\"cmd-chip\" data-cmd=\"play song\">[ play song ]</span>" +
-        "<span class=\"cmd-chip\" data-cmd=\"stop\">[ stop ]</span>" +
-        "<span class=\"cmd-chip\" data-cmd=\"ls /music\">[ ls /music ]</span>" +
-        "<span class=\"cmd-chip\" data-cmd=\"join discord\">[ join discord ]</span>" +
-        "<span class=\"cmd-chip\" data-cmd=\"youtube\">[ youtube ]</span>" +
-        "<span class=\"cmd-chip\" data-cmd=\"contact\">[ contact ]</span>" +
-        "<span class=\"cmd-chip\" data-cmd=\"help\">[ help ]</span>" +
-        "<a href=\"" + UFO_SIGHTINGS_URL + "\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cmd-chip\" data-cmd=\"#ufo-sightings\">[ #ufo-sightings ]</a>",
+        "AVAILABLE COMMANDS (TYPE BELOW OR TAP TO EXECUTE):" +
+        "<div class=\"chip-list\">" +
+        "<span class=\"cmd-chip\" data-cmd=\"play song\">[ play song ]</span> " +
+        "<span class=\"cmd-chip\" data-cmd=\"stop\">[ stop ]</span> " +
+        "<span class=\"cmd-chip\" data-cmd=\"ls /music\">[ ls /music ]</span> " +
+        "<span class=\"cmd-chip\" data-cmd=\"join discord\">[ join discord ]</span> " +
+        "<span class=\"cmd-chip\" data-cmd=\"youtube\">[ youtube ]</span> " +
+        "<span class=\"cmd-chip\" data-cmd=\"contact\">[ contact ]</span> " +
+        "<span class=\"cmd-chip\" data-cmd=\"help\">[ help ]</span> " +
+        "<a href=\"" + UFO_SIGHTINGS_URL + "\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cmd-chip\" data-cmd=\"#ufo-sightings\">[ #ufo-sightings ]</a>" +
+        "</div>",
         "line system"
       );
     }
@@ -502,10 +517,11 @@
         playNextTrack(cmd === "next");
       } else if (cmd === "ls /music" || cmd === "ls music" || cmd === "ls" || cmd === "dir") {
         await loadMusicFolder();
-        let out = ">> DIRECTORY LISTING OF /music/ (" + playlist.length + " TRACKS FOUND):<br/>";
+        let out = ">> DIRECTORY LISTING OF /music/ (" + playlist.length + " TRACKS FOUND):<div class=\"chip-list\">";
         playlist.forEach((t, i) => {
-          out += '<span class="cmd-chip" data-track="' + i + '">[' + (i + 1) + '] ' + t.name + '</span>';
+          out += '<span class="cmd-chip" data-track="' + i + '">[' + (i + 1) + '] ' + t.name + '</span> ';
         });
+        out += "</div>";
         printLine(out, "line system");
       } else if (cmd === "stop" || cmd === "pause") {
         mediaPlayer.pause(); printLine(">> TRANSMISSION PAUSED.", "line");
@@ -561,8 +577,9 @@
         }
       }
     });
+    terminalBox.addEventListener("scroll", () => { if (terminalBox.scrollLeft !== 0) terminalBox.scrollLeft = 0; });
     terminalBox.addEventListener("click", (e) => {
-      ensureAudio(); if (!e.target.closest(".cmd-chip, .yt-pill")) cmdInput.focus();
+      ensureAudio(); if (!e.target.closest(".cmd-chip, .yt-pill")) { cmdInput.focus({ preventScroll: true }); terminalBox.scrollLeft = 0; }
     });
     logoBtn.addEventListener("click", () => execCmd(mediaPlayer.paused ? "play song" : "stop"));
     window.addEventListener("DOMContentLoaded", runBoot);
