@@ -39,5 +39,18 @@
         ]
       }
     ]
-  }
+  },
+  "bookmarks": [
+    {
+      "id": "bm-mxgw2ii6-9k3",
+      "mediaMode": "video",
+      "sourceFile": "eb8b708b-af06-45a9-9f76-a4fad6951dc3.mp4",
+      "snapFile": "snap_F565_NVG_50921.png",
+      "snapUrl": "sightings/Mississippi%20UFO%20Sighting/snap_F565_NVG_50921.png",
+      "timeSec": 18.822,
+      "frame": 565,
+      "filter": "NVG",
+      "createdAt": "2026-12-10T01:39:11.022Z"
+    }
+  ]
 }
