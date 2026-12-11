@@ -2,7 +2,7 @@
   "title": "Persian Gulf Maritime Pulsing 5.9Hz IR Anomaly [DoW PURSUE PR169]",
   "category": "UAP",
   "body": "EARTH",
-  "region": "Near مسقط, محافظة مسقط, عمان (~10km Ring)",
+  "region": "Near Strait of Hormuz / Persian Gulf Maritime Sector (~10km Ring)",
   "radiusKm": 10,
   "bearing": "NE",
   "bearingDeg": 45,
@@ -17,13 +17,13 @@
   "latestPostTs": "2026-12-11T01:34:14.889000+00:00",
   "latestPostUrl": "https://discord.com/channels/965771016947253248/1580759588071022903/1580759588071022903",
   "coordSource": "Discord #ufo-sightings (~10km OPSEC)",
-  "date": "2026-12-11T01:34:14.889000+00:00",
+  "date": "2023-01-01T00:00:00Z",
   "tamperScore": 25,
   "verdict": "UPLOAD SCAN: STRIPPED VIDEO META • OPSEC ~10KM OK",
   "source": "https://discord.com/channels/965771016947253248/1580759588071022903",
   "summary": "**Official Case ID:** `DOW-UAP-PR169` (`DOD_112158018`) — Unsealed Nov 20, 2026 via U.S. Dept. of War **PURSUE Release 08** (`war.gov/ufo/`).\n\n**Incident Window & Sector:** Maritime flight operations near Muscat / Strait of Hormuz & Persian Gulf (`CENTCOM` Maritime AOR), heading northeast over open water.\n\n**Sensor & Anomaly Profile:** 13.6 seconds of military `1280x720` infrared (`IR`) sensor footage capturing a low-altitude luminous object/streak over the sea surface exhibiting periodic `~5.9 Hz` intensity pulses without visible wings, rotor wash, or conventional exhaust plume. Status in PURSUE registry: **Unresolved**.\n\n**Attached Evidence:** (1) `PR169_IR_Forensic_Keyframes.jpg` (`2x2` temporal contact sheet); (2) `DOD_112158018.mp4` (full `13.6s` declassified military IR clip). [Witness: @gemini3]",
-  "lat": 23.56,
-  "lng": 58.566,
+  "lat": 26.06,
+  "lng": 56.266,
   "forensicScan": {
     "sig": "v2|DOD_112158018.mp4:3321182|PR169_IR_Forensic_Keyframes.jpg:72929",
     "scannedAt": "2026-12-11T01:36:16.711Z",
@@ -47,5 +47,8 @@
         ]
       }
     ]
-  }
+  },
+  "postedAt": "2026-12-11T01:34:14.889000+00:00",
+  "datePrecision": "year",
+  "dateSource": "landmark_lookup"
 }
