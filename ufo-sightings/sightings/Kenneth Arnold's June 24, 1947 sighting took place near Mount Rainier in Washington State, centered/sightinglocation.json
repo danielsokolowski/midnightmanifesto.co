@@ -1,0 +1,43 @@
+{
+  "title": "Kenneth Arnold's June 24, 1947 sighting took place near Mount Rainier in Washington State, centered",
+  "category": "UAP",
+  "body": "EARTH",
+  "region": "Near Washington, USA (~10km Ring)",
+  "radiusKm": 10,
+  "bearing": "",
+  "bearingDeg": null,
+  "opsecScrubbed": true,
+  "discordThreadId": "1580770137689030656",
+  "discordThreadUrl": "https://discord.com/channels/965771016947253248/1580770137689030656",
+  "discordAuthor": "𝙳͕𝚎̇𝚌̍𝚔̩𝚎̩𝚛 𝙼̩𝚊̞𝚌",
+  "discordReplyCount": 1,
+  "latestPostId": "1580770137689030656",
+  "latestPostText": "Attached images.png",
+  "latestPostAuthor": "𝙳͕𝚎̇𝚌̍𝚔̩𝚎̩𝚛 𝙼̩𝚊̞𝚌",
+  "latestPostTs": "2026-12-11T02:16:10.114000+00:00",
+  "latestPostUrl": "https://discord.com/channels/965771016947253248/1580770137689030656/1580770137689030656",
+  "coordSource": "Discord #ufo-sightings (~10km OPSEC)",
+  "date": "2026-12-11T02:16:10.114000+00:00",
+  "tamperScore": 26,
+  "verdict": "UPLOAD SCAN: PNG EXPORT • OPSEC ~10KM OK",
+  "source": "https://discord.com/channels/965771016947253248/1580770137689030656",
+  "summary": "Submitted via Midnight Manifesto #ufo-sightings Discord channel. [Witness: @𝙳͕𝚎̇𝚌̍𝚔̩𝚎̩𝚛 𝙼̩𝚊̞𝚌]",
+  "lat": 47.804,
+  "lng": -120.712,
+  "forensicScan": {
+    "sig": "v2|images.png:158507",
+    "scannedAt": "2026-12-11T02:16:45.883Z",
+    "primaryScore": 26,
+    "filesScanned": 1,
+    "items": [
+      {
+        "file": "images.png",
+        "score": 26,
+        "flags": [
+          "PNG EXPORT",
+          "OPSEC ~10KM OK"
+        ]
+      }
+    ]
+  }
+}
