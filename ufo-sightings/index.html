@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>MNX COMMAND CENTER // Midnight Manifesto</title>
   <link rel="icon" type="image/webp" href="./media/logo.webp" />
-  <link rel="stylesheet" href="./styles.css?v=live9" />
+  <link rel="stylesheet" href="./styles.css?v=live10" />
   <script src="./vendor/globe.gl.min.js"></script>
   <script src="./vendor/mammoth.browser.min.js"></script>
 </head>
@@ -36,8 +36,8 @@
       </div>
     </div>
     <div class="controls-bar">
-      <select id="waveSelect"><option value="">All Wave Corridors</option></select>
-      <button id="btnBody" class="btn-primary" title="Switch between 3D Earth and 3D Lunar Anomaly Globe">🌍 Earth</button>
+      <select id="waveSelect" hidden style="display:none;"><option value="">All Wave Corridors</option></select>
+      <div class="planet-switch" role="group" aria-label="3D Target Body"><button id="btnBody" type="button" class="planet-btn btn-primary" data-body="EARTH" title="3D Earth Anomaly Globe">🌍 Earth</button><button id="btnBodyMoon" type="button" class="planet-btn" data-body="MOON" title="3D Lunar Anomaly Globe (NASA LROC)">🌙 Moon</button><button id="btnBodyMars" type="button" class="planet-btn" data-body="MARS" title="3D Mars Anomaly Globe (NASA / USGS MOLA)">🔴 Mars</button></div>
       <button id="btnSkin">Skin: Night</button>
       <button id="btnNewPin" class="btn-crimson" style="font-weight:800;padding:7px 14px;">＋ Post Sighting</button>
     </div>
@@ -222,7 +222,7 @@
         <details id="mAdvDetails" class="adv-details">
           <summary>Advanced Sector & Category</summary>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;">
-            <label>Target Body <select id="mBody"><option value="EARTH">Earth</option><option value="MOON">Moon</option></select></label>
+            <label>Target Body <select id="mBody"><option value="EARTH">Earth</option><option value="MOON">Moon</option><option value="MARS">Mars</option></select></label>
             <label>Category <select id="mCat"><option value="UAP">UAP / ORB</option><option value="CRYPTID">CRYPTID</option><option value="STRANGENESS">STRANGENESS</option><option value="LUNAR">LUNAR</option><option value="LEGEND">LEGEND</option><option value="SOLAR">SOLAR</option></select></label>
             <label>Region Label <input id="mRegion" type="text" /></label>
             <label>Wave Corridor <input id="mWave" type="text" list="waveCorridorList" /><datalist id="waveCorridorList"></datalist></label>
@@ -257,7 +257,7 @@
     </div>
   </div>
   
-  <script src="./app.js?v=live9"></script>
-  <script src="./mmcc_opsec_moon.js?v=live9"></script>
+  <script src="./app.js?v=live10"></script>
+  <script src="./mmcc_opsec_moon.js?v=live10"></script>
 </body>
 </html>
