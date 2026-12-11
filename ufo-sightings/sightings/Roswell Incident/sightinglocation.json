@@ -10,18 +10,53 @@
   "discordThreadId": "1580760676216086609",
   "discordThreadUrl": "https://discord.com/channels/965771016947253248/1580760676216086609",
   "discordAuthor": "𝙳͕𝚎̇𝚌̍𝚔̩𝚎̩𝚛 𝙼̩𝚊̞𝚌",
-  "discordReplyCount": 1,
-  "latestPostId": "1580760676216086609",
-  "latestPostText": "Reported debris field coordinates: Around 33.950° N, 105.315° W (or 33°58′01″N, 105°14′39″W",
+  "discordReplyCount": 3,
+  "latestPostId": "1580762603712413968",
+  "latestPostText": "Attached album_alb9030863.png",
   "latestPostAuthor": "𝙳͕𝚎̇𝚌̍𝚔̩𝚎̩𝚛 𝙼̩𝚊̞𝚌",
-  "latestPostTs": "2026-12-11T01:38:34.323000+00:00",
-  "latestPostUrl": "https://discord.com/channels/965771016947253248/1580760676216086609/1580760676216086609",
+  "latestPostTs": "2026-12-11T01:46:13.874000+00:00",
+  "latestPostUrl": "https://discord.com/channels/965771016947253248/1580760676216086609/1580762603712413968",
   "coordSource": "Discord #ufo-sightings (~10km OPSEC)",
-  "date": "2026-12-11T01:38:34.323000+00:00",
-  "tamperScore": 18,
-  "verdict": "DISCORD #UFO-SIGHTINGS // OPSEC SCRUBBED",
+  "date": "1947-07-08T00:00:00Z",
+  "tamperScore": 26,
+  "verdict": "UPLOAD SCAN: PNG EXPORT • OPSEC ~10KM OK",
   "source": "https://discord.com/channels/965771016947253248/1580760676216086609",
   "summary": "Reported debris field coordinates: Around 33.950° N, 105.315° W (or 33°58′01″N, 105°14′39″W [Witness: @𝙳͕𝚎̇𝚌̍𝚔̩𝚎̩𝚛 𝙼̩𝚊̞𝚌]",
   "lat": 33.39,
-  "lng": -104.469
+  "lng": -104.469,
+  "forensicScan": {
+    "sig": "v2|album_alb9030863.png:1239252|brenfq2x11i11.png:5822093|images.png:348133",
+    "scannedAt": "2026-12-11T01:46:45.588Z",
+    "primaryScore": 26,
+    "filesScanned": 3,
+    "items": [
+      {
+        "file": "album_alb9030863.png",
+        "score": 26,
+        "flags": [
+          "PNG EXPORT",
+          "OPSEC ~10KM OK"
+        ]
+      },
+      {
+        "file": "brenfq2x11i11.png",
+        "score": 26,
+        "flags": [
+          "PNG EXPORT",
+          "OPSEC ~10KM OK"
+        ]
+      },
+      {
+        "file": "images.png",
+        "score": 26,
+        "flags": [
+          "PNG EXPORT",
+          "OPSEC ~10KM OK"
+        ]
+      }
+    ]
+  },
+  "postedAt": "2026-12-11T01:38:34.323000+00:00",
+  "datePrecision": "day",
+  "dateSource": "landmark_lookup"
 }
