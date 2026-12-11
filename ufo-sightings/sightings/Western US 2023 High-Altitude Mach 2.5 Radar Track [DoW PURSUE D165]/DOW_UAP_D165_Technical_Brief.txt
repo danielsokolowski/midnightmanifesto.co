@@ -1,5 +1,0 @@
-RECORD: DOW-UAP-D165 (PURSUE RELEASE 08 // UNSEALED 2026-11-20)
-YEAR: 2023 | SECTOR: Western U.S. Civil Air-Surveillance Radar (FL550-FL700)
-METRICS: 8 radar contacts in 84s (12s sweep), 38.5 mi span, implied ~1,650 mph (Mach 2.5) & 39-deg turn if continuous single target.
-CAVEAT: 12-second radar sweep interval limits strict proof of single-object track continuity.
-DISPOSITION: Unresolved in DoW PURSUE / AARO archive.
