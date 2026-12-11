@@ -28,13 +28,22 @@
       "latestPostUrl": "https://discord.com/channels/965771016947253248/1580760676216086609/1580760676216086609",
       "discordAuthor": "𝙳͕𝚎̇𝚌̍𝚔̩𝚎̩𝚛 𝙼̩𝚊̞𝚌",
       "waveId": "",
-      "tamperScore": 18,
-      "verdict": "DISCORD #UFO-SIGHTINGS // OPSEC SCRUBBED",
+      "tamperScore": 26,
+      "verdict": "UPLOAD SCAN: PNG EXPORT • OPSEC ~10KM OK",
       "source": "https://discord.com/channels/965771016947253248/1580760676216086609",
       "summary": "Reported debris field coordinates: Around 33.950° N, 105.315° W (or 33°58′01″N, 105°14′39″W [Witness: @𝙳͕𝚎̇𝚌̍𝚔̩𝚎̩𝚛 𝙼̩𝚊̞𝚌]",
-      "mediaUrl": "",
+      "mediaUrl": "sightings/Roswell%20Incident/brenfq2x11i11.png",
       "bookmarks": [],
-      "files": []
+      "files": [
+        {
+          "name": "brenfq2x11i11.png",
+          "ext": ".png",
+          "kind": "image",
+          "size": 5822093,
+          "mtime": "2026-12-11T01:44:30.462Z",
+          "url": "sightings/Roswell%20Incident/brenfq2x11i11.png"
+        }
+      ]
     },
     {
       "id": "dir-c0ecd0fe31",
@@ -1151,12 +1160,12 @@
       "color": "#f59e0b"
     }
   ],
-  "signature": "5bc2b91aa10605ed",
+  "signature": "9ba032987baa9b17",
   "stats": {
     "total": 26,
     "folderCount": 26,
     "plottedCount": 26,
-    "evidenceFilesCount": 20,
+    "evidenceFilesCount": 21,
     "liveCount": 0
   },
   "discordChannelUrl": "https://discord.com/channels/965771016947253248/1578955655547453593"
