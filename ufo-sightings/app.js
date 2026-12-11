@@ -257,7 +257,7 @@ const oMMCC = {
       const elBox = oMMCC.oDom.elWaveKinBox;
       if (!elBox) return;
       elBox.textContent = '';
-      if (!oItem || !oItem.waveId) {
+      /*HIDE_WAVE_KIN_DEFAULT*/ if (!oItem || !oItem.waveId || location.search.indexOf('waves=1') === -1) {
         elBox.classList.add('hidden');
         return;
       }
@@ -1686,6 +1686,14 @@ const oMMCC = {
       elList.textContent = '';
       const oSel = oMMCC.oSightings.oSelected;
 
+      /*EMPTY_BODY_HINT*/ if (!aFiltered.length) {
+        const elEmpty = document.createElement('div');
+        elEmpty.style.cssText = 'padding:14px 12px;border-radius:8px;border:1px dashed rgba(148,163,184,0.28);color:#94a3b8;font-size:12px;line-height:1.5;text-align:center;margin-top:6px;';
+        const sB = String(oMMCC.oState.sActiveBody || 'EARTH').toUpperCase();
+        const sBodyName = sB === 'MARS' ? 'Mars' : (sB === 'MOON' ? 'the Moon' : 'this filter');
+        elEmpty.textContent = 'No #ufo-sightings threads plotted on ' + sBodyName + ' yet. Post an anomaly in Discord #ufo-sightings to auto-pin it on the 3D globe.';
+        elList.appendChild(elEmpty);
+      }
       for (const oItem of aFiltered) {
         const elCard = document.createElement('div');
         elCard.className = 'feed-card' + (oSel && oSel.id === oItem.id ? ' selected' : '');
