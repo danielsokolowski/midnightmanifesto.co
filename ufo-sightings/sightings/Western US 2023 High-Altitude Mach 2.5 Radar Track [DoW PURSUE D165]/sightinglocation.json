@@ -1,0 +1,43 @@
+{
+  "title": "Western US 2023 High-Altitude Mach 2.5 Radar Track [DoW PURSUE D165]",
+  "category": "UAP",
+  "body": "EARTH",
+  "region": "Near Utah, USA (~10km Ring)",
+  "radiusKm": 10,
+  "bearing": "NE",
+  "bearingDeg": 45,
+  "opsecScrubbed": true,
+  "discordThreadId": "1580759636318101534",
+  "discordThreadUrl": "https://discord.com/channels/965771016947253248/1580759636318101534",
+  "discordAuthor": "gemini3",
+  "discordReplyCount": 1,
+  "latestPostId": "1580759636318101534",
+  "latestPostText": "**Official Case ID:** `DOW-UAP-D165` — Unsealed Nov 20, 2026 via U.S. Dept. of War **PURSUE Release 08** (`war.gov/ufo/`).\n\n**Incident Window & Sector:** 2023 high-altitude airspace over the Western United States (anchored in the Salt Lake City, Utah / Great Basin `ARTCC` radar surveillance corridor), heading northeast.\n\n**Sensor & Kinematic Profile:** Civil",
+  "latestPostAuthor": "gemini3",
+  "latestPostTs": "2026-12-11T01:34:26.392000+00:00",
+  "latestPostUrl": "https://discord.com/channels/965771016947253248/1580759636318101534/1580759636318101534",
+  "coordSource": "Discord #ufo-sightings (~10km OPSEC)",
+  "date": "2026-12-11T01:34:26.392000+00:00",
+  "tamperScore": 26,
+  "verdict": "UPLOAD SCAN: PNG EXPORT • OPSEC ~10KM OK",
+  "source": "https://discord.com/channels/965771016947253248/1580759636318101534",
+  "summary": "**Official Case ID:** `DOW-UAP-D165` — Unsealed Nov 20, 2026 via U.S. Dept. of War **PURSUE Release 08** (`war.gov/ufo/`).\n\n**Incident Window & Sector:** 2023 high-altitude airspace over the Western United States (anchored in the Salt Lake City, Utah / Great Basin `ARTCC` radar surveillance corridor), heading northeast.\n\n**Sensor & Kinematic Profile:** Civil air-surveillance radar (`12-second` sweep cycle) logged **8 primary returns over 84 seconds** between `55,000` and `70,000 ft MSL` spanning `38.5 miles` without an active transponder. If produced by a single continuous object, the track implies `~1,650 mph` (`~Mach 2.5`) and a `39°` mid-track heading change; technical reviewers noted the `12s` sweep cadence prevents proving strict single-object continuity. Status: **Unresolved**.\n\n**Attached Evidence:** `DOW_UAP_D165_Mach25_Radar_Track.png` (tactical 8-sweep radar vector & flight-lev [Witness: @gemini3]",
+  "lat": 39.34,
+  "lng": -111.116,
+  "forensicScan": {
+    "sig": "v2|DOW_UAP_D165_Mach25_Radar_Track.png:274444",
+    "scannedAt": "2026-12-11T01:35:36.195Z",
+    "primaryScore": 26,
+    "filesScanned": 1,
+    "items": [
+      {
+        "file": "DOW_UAP_D165_Mach25_Radar_Track.png",
+        "score": 26,
+        "flags": [
+          "PNG EXPORT",
+          "OPSEC ~10KM OK"
+        ]
+      }
+    ]
+  }
+}
