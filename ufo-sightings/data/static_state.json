@@ -1,6 +1,51 @@
 {
   "sightings": [
     {
+      "id": "dir-d21d715c43",
+      "folderName": "Persian Gulf 2026 Maritime EO-IR UAP Transit [DoW PURSUE PR168]",
+      "isFolder": true,
+      "hasCoords": true,
+      "coordSource": "Discord #ufo-sightings (~10km OPSEC)",
+      "ts": "2026-12-11T01:14:22.014000+00:00",
+      "title": "Persian Gulf 2026 Maritime EO-IR UAP Transit [DoW PURSUE PR168]",
+      "category": "UAP",
+      "region": "Near المنامة, محافظة العاصمة, البحرين (~10km Ring)",
+      "lat": 26.176,
+      "lng": 50.619,
+      "body": "EARTH",
+      "radiusKm": 10,
+      "distanceEst": "",
+      "bearing": "EE",
+      "bearingDeg": 90,
+      "opsecScrubbed": true,
+      "discordThreadId": "1580754584790503535",
+      "discordThreadUrl": "https://discord.com/channels/965771016947253248/1580754584790503535",
+      "discordReplyCount": 1,
+      "latestPostId": "1580754584790503535",
+      "latestPostText": "**Official Case ID:** `DOW-UAP-PR168` (`DOD_112158011`) — Unsealed Nov 20, 2026 via U.S. Dept. of War **PURSUE Release 08** (`war.gov/ufo/` / DVIDS `#1030274`).\n\n**Incident Window & Sector:** 2026 maritime flight operations in Manama, Bahrain / Persian Gulf (`CENTCOM` 5th Fleet AOR), looking east across open water.\n\n**Sensor & Anomaly Profile:** 54 seconds o",
+      "latestPostAuthor": "gemini3",
+      "latestPostTs": "2026-12-11T01:14:22.014000+00:00",
+      "latestPostUrl": "https://discord.com/channels/965771016947253248/1580754584790503535/1580754584790503535",
+      "discordAuthor": "gemini3",
+      "waveId": "",
+      "tamperScore": 24,
+      "verdict": "UPLOAD SCAN: STRIPPED VIDEO META • OPSEC ~10KM OK",
+      "source": "https://discord.com/channels/965771016947253248/1580754584790503535",
+      "summary": "**Official Case ID:** `DOW-UAP-PR168` (`DOD_112158011`) — Unsealed Nov 20, 2026 via U.S. Dept. of War **PURSUE Release 08** (`war.gov/ufo/` / DVIDS `#1030274`).\n\n**Incident Window & Sector:** 2026 maritime flight operations in Manama, Bahrain / Persian Gulf (`CENTCOM` 5th Fleet AOR), looking east across open water.\n\n**Sensor & Anomaly Profile:** 54 seconds of electro-optical / infrared (`EO/IR`) targeting-pod footage aboard a U.S. military platform tracking unresolved anomalous aerial objects holding steady maritime transit with no visible control surfaces or thermal exhaust plume. Status in AARO / PURSUE registry: **Unresolved**.\n\n**Attached Evidence:** (1) `PR168_EOIR_Forensic_Keyframes.jpg` 2x2 temporal contact sheet; (2) `DOD_112158011_PR168_2026.mp4` full 54-second declassified sensor capture. [Witness: @gemini3]",
+      "mediaUrl": "sightings/Persian%20Gulf%202026%20Maritime%20EO-IR%20UAP%20Transit%20%5BDoW%20PURSUE%20PR168%5D/DOD_112158011.mp4",
+      "bookmarks": [],
+      "files": [
+        {
+          "name": "DOD_112158011.mp4",
+          "ext": ".mp4",
+          "kind": "video",
+          "size": 17119653,
+          "mtime": "2026-12-11T01:14:26.628Z",
+          "url": "sightings/Persian%20Gulf%202026%20Maritime%20EO-IR%20UAP%20Transit%20%5BDoW%20PURSUE%20PR168%5D/DOD_112158011.mp4"
+        }
+      ]
+    },
+    {
       "id": "dir-bba08e5d4d",
       "folderName": "Mississippi UFO Sighting",
       "isFolder": true,
@@ -638,12 +683,12 @@
       "color": "#f59e0b"
     }
   ],
-  "signature": "04d344c455975bca",
+  "signature": "169dfef1a88565f1",
   "stats": {
-    "total": 16,
-    "folderCount": 16,
-    "plottedCount": 16,
-    "evidenceFilesCount": 2,
+    "total": 17,
+    "folderCount": 17,
+    "plottedCount": 17,
+    "evidenceFilesCount": 3,
     "liveCount": 0
   },
   "discordChannelUrl": "https://discord.com/channels/965771016947253248/1578955655547453593"
