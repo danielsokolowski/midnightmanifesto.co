@@ -20,21 +20,29 @@
       "opsecScrubbed": true,
       "discordThreadId": "1580760676216086609",
       "discordThreadUrl": "https://discord.com/channels/965771016947253248/1580760676216086609",
-      "discordReplyCount": 2,
-      "latestPostId": "1580762218365194396",
-      "latestPostText": "Attached images.png",
+      "discordReplyCount": 3,
+      "latestPostId": "1580762603712413968",
+      "latestPostText": "Attached album_alb9030863.png",
       "latestPostAuthor": "𝙳͕𝚎̇𝚌̍𝚔̩𝚎̩𝚛 𝙼̩𝚊̞𝚌",
-      "latestPostTs": "2026-12-11T01:44:42+00:00",
-      "latestPostUrl": "https://discord.com/channels/965771016947253248/1580760676216086609/1580762218365194396",
+      "latestPostTs": "2026-12-11T01:46:13.874000+00:00",
+      "latestPostUrl": "https://discord.com/channels/965771016947253248/1580760676216086609/1580762603712413968",
       "discordAuthor": "𝙳͕𝚎̇𝚌̍𝚔̩𝚎̩𝚛 𝙼̩𝚊̞𝚌",
       "waveId": "",
       "tamperScore": 26,
       "verdict": "UPLOAD SCAN: PNG EXPORT • OPSEC ~10KM OK",
       "source": "https://discord.com/channels/965771016947253248/1580760676216086609",
       "summary": "Reported debris field coordinates: Around 33.950° N, 105.315° W (or 33°58′01″N, 105°14′39″W [Witness: @𝙳͕𝚎̇𝚌̍𝚔̩𝚎̩𝚛 𝙼̩𝚊̞𝚌]",
-      "mediaUrl": "sightings/Roswell%20Incident/brenfq2x11i11.png",
+      "mediaUrl": "sightings/Roswell%20Incident/album_alb9030863.png",
       "bookmarks": [],
       "files": [
+        {
+          "name": "album_alb9030863.png",
+          "ext": ".png",
+          "kind": "image",
+          "size": 1239252,
+          "mtime": "2026-12-11T01:46:42.832Z",
+          "url": "sightings/Roswell%20Incident/album_alb9030863.png"
+        },
         {
           "name": "brenfq2x11i11.png",
           "ext": ".png",
@@ -1168,12 +1176,12 @@
       "color": "#f59e0b"
     }
   ],
-  "signature": "e3f56a9e6667a3c4",
+  "signature": "c894549d1ea6e690",
   "stats": {
     "total": 26,
     "folderCount": 26,
     "plottedCount": 26,
-    "evidenceFilesCount": 22,
+    "evidenceFilesCount": 23,
     "liveCount": 0
   },
   "discordChannelUrl": "https://discord.com/channels/965771016947253248/1578955655547453593"
