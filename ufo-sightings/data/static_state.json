@@ -1,6 +1,42 @@
 {
   "sightings": [
     {
+      "id": "dir-9af1c3b3e6",
+      "folderName": "Roswell Incident",
+      "isFolder": true,
+      "hasCoords": true,
+      "coordSource": "Discord #ufo-sightings (~10km OPSEC)",
+      "ts": "2026-12-11T01:38:34.323000+00:00",
+      "title": "Roswell Incident",
+      "category": "UAP",
+      "region": "Near Roswell, New Mexico, USA (~10km Ring)",
+      "lat": 33.39,
+      "lng": -104.469,
+      "body": "EARTH",
+      "radiusKm": 10,
+      "distanceEst": "",
+      "bearing": "",
+      "bearingDeg": 0,
+      "opsecScrubbed": true,
+      "discordThreadId": "1580760676216086609",
+      "discordThreadUrl": "https://discord.com/channels/965771016947253248/1580760676216086609",
+      "discordReplyCount": 1,
+      "latestPostId": "1580760676216086609",
+      "latestPostText": "Reported debris field coordinates: Around 33.950° N, 105.315° W (or 33°58′01″N, 105°14′39″W",
+      "latestPostAuthor": "𝙳͕𝚎̇𝚌̍𝚔̩𝚎̩𝚛 𝙼̩𝚊̞𝚌",
+      "latestPostTs": "2026-12-11T01:38:34.323000+00:00",
+      "latestPostUrl": "https://discord.com/channels/965771016947253248/1580760676216086609/1580760676216086609",
+      "discordAuthor": "𝙳͕𝚎̇𝚌̍𝚔̩𝚎̩𝚛 𝙼̩𝚊̞𝚌",
+      "waveId": "",
+      "tamperScore": 18,
+      "verdict": "DISCORD #UFO-SIGHTINGS // OPSEC SCRUBBED",
+      "source": "https://discord.com/channels/965771016947253248/1580760676216086609",
+      "summary": "Reported debris field coordinates: Around 33.950° N, 105.315° W (or 33°58′01″N, 105°14′39″W [Witness: @𝙳͕𝚎̇𝚌̍𝚔̩𝚎̩𝚛 𝙼̩𝚊̞𝚌]",
+      "mediaUrl": "",
+      "bookmarks": [],
+      "files": []
+    },
+    {
       "id": "dir-c0ecd0fe31",
       "folderName": "Washington DC 1952 Air-Defense Radar Flap Briefing [CIA PURSUE D027]",
       "isFolder": true,
@@ -1115,11 +1151,11 @@
       "color": "#f59e0b"
     }
   ],
-  "signature": "c101b8be5b55183c",
+  "signature": "5bc2b91aa10605ed",
   "stats": {
-    "total": 25,
-    "folderCount": 25,
-    "plottedCount": 25,
+    "total": 26,
+    "folderCount": 26,
+    "plottedCount": 26,
     "evidenceFilesCount": 20,
     "liveCount": 0
   },
