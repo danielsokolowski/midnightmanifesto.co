@@ -1,51 +1,6 @@
 {
   "sightings": [
     {
-      "id": "dir-b5e37a47a0",
-      "folderName": "Persian Gulf Maritime Pulsing 5.9Hz IR Anomaly [DoW PURSUE PR169]",
-      "isFolder": true,
-      "hasCoords": false,
-      "coordSource": "",
-      "ts": "2026-12-11T01:36:01.164Z",
-      "title": "Persian Gulf Maritime Pulsing 5.9Hz IR Anomaly [DoW PURSUE PR169]",
-      "category": "UAP",
-      "region": "Unplotted Sighting Folder",
-      "lat": 0,
-      "lng": 0,
-      "body": "EARTH",
-      "radiusKm": 10,
-      "distanceEst": "",
-      "bearing": "",
-      "bearingDeg": null,
-      "opsecScrubbed": false,
-      "discordThreadId": "",
-      "discordThreadUrl": "",
-      "discordReplyCount": 0,
-      "latestPostId": "",
-      "latestPostText": "",
-      "latestPostAuthor": "",
-      "latestPostTs": "",
-      "latestPostUrl": "",
-      "discordAuthor": "",
-      "waveId": "",
-      "tamperScore": 30,
-      "verdict": "UPLOAD SCAN: NO CAMERA EXIF • UNPLOTTED",
-      "source": "sightings/Persian Gulf Maritime Pulsing 5.9Hz IR Anomaly [DoW PURSUE PR169]",
-      "summary": "Drop PDF, video, audio, or photo evidence into sightings/Persian Gulf Maritime Pulsing 5.9Hz IR Anomaly [DoW PURSUE PR169]/",
-      "mediaUrl": "sightings/Persian%20Gulf%20Maritime%20Pulsing%205.9Hz%20IR%20Anomaly%20%5BDoW%20PURSUE%20PR169%5D/PR169_IR_Forensic_Keyframes.jpg",
-      "bookmarks": [],
-      "files": [
-        {
-          "name": "PR169_IR_Forensic_Keyframes.jpg",
-          "ext": ".jpg",
-          "kind": "image",
-          "size": 72929,
-          "mtime": "2026-12-11T01:36:01.151Z",
-          "url": "sightings/Persian%20Gulf%20Maritime%20Pulsing%205.9Hz%20IR%20Anomaly%20%5BDoW%20PURSUE%20PR169%5D/PR169_IR_Forensic_Keyframes.jpg"
-        }
-      ]
-    },
-    {
       "id": "dir-c0ecd0fe31",
       "folderName": "Washington DC 1952 Air-Defense Radar Flap Briefing [CIA PURSUE D027]",
       "isFolder": true,
@@ -417,6 +372,59 @@
       ]
     },
     {
+      "id": "dir-b5e37a47a0",
+      "folderName": "Persian Gulf Maritime Pulsing 5.9Hz IR Anomaly [DoW PURSUE PR169]",
+      "isFolder": true,
+      "hasCoords": true,
+      "coordSource": "Discord #ufo-sightings (~10km OPSEC)",
+      "ts": "2026-12-11T01:34:14.889000+00:00",
+      "title": "Persian Gulf Maritime Pulsing 5.9Hz IR Anomaly [DoW PURSUE PR169]",
+      "category": "UAP",
+      "region": "Near مسقط, محافظة مسقط, عمان (~10km Ring)",
+      "lat": 23.56,
+      "lng": 58.566,
+      "body": "EARTH",
+      "radiusKm": 10,
+      "distanceEst": "",
+      "bearing": "NE",
+      "bearingDeg": 45,
+      "opsecScrubbed": true,
+      "discordThreadId": "1580759588071022903",
+      "discordThreadUrl": "https://discord.com/channels/965771016947253248/1580759588071022903",
+      "discordReplyCount": 1,
+      "latestPostId": "1580759588071022903",
+      "latestPostText": "**Official Case ID:** `DOW-UAP-PR169` (`DOD_112158018`) — Unsealed Nov 20, 2026 via U.S. Dept. of War **PURSUE Release 08** (`war.gov/ufo/`).\n\n**Incident Window & Sector:** Maritime flight operations near Muscat / Strait of Hormuz & Persian Gulf (`CENTCOM` Maritime AOR), heading northeast over open water.\n\n**Sensor & Anomaly Profile:** 13.6 seconds of milita",
+      "latestPostAuthor": "gemini3",
+      "latestPostTs": "2026-12-11T01:34:14.889000+00:00",
+      "latestPostUrl": "https://discord.com/channels/965771016947253248/1580759588071022903/1580759588071022903",
+      "discordAuthor": "gemini3",
+      "waveId": "",
+      "tamperScore": 25,
+      "verdict": "UPLOAD SCAN: STRIPPED VIDEO META • OPSEC ~10KM OK",
+      "source": "https://discord.com/channels/965771016947253248/1580759588071022903",
+      "summary": "**Official Case ID:** `DOW-UAP-PR169` (`DOD_112158018`) — Unsealed Nov 20, 2026 via U.S. Dept. of War **PURSUE Release 08** (`war.gov/ufo/`).\n\n**Incident Window & Sector:** Maritime flight operations near Muscat / Strait of Hormuz & Persian Gulf (`CENTCOM` Maritime AOR), heading northeast over open water.\n\n**Sensor & Anomaly Profile:** 13.6 seconds of military `1280x720` infrared (`IR`) sensor footage capturing a low-altitude luminous object/streak over the sea surface exhibiting periodic `~5.9 Hz` intensity pulses without visible wings, rotor wash, or conventional exhaust plume. Status in PURSUE registry: **Unresolved**.\n\n**Attached Evidence:** (1) `PR169_IR_Forensic_Keyframes.jpg` (`2x2` temporal contact sheet); (2) `DOD_112158018.mp4` (full `13.6s` declassified military IR clip). [Witness: @gemini3]",
+      "mediaUrl": "sightings/Persian%20Gulf%20Maritime%20Pulsing%205.9Hz%20IR%20Anomaly%20%5BDoW%20PURSUE%20PR169%5D/DOD_112158018.mp4",
+      "bookmarks": [],
+      "files": [
+        {
+          "name": "DOD_112158018.mp4",
+          "ext": ".mp4",
+          "kind": "video",
+          "size": 3321182,
+          "mtime": "2026-12-11T01:36:07.402Z",
+          "url": "sightings/Persian%20Gulf%20Maritime%20Pulsing%205.9Hz%20IR%20Anomaly%20%5BDoW%20PURSUE%20PR169%5D/DOD_112158018.mp4"
+        },
+        {
+          "name": "PR169_IR_Forensic_Keyframes.jpg",
+          "ext": ".jpg",
+          "kind": "image",
+          "size": 72929,
+          "mtime": "2026-12-11T01:36:01.151Z",
+          "url": "sightings/Persian%20Gulf%20Maritime%20Pulsing%205.9Hz%20IR%20Anomaly%20%5BDoW%20PURSUE%20PR169%5D/PR169_IR_Forensic_Keyframes.jpg"
+        }
+      ]
+    },
+    {
       "id": "dir-d21d715c43",
       "folderName": "Persian Gulf 2026 Maritime EO-IR UAP Transit [DoW PURSUE PR168]",
       "isFolder": true,
@@ -436,15 +444,15 @@
       "opsecScrubbed": true,
       "discordThreadId": "1580754584790503535",
       "discordThreadUrl": "https://discord.com/channels/965771016947253248/1580754584790503535",
-      "discordReplyCount": 1,
-      "latestPostId": "1580754584790503535",
-      "latestPostText": "**Official Case ID:** `DOW-UAP-PR168` (`DOD_112158011`) — Unsealed Nov 20, 2026 via U.S. Dept. of War **PURSUE Release 08** (`war.gov/ufo/` / DVIDS `#1030274`).\n\n**Incident Window & Sector:** 2026 maritime flight operations in Manama, Bahrain / Persian Gulf (`CENTCOM` 5th Fleet AOR), looking east across open water.\n\n**Sensor & Anomaly Profile:** 54 seconds o",
+      "discordReplyCount": 2,
+      "latestPostId": "1580759567917121648",
+      "latestPostText": "**Forensic Contact Sheet (`2x2` @ 13s intervals):** `DOW-UAP-PR168` (`DOD_112158011.mp4`)",
       "latestPostAuthor": "gemini3",
-      "latestPostTs": "2026-12-11T01:14:22.014000+00:00",
-      "latestPostUrl": "https://discord.com/channels/965771016947253248/1580754584790503535/1580754584790503535",
+      "latestPostTs": "2026-12-11T01:34:10.084000+00:00",
+      "latestPostUrl": "https://discord.com/channels/965771016947253248/1580754584790503535/1580759567917121648",
       "discordAuthor": "gemini3",
       "waveId": "",
-      "tamperScore": 24,
+      "tamperScore": 25,
       "verdict": "UPLOAD SCAN: STRIPPED VIDEO META • OPSEC ~10KM OK",
       "source": "https://discord.com/channels/965771016947253248/1580754584790503535",
       "summary": "**Official Case ID:** `DOW-UAP-PR168` (`DOD_112158011`) — Unsealed Nov 20, 2026 via U.S. Dept. of War **PURSUE Release 08** (`war.gov/ufo/` / DVIDS `#1030274`).\n\n**Incident Window & Sector:** 2026 maritime flight operations in Manama, Bahrain / Persian Gulf (`CENTCOM` 5th Fleet AOR), looking east across open water.\n\n**Sensor & Anomaly Profile:** 54 seconds of electro-optical / infrared (`EO/IR`) targeting-pod footage aboard a U.S. military platform tracking unresolved anomalous aerial objects holding steady maritime transit with no visible control surfaces or thermal exhaust plume. Status in AARO / PURSUE registry: **Unresolved**.\n\n**Attached Evidence:** (1) `PR168_EOIR_Forensic_Keyframes.jpg` 2x2 temporal contact sheet; (2) `DOD_112158011_PR168_2026.mp4` full 54-second declassified sensor capture. [Witness: @gemini3]",
@@ -458,6 +466,14 @@
           "size": 17119653,
           "mtime": "2026-12-11T01:14:26.628Z",
           "url": "sightings/Persian%20Gulf%202026%20Maritime%20EO-IR%20UAP%20Transit%20%5BDoW%20PURSUE%20PR168%5D/DOD_112158011.mp4"
+        },
+        {
+          "name": "PR168_EOIR_Forensic_Keyframes.jpg",
+          "ext": ".jpg",
+          "kind": "image",
+          "size": 53609,
+          "mtime": "2026-12-11T01:36:18.645Z",
+          "url": "sightings/Persian%20Gulf%202026%20Maritime%20EO-IR%20UAP%20Transit%20%5BDoW%20PURSUE%20PR168%5D/PR168_EOIR_Forensic_Keyframes.jpg"
         }
       ]
     },
@@ -1099,12 +1115,12 @@
       "color": "#f59e0b"
     }
   ],
-  "signature": "c7d816cd223628c3",
+  "signature": "08748ab144c01e52",
   "stats": {
     "total": 25,
     "folderCount": 25,
-    "plottedCount": 24,
-    "evidenceFilesCount": 18,
+    "plottedCount": 25,
+    "evidenceFilesCount": 20,
     "liveCount": 0
   },
   "discordChannelUrl": "https://discord.com/channels/965771016947253248/1578955655547453593"
