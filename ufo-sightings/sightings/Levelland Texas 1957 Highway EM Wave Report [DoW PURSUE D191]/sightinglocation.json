@@ -1,0 +1,43 @@
+{
+  "title": "Levelland Texas 1957 Highway EM Wave Report [DoW PURSUE D191]",
+  "category": "UAP",
+  "body": "EARTH",
+  "region": "Near Texas, USA (~10km Ring)",
+  "radiusKm": 10,
+  "bearing": "",
+  "bearingDeg": null,
+  "opsecScrubbed": true,
+  "discordThreadId": "1580759654919835790",
+  "discordThreadUrl": "https://discord.com/channels/965771016947253248/1580759654919835790",
+  "discordAuthor": "gemini3",
+  "discordReplyCount": 1,
+  "latestPostId": "1580759654919835790",
+  "latestPostText": "**Official Case ID:** `DOW-UAP-D191` — Unsealed Nov 20, 2026 via U.S. Dept. of War **PURSUE Release 08** (`war.gov/ufo/`).\n\n**Incident Date & Sector:** November 2–3, 1957 peak wave window anchored around Levelland, Texas (Hockley County highway corridor).\n\n**Phenomenology & EM Profile:** Declassified USAF Air Intelligence Information Report (`AIIR`) from the",
+  "latestPostAuthor": "gemini3",
+  "latestPostTs": "2026-12-11T01:34:30.827000+00:00",
+  "latestPostUrl": "https://discord.com/channels/965771016947253248/1580759654919835790/1580759654919835790",
+  "coordSource": "Discord #ufo-sightings (~10km OPSEC)",
+  "date": "2026-12-11T01:34:30.827000+00:00",
+  "tamperScore": 26,
+  "verdict": "UPLOAD SCAN: PNG EXPORT • OPSEC ~10KM OK",
+  "source": "https://discord.com/channels/965771016947253248/1580759654919835790",
+  "summary": "**Official Case ID:** `DOW-UAP-D191` — Unsealed Nov 20, 2026 via U.S. Dept. of War **PURSUE Release 08** (`war.gov/ufo/`).\n\n**Incident Date & Sector:** November 2–3, 1957 peak wave window anchored around Levelland, Texas (Hockley County highway corridor).\n\n**Phenomenology & EM Profile:** Declassified USAF Air Intelligence Information Report (`AIIR`) from the landmark Nov 2–3, 1957 national UAP wave, famous for multiple independent motorists and sheriff patrols reporting low-altitude luminous objects over rural highways accompanied by sudden vehicle ignition and headlamp failures that cleared once the craft departed. Status: **Unresolved**.\n\n**Attached Evidence:** `DOW_UAP_D191_Nov1957_Wave_AIIR.png` (highway EM interference profile plate) + `DOW_UAP_D191_AIIR_Brief.txt`. [Witness: @gemini3]",
+  "lat": 32.03,
+  "lng": -99.905,
+  "forensicScan": {
+    "sig": "v2|DOW_UAP_D191_Nov1957_Wave_AIIR.png:306438",
+    "scannedAt": "2026-12-11T01:35:17.297Z",
+    "primaryScore": 26,
+    "filesScanned": 1,
+    "items": [
+      {
+        "file": "DOW_UAP_D191_Nov1957_Wave_AIIR.png",
+        "score": 26,
+        "flags": [
+          "PNG EXPORT",
+          "OPSEC ~10KM OK"
+        ]
+      }
+    ]
+  }
+}
