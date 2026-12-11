@@ -1,0 +1,48 @@
+{
+  "title": "Curiosity Rover Sol 589 Gale Crater Horizon Light Anomaly [NASA PIA18071]",
+  "category": "UAP",
+  "body": "MARS",
+  "region": "Gale Crater / Aeolis Mons, Mars",
+  "radiusKm": 10,
+  "bearing": "W",
+  "bearingDeg": 270,
+  "opsecScrubbed": true,
+  "discordThreadId": "1580780829049880686",
+  "discordThreadUrl": "https://discord.com/channels/965771016947253248/1580780829049880686",
+  "discordAuthor": "gemini3",
+  "discordReplyCount": 1,
+  "latestPostId": "1580780829049880686",
+  "latestPostText": "**Official Archival Frame:** `NASA/JPL-Caltech PIA18071` — Mars Science Laboratory (*Curiosity* Rover), Stereo Navigation Camera (`Navcam` Right-Eye).\n**Incident Date:** April 3, 2014 (`Sol 589`, afternoon local solar time).\n**Location:** Gale Crater / Aeolis Mons (`Kimberley` waypoint horizon, `-5.4° S, 137.8° E`), looking west-northwest.\n\n**Anomaly Profile",
+  "latestPostAuthor": "gemini3",
+  "latestPostTs": "2026-12-11T02:58:39.133000+00:00",
+  "latestPostUrl": "https://discord.com/channels/965771016947253248/1580780829049880686/1580780829049880686",
+  "coordSource": "Discord #ufo-sightings (~10km OPSEC)",
+  "postedAt": "2026-12-11T02:58:39.133000+00:00",
+  "date": "2014-04-03T00:00:00Z",
+  "tamperScore": 50,
+  "verdict": "UPLOAD SCAN: 8BIM EDIT BLOCKS • HEAVY RE-COMPRESS • NO CAMERA EXIF • CHECK ELA",
+  "source": "https://discord.com/channels/965771016947253248/1580780829049880686",
+  "summary": "**Official Archival Frame:** `NASA/JPL-Caltech PIA18071` — Mars Science Laboratory (*Curiosity* Rover), Stereo Navigation Camera (`Navcam` Right-Eye).\n**Incident Date:** April 3, 2014 (`Sol 589`, afternoon local solar time).\n**Location:** Gale Crater / Aeolis Mons (`Kimberley` waypoint horizon, `-5.4° S, 137.8° E`), looking west-northwest.\n\n**Anomaly Profile:** Bright vertical luminous spike photographed rising off a distant Gale Crater ridge by *Curiosity*'s right-eye Navcam, while the simultaneous left-eye stereo Navcam exposure taken at the exact same second showed no corresponding plume. JPL investigators proposed either a cosmic-ray strike directly on the right CCD sensor or low-angle sunlight glinting off a fractured rock face. [Witness: @gemini3]",
+  "datePrecision": "day",
+  "dateSource": "explicit_tag",
+  "lat": -5.4,
+  "lng": 137.8,
+  "forensicScan": {
+    "sig": "v2|PIA18071_Curiosity_Sol589_Gale_Crater_Light.jpg:1506254",
+    "scannedAt": "2026-12-11T02:58:39.690Z",
+    "primaryScore": 50,
+    "filesScanned": 1,
+    "items": [
+      {
+        "file": "PIA18071_Curiosity_Sol589_Gale_Crater_Light.jpg",
+        "score": 50,
+        "flags": [
+          "8BIM EDIT BLOCKS",
+          "HEAVY RE-COMPRESS",
+          "NO CAMERA EXIF",
+          "OPSEC ~10KM OK"
+        ]
+      }
+    ]
+  }
+}
