@@ -1,6 +1,51 @@
 {
   "sightings": [
     {
+      "id": "dir-407e5e23bf",
+      "folderName": "Kenneth Arnold's June 24, 1947 sighting took place near Mount Rainier in Washington State, centered",
+      "isFolder": true,
+      "hasCoords": true,
+      "coordSource": "Discord #ufo-sightings (~10km OPSEC)",
+      "ts": "2026-12-11T02:16:10.114000+00:00",
+      "title": "Kenneth Arnold's June 24, 1947 sighting took place near Mount Rainier in Washington State, centered",
+      "category": "UAP",
+      "region": "Near Washington, USA (~10km Ring)",
+      "lat": 47.804,
+      "lng": -120.712,
+      "body": "EARTH",
+      "radiusKm": 10,
+      "distanceEst": "",
+      "bearing": "",
+      "bearingDeg": 0,
+      "opsecScrubbed": true,
+      "discordThreadId": "1580770137689030656",
+      "discordThreadUrl": "https://discord.com/channels/965771016947253248/1580770137689030656",
+      "discordReplyCount": 1,
+      "latestPostId": "1580770137689030656",
+      "latestPostText": "Attached images.png",
+      "latestPostAuthor": "𝙳͕𝚎̇𝚌̍𝚔̩𝚎̩𝚛 𝙼̩𝚊̞𝚌",
+      "latestPostTs": "2026-12-11T02:16:10.114000+00:00",
+      "latestPostUrl": "https://discord.com/channels/965771016947253248/1580770137689030656/1580770137689030656",
+      "discordAuthor": "𝙳͕𝚎̇𝚌̍𝚔̩𝚎̩𝚛 𝙼̩𝚊̞𝚌",
+      "waveId": "",
+      "tamperScore": 26,
+      "verdict": "UPLOAD SCAN: PNG EXPORT • OPSEC ~10KM OK",
+      "source": "https://discord.com/channels/965771016947253248/1580770137689030656",
+      "summary": "Submitted via Midnight Manifesto #ufo-sightings Discord channel. [Witness: @𝙳͕𝚎̇𝚌̍𝚔̩𝚎̩𝚛 𝙼̩𝚊̞𝚌]",
+      "mediaUrl": "sightings/Kenneth%20Arnold's%20June%2024%2C%201947%20sighting%20took%20place%20near%20Mount%20Rainier%20in%20Washington%20State%2C%20centered/images.png",
+      "bookmarks": [],
+      "files": [
+        {
+          "name": "images.png",
+          "ext": ".png",
+          "kind": "image",
+          "size": 158507,
+          "mtime": "2026-12-11T02:16:42.905Z",
+          "url": "sightings/Kenneth%20Arnold's%20June%2024%2C%201947%20sighting%20took%20place%20near%20Mount%20Rainier%20in%20Washington%20State%2C%20centered/images.png"
+        }
+      ]
+    },
+    {
       "id": "dir-9af1c3b3e6",
       "folderName": "Roswell Incident",
       "isFolder": true,
@@ -858,12 +903,12 @@
       "color": "#f59e0b"
     }
   ],
-  "signature": "1de3972808a4259f",
+  "signature": "89ae2f9d98c183b0",
   "stats": {
-    "total": 20,
-    "folderCount": 20,
-    "plottedCount": 20,
-    "evidenceFilesCount": 11,
+    "total": 21,
+    "folderCount": 21,
+    "plottedCount": 21,
+    "evidenceFilesCount": 12,
     "liveCount": 0
   },
   "discordChannelUrl": "https://discord.com/channels/965771016947253248/1578955655547453593"
