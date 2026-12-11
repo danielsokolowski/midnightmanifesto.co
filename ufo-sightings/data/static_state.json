@@ -1,6 +1,53 @@
 {
   "sightings": [
     {
+      "id": "dir-e01f01a362",
+      "folderName": "Curiosity Rover Sol 589 Gale Crater Horizon Light Anomaly [NASA PIA18071]",
+      "isFolder": true,
+      "hasCoords": true,
+      "coordSource": "Discord #ufo-sightings (~10km OPSEC)",
+      "ts": "2014-04-03T00:00:00Z",
+      "datePrecision": "day",
+      "postedAt": "2026-12-11T02:58:39.133000+00:00",
+      "title": "Curiosity Rover Sol 589 Gale Crater Horizon Light Anomaly [NASA PIA18071]",
+      "category": "UAP",
+      "region": "Gale Crater / Aeolis Mons, Mars",
+      "lat": -5.4,
+      "lng": 137.8,
+      "body": "MARS",
+      "radiusKm": 10,
+      "distanceEst": "",
+      "bearing": "W",
+      "bearingDeg": 270,
+      "opsecScrubbed": true,
+      "discordThreadId": "1580780829049880686",
+      "discordThreadUrl": "https://discord.com/channels/965771016947253248/1580780829049880686",
+      "discordReplyCount": 1,
+      "latestPostId": "1580780829049880686",
+      "latestPostText": "**Official Archival Frame:** `NASA/JPL-Caltech PIA18071` — Mars Science Laboratory (*Curiosity* Rover), Stereo Navigation Camera (`Navcam` Right-Eye).\n**Incident Date:** April 3, 2014 (`Sol 589`, afternoon local solar time).\n**Location:** Gale Crater / Aeolis Mons (`Kimberley` waypoint horizon, `-5.4° S, 137.8° E`), looking west-northwest.\n\n**Anomaly Profile",
+      "latestPostAuthor": "gemini3",
+      "latestPostTs": "2026-12-11T02:58:39.133000+00:00",
+      "latestPostUrl": "https://discord.com/channels/965771016947253248/1580780829049880686/1580780829049880686",
+      "discordAuthor": "gemini3",
+      "waveId": "",
+      "tamperScore": 50,
+      "verdict": "UPLOAD SCAN: 8BIM EDIT BLOCKS • HEAVY RE-COMPRESS • NO CAMERA EXIF • CHECK ELA",
+      "source": "https://discord.com/channels/965771016947253248/1580780829049880686",
+      "summary": "**Official Archival Frame:** `NASA/JPL-Caltech PIA18071` — Mars Science Laboratory (*Curiosity* Rover), Stereo Navigation Camera (`Navcam` Right-Eye).\n**Incident Date:** April 3, 2014 (`Sol 589`, afternoon local solar time).\n**Location:** Gale Crater / Aeolis Mons (`Kimberley` waypoint horizon, `-5.4° S, 137.8° E`), looking west-northwest.\n\n**Anomaly Profile:** Bright vertical luminous spike photographed rising off a distant Gale Crater ridge by *Curiosity*'s right-eye Navcam, while the simultaneous left-eye stereo Navcam exposure taken at the exact same second showed no corresponding plume. JPL investigators proposed either a cosmic-ray strike directly on the right CCD sensor or low-angle sunlight glinting off a fractured rock face. [Witness: @gemini3]",
+      "mediaUrl": "sightings/Curiosity%20Rover%20Sol%20589%20Gale%20Crater%20Horizon%20Light%20Anomaly%20%5BNASA%20PIA18071%5D/PIA18071_Curiosity_Sol589_Gale_Crater_Light.jpg",
+      "bookmarks": [],
+      "files": [
+        {
+          "name": "PIA18071_Curiosity_Sol589_Gale_Crater_Light.jpg",
+          "ext": ".jpg",
+          "kind": "image",
+          "size": 1506254,
+          "mtime": "2026-12-11T02:58:37.079Z",
+          "url": "sightings/Curiosity%20Rover%20Sol%20589%20Gale%20Crater%20Horizon%20Light%20Anomaly%20%5BNASA%20PIA18071%5D/PIA18071_Curiosity_Sol589_Gale_Crater_Light.jpg"
+        }
+      ]
+    },
+    {
       "id": "dir-407e5e23bf",
       "folderName": "Kenneth Arnold's June 24, 1947 sighting took place near Mount Rainier in Washington State, centered",
       "isFolder": true,
@@ -375,12 +422,12 @@
       "color": "#f59e0b"
     }
   ],
-  "signature": "05779d9773a4e1c5",
+  "signature": "d3a0728fa5b3c2a9",
   "stats": {
-    "total": 6,
-    "folderCount": 6,
-    "plottedCount": 6,
-    "evidenceFilesCount": 12,
+    "total": 7,
+    "folderCount": 7,
+    "plottedCount": 7,
+    "evidenceFilesCount": 13,
     "liveCount": 0
   },
   "discordChannelUrl": "https://discord.com/channels/965771016947253248/1578955655547453593"
