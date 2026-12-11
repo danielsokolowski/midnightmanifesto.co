@@ -497,3 +497,13 @@ body.theme-light #discordCtaBanner span, body.theme-light #discordCtaBanner div,
 body.theme-light #discordCtaBanner code { background: #e2e8f0; color: #3730a3; padding: 1px 5px; border-radius: 4px; }
 body.theme-light #btnJumpDiscordSighting { background: rgba(88, 101, 242, 0.15) !important; border-color: #6366f1 !important; color: #3730a3 !important; box-shadow: none !important; }
 body.theme-light #btnJoinDiscordInvite { background: #ffffff !important; border-color: rgba(100, 116, 139, 0.42) !important; color: #334155 !important; }
+
+/* 3D Planetary Switcher (Earth / Moon / Mars) */
+.planet-switch{display:inline-flex;align-items:center;gap:4px;padding:2px;border-radius:8px;background:rgba(15,23,42,0.65);border:1px solid rgba(148,163,184,0.22)}
+.planet-switch .planet-btn{padding:5px 10px;font-size:12px;border-radius:6px;border:1px solid transparent;background:transparent;color:#cbd5e1;cursor:pointer;transition:all 0.16s ease}
+.planet-switch .planet-btn:hover{color:#ffffff;background:rgba(148,163,184,0.12)}
+.planet-switch .planet-btn.btn-primary{background:rgba(168,85,247,0.32);border-color:#a855f7;color:#f3e8ff;box-shadow:0 0 12px rgba(168,85,247,0.28)}
+.planet-switch .planet-btn[data-body="MARS"].btn-primary{background:rgba(234,88,12,0.30);border-color:#f97316;color:#ffedd5;box-shadow:0 0 12px rgba(249,115,22,0.32)}
+.planet-switch .planet-btn[data-body="MOON"].btn-primary{background:rgba(56,189,248,0.24);border-color:#38bdf8;color:#e0f2fe;box-shadow:0 0 12px rgba(56,189,248,0.26)}
+body.theme-light .planet-switch{background:rgba(241,245,249,0.92);border-color:rgba(100,116,139,0.28)}
+body.theme-light .planet-switch .planet-btn{color:#334155}
