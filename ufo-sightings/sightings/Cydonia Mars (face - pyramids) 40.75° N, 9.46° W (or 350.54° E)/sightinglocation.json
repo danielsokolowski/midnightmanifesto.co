@@ -1,0 +1,46 @@
+{
+  "title": "Cydonia Mars (face / pyramids) 40.75° N, 9.46° W (or 350.54° E)",
+  "category": "UAP",
+  "body": "MARS",
+  "region": "Cydonia Mensae, Mars",
+  "radiusKm": 10,
+  "bearing": "",
+  "bearingDeg": null,
+  "opsecScrubbed": true,
+  "discordThreadId": "1581082693645639710",
+  "discordThreadUrl": "https://discord.com/channels/965771016947253248/1581082693645639710",
+  "discordAuthor": "𝙳͕𝚎̇𝚌̍𝚔̩𝚎̩𝚛 𝙼̩𝚊̞𝚌",
+  "discordReplyCount": 1,
+  "latestPostId": "1581082693645639710",
+  "latestPostText": "Attached face-mars-nasa.png",
+  "latestPostAuthor": "𝙳͕𝚎̇𝚌̍𝚔̩𝚎̩𝚛 𝙼̩𝚊̞𝚌",
+  "latestPostTs": "2026-12-11T22:58:09.261000+00:00",
+  "latestPostUrl": "https://discord.com/channels/965771016947253248/1581082693645639710/1581082693645639710",
+  "coordSource": "Discord #ufo-sightings (~10km OPSEC)",
+  "postedAt": "2026-12-11T22:58:09.261000+00:00",
+  "date": "2026-12-11T22:58:09.261000+00:00",
+  "tamperScore": 26,
+  "verdict": "UPLOAD SCAN: PNG EXPORT • OPSEC ~10KM OK",
+  "source": "https://discord.com/channels/965771016947253248/1581082693645639710",
+  "summary": "Submitted via Midnight Manifesto #ufo-sightings Discord channel. [Witness: @𝙳͕𝚎̇𝚌̍𝚔̩𝚎̩𝚛 𝙼̩𝚊̞𝚌]",
+  "datePrecision": "time",
+  "dateSource": "discord_post_ts",
+  "lat": 40.75,
+  "lng": -9.46,
+  "forensicScan": {
+    "sig": "v2|face-mars-nasa.png:671511",
+    "scannedAt": "2026-12-11T22:58:11.365Z",
+    "primaryScore": 26,
+    "filesScanned": 1,
+    "items": [
+      {
+        "file": "face-mars-nasa.png",
+        "score": 26,
+        "flags": [
+          "PNG EXPORT",
+          "OPSEC ~10KM OK"
+        ]
+      }
+    ]
+  }
+}
