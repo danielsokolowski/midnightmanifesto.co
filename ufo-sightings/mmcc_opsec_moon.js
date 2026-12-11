@@ -3,7 +3,7 @@
 // ============================================================================
 (function() {
   if (!window.oMMCC) return;
-  oMMCC.oConfig.oCatColors.LUNAR = '#38bdf8';
+  oMMCC.oConfig.oCatColors.LUNAR = '#38bdf8'; oMMCC.oConfig.oCatColors.MARS = '#f97316';
   oMMCC.oState.sActiveBody = 'EARTH';
   oMMCC.oState.sPickedDist = '';
   oMMCC.oState.sPickedDir = '';
@@ -14,15 +14,19 @@
   oMMCC.oMoon = {
     sMoonTexUrl: './vendor/moon-lroc.jpg?v=lroc2k',
     sMoonBumpUrl: './vendor/moon-bump.jpg?v=lroc2k',
-    fGetTextureUrl: function() { return oMMCC.oMoon.sMoonTexUrl; },
-    fGetBumpUrl: function() { return oMMCC.oMoon.sMoonBumpUrl; },
-    fTuneMaterial: function(oW, bIsMoon) {
+    sMarsTexUrl: './vendor/mars-2k.jpg?v=mars2k',
+    sMarsBumpUrl: './vendor/mars-bump.jpg?v=mars2k',
+    fGetTextureUrl: function(sBody) { return sBody === 'MARS' ? oMMCC.oMoon.sMarsTexUrl : oMMCC.oMoon.sMoonTexUrl; },
+    fGetBumpUrl: function(sBody) { return sBody === 'MARS' ? oMMCC.oMoon.sMarsBumpUrl : oMMCC.oMoon.sMoonBumpUrl; },
+    fTuneMaterial: function(oW, sMode) {
       try {
         if (!oW || typeof oW.globeMaterial !== "function") return;
         const mat = oW.globeMaterial();
         if (!mat) return;
-        if (mat.bumpScale !== undefined) mat.bumpScale = bIsMoon ? 5.5 : 3.0;
-        if (mat.shininess !== undefined) mat.shininess = bIsMoon ? 2 : 12;
+        const bMars = (sMode === 'MARS');
+        const bMoon = (sMode === true || sMode === 'MOON');
+        if (mat.bumpScale !== undefined) mat.bumpScale = bMars ? 6.0 : (bMoon ? 5.5 : 3.0);
+        if (mat.shininess !== undefined) mat.shininess = bMars ? 4 : (bMoon ? 2 : 12);
         mat.needsUpdate = true;
       } catch (e) {}
     }
@@ -172,20 +176,20 @@
       return true;
     }
   };
-  const fProjectPoint = function(lat, lng, brgDeg, distKm, bMoon) {
-    const R = bMoon ? 1737.4 : 6371.0; const dR = distKm / R; const brng = (brgDeg * Math.PI) / 180; const lat1 = (lat * Math.PI) / 180; const lon1 = (lng * Math.PI) / 180;
+  const fProjectPoint = function(lat, lng, brgDeg, distKm, sBodyMode) {
+    const R = (sBodyMode === "MARS") ? 3389.5 : ((sBodyMode === true || sBodyMode === "MOON") ? 1737.4 : 6371.0); const dR = distKm / R; const brng = (brgDeg * Math.PI) / 180; const lat1 = (lat * Math.PI) / 180; const lon1 = (lng * Math.PI) / 180;
     const lat2 = Math.asin(Math.sin(lat1) * Math.cos(dR) + Math.cos(lat1) * Math.sin(dR) * Math.cos(brng));
     const lon2 = lon1 + Math.atan2(Math.sin(brng) * Math.sin(dR) * Math.cos(lat1), Math.cos(dR) - Math.sin(lat1) * Math.sin(lat2));
     return { lat: (lat2 * 180) / Math.PI, lng: ((((lon2 * 180) / Math.PI) + 540) % 360) - 180 };
   };
   const fOrigGetFiltered = oMMCC.oSightings.fGetFiltered;
-  oMMCC.oSightings.fGetFiltered = function() { const aBase = fOrigGetFiltered.call(oMMCC.oSightings); const sTargetBody = oMMCC.oState.sActiveBody || "EARTH"; return aBase.filter(function(oItem) { const sItemBody = String(oItem.body || (oItem.category === "LUNAR" ? "MOON" : "EARTH")).toUpperCase(); return sItemBody === sTargetBody; }); };
+  oMMCC.oSightings.fGetFiltered = function() { const aBase = fOrigGetFiltered.call(oMMCC.oSightings); const sTargetBody = oMMCC.oState.sActiveBody || "EARTH"; return aBase.filter(function(oItem) { const sItemBody = String(oItem.body || (oItem.category === "LUNAR" ? "MOON" : (oItem.category === "MARS" ? "MARS" : "EARTH"))).toUpperCase(); return sItemBody === sTargetBody; }); };
   let aCachedEarthPolys = null;
   const fOrigUpdateLayers = oMMCC.oGlobe.fUpdateLayers;
   oMMCC.oGlobe.fUpdateLayers = function(aPlotted) {
     const oW = oMMCC.oGlobe.oWorld; if (!oW) return; fOrigUpdateLayers.call(oMMCC.oGlobe, aPlotted);
     oW.ringsData(aPlotted.slice(0, 60)).ringMaxRadius(function(oD) { return oD.opsecScrubbed ? 2.4 : 3.2; }).ringPropagationSpeed(1.35).ringRepeatPeriod(1050);
-    const aWaveArcs = oMMCC.oWaves.fBuildCorridorArcs(aPlotted); const bMoon = (oMMCC.oState.sActiveBody === "MOON");
+    const aWaveArcs = (location.search.indexOf("waves=1") !== -1) ? oMMCC.oWaves.fBuildCorridorArcs(aPlotted) : []; const bMoon = (oMMCC.oState.sActiveBody || "EARTH");
     for (const oS of aPlotted) {
       if (oS.bearingDeg !== null && oS.bearingDeg !== undefined && Number.isFinite(Number(oS.bearingDeg))) {
         const nKm = oS.distanceEst === "Under 500m" ? 45 : (oS.distanceEst === "1-5 miles" ? 110 : 260);
@@ -195,26 +199,79 @@
     }
     oW.arcsData(aWaveArcs);
   };
-  const fOrigApplySkin = oMMCC.oGlobe.faApplySkin;
-  oMMCC.oGlobe.faApplySkin = async function(sSkinMode) { await fOrigApplySkin.call(oMMCC.oGlobe, sSkinMode); if (oMMCC.oState.sActiveBody === "MOON" && oMMCC.oGlobe.oWorld) { oMMCC.oGlobe.oWorld.globeImageUrl(oMMCC.oMoon.fGetTextureUrl()).bumpImageUrl(oMMCC.oMoon.fGetBumpUrl()).atmosphereColor("#94a3b8").atmosphereAltitude(0.045); oMMCC.oMoon.fTuneMaterial(oMMCC.oGlobe.oWorld, true); } };
-  oMMCC.oGlobe.fToggleBody = async function(sForceBody) {
-    const oW = oMMCC.oGlobe.oWorld; const sNext = sForceBody || (oMMCC.oState.sActiveBody === "EARTH" ? "MOON" : "EARTH"); oMMCC.oState.sActiveBody = sNext; /*MOON_RESET_ALL_PILL*/ if (sNext === "MOON" && oMMCC.oState.sActiveCategory !== "ALL") { oMMCC.oState.sActiveCategory = "ALL"; document.querySelectorAll(".pill").forEach(function(elP) { elP.classList.toggle("active", elP.dataset.cat === "ALL"); }); }
-    const elBtn = document.getElementById("btnBody"); if (elBtn) elBtn.textContent = (sNext === "MOON") ? "🌙 Moon" : "🌍 Earth";
-    if (oW) {
-      if (sNext === "MOON") { if (!aCachedEarthPolys && typeof oW.polygonsData === "function") aCachedEarthPolys = oW.polygonsData(); oW.polygonsData([]); oW.globeImageUrl(oMMCC.oMoon.fGetTextureUrl()).bumpImageUrl(oMMCC.oMoon.fGetBumpUrl()).atmosphereColor("#94a3b8").atmosphereAltitude(0.045); oMMCC.oMoon.fTuneMaterial(oW, true); setTimeout(function() { oMMCC.oMoon.fTuneMaterial(oW, true); }, 350); oW.pointOfView({ lat: 18.0, lng: -25.0, altitude: 2.0 }, 900); }
-      else { oW.bumpImageUrl("./vendor/earth-topology.png").atmosphereAltitude(0.18); oMMCC.oMoon.fTuneMaterial(oW, false); if (aCachedEarthPolys) oW.polygonsData(aCachedEarthPolys); await oMMCC.oGlobe.faApplySkin(oMMCC.oState.sSkin || "night"); oW.pointOfView({ lat: 39.5, lng: -88.0, altitude: 2.05 }, 900); }
+  const fSyncPlanetBtns = function(sActive) {
+    document.querySelectorAll(".planet-btn").forEach(function(btn) {
+      btn.classList.toggle("btn-primary", String(btn.dataset.body || "").toUpperCase() === sActive);
+    });
+  };
+  const fApplyNonEarthSurface = function(oW, sBody) {
+    if (!oW) return;
+    if (!aCachedEarthPolys && typeof oW.polygonsData === "function") {
+      const curP = oW.polygonsData();
+      if (Array.isArray(curP) && curP.length > 0) aCachedEarthPolys = curP;
     }
-    oMMCC.oUI.fRenderAll(); oMMCC.oGlobe.fSyncViewOffset(); if (!sForceBody && oMMCC.oDom.elDrawer && !oMMCC.oDom.elDrawer.classList.contains("hidden")) { const aCur = oMMCC.oSightings.fGetFiltered(); if (aCur.length) oMMCC.oSightings.fSelect(aCur[0], true); }
+    oW.polygonsData([]);
+    if (sBody === "MARS") {
+      oW.globeImageUrl(oMMCC.oMoon.fGetTextureUrl("MARS")).bumpImageUrl(oMMCC.oMoon.fGetBumpUrl("MARS")).atmosphereColor("#ea580c").atmosphereAltitude(0.085);
+      oMMCC.oMoon.fTuneMaterial(oW, "MARS");
+      setTimeout(function() { oMMCC.oMoon.fTuneMaterial(oW, "MARS"); }, 350);
+    } else {
+      oW.globeImageUrl(oMMCC.oMoon.fGetTextureUrl("MOON")).bumpImageUrl(oMMCC.oMoon.fGetBumpUrl("MOON")).atmosphereColor("#94a3b8").atmosphereAltitude(0.045);
+      oMMCC.oMoon.fTuneMaterial(oW, "MOON");
+      setTimeout(function() { oMMCC.oMoon.fTuneMaterial(oW, "MOON"); }, 350);
+    }
+  };
+  const fOrigApplySkin = oMMCC.oGlobe.faApplySkin;
+  oMMCC.oGlobe.faApplySkin = async function(sSkinMode) {
+    await fOrigApplySkin.call(oMMCC.oGlobe, sSkinMode);
+    if ((oMMCC.oState.sActiveBody === "MOON" || oMMCC.oState.sActiveBody === "MARS") && oMMCC.oGlobe.oWorld) {
+      fApplyNonEarthSurface(oMMCC.oGlobe.oWorld, oMMCC.oState.sActiveBody);
+    }
+  };
+  oMMCC.oGlobe.fToggleBody = async function(sForceBody) {
+    const oW = oMMCC.oGlobe.oWorld;
+    const aCycle = ["EARTH", "MOON", "MARS"];
+    const sCur = String(oMMCC.oState.sActiveBody || "EARTH").toUpperCase();
+    const sNext = sForceBody ? String(sForceBody).toUpperCase() : aCycle[(aCycle.indexOf(sCur) + 1) % aCycle.length];
+    oMMCC.oState.sActiveBody = sNext;
+    /*MOON_RESET_ALL_PILL*/
+    if (sNext !== "EARTH" && oMMCC.oState.sActiveCategory !== "ALL") {
+      oMMCC.oState.sActiveCategory = "ALL";
+      document.querySelectorAll(".pill").forEach(function(elP) { elP.classList.toggle("active", elP.dataset.cat === "ALL"); });
+    }
+    fSyncPlanetBtns(sNext);
+    if (oW) {
+      if (sNext === "MOON") {
+        fApplyNonEarthSurface(oW, "MOON");
+        oW.pointOfView({ lat: 18.0, lng: -25.0, altitude: 2.0 }, 900);
+      } else if (sNext === "MARS") {
+        fApplyNonEarthSurface(oW, "MARS");
+        oW.pointOfView({ lat: 14.0, lng: -35.0, altitude: 2.05 }, 900);
+      } else {
+        oW.bumpImageUrl("./vendor/earth-topology.png").atmosphereAltitude(0.18);
+        oMMCC.oMoon.fTuneMaterial(oW, "EARTH");
+        if (aCachedEarthPolys) oW.polygonsData(aCachedEarthPolys);
+        await oMMCC.oGlobe.faApplySkin(oMMCC.oState.sSkin || "night");
+        oW.pointOfView({ lat: 39.5, lng: -88.0, altitude: 2.05 }, 900);
+      }
+    }
+    oMMCC.oUI.fRenderAll();
+    oMMCC.oGlobe.fSyncViewOffset();
+    if (!sForceBody && oMMCC.oDom.elDrawer && !oMMCC.oDom.elDrawer.classList.contains("hidden")) {
+      const aCur = oMMCC.oSightings.fGetFiltered();
+      if (aCur.length) oMMCC.oSightings.fSelect(aCur[0], true);
+      else { oMMCC.oSightings.oSelected = null; oMMCC.oDom.elDrawer.classList.add("hidden"); document.body.classList.remove("drawer-open"); oMMCC.oGlobe.fSyncViewOffset(); }
+    }
   };
   const fOrigSelect = oMMCC.oSightings.fSelect;
   oMMCC.oSightings.fSelect = function(oItem, bFlyTo) {
-    const sNeedBody = String(oItem.body || (oItem.category === "LUNAR" ? "MOON" : "EARTH")).toUpperCase(); if (sNeedBody !== oMMCC.oState.sActiveBody) oMMCC.oGlobe.fToggleBody(sNeedBody);
+    const sNeedBody = String(oItem.body || (oItem.category === "LUNAR" ? "MOON" : (oItem.category === "MARS" ? "MARS" : "EARTH"))).toUpperCase(); if (sNeedBody !== oMMCC.oState.sActiveBody) oMMCC.oGlobe.fToggleBody(sNeedBody);
     fOrigSelect.call(oMMCC.oSightings, oItem, bFlyTo);
     const aExtra = []; if (oItem.opsecScrubbed) aExtra.push("🛡️ ~" + (oItem.radiusKm || 10) + "KM OPSEC RING"); if (oItem.distanceEst) aExtra.push("DIST: " + oItem.distanceEst); if (oItem.bearing) aExtra.push("LOOKING: " + oItem.bearing);
     if (aExtra.length && oMMCC.oDom.elCoords && oItem.hasCoords !== false) oMMCC.oDom.elCoords.textContent = "SECTOR " + Number(oItem.lat).toFixed(2) + ", " + Number(oItem.lng).toFixed(2) + " • " + aExtra.join(" • ");
   };
   const fWireUpgrades = function() {
-    const d = oMMCC.oDom; const elBtnBody = document.getElementById("btnBody"); if (elBtnBody) elBtnBody.onclick = function() { oMMCC.oGlobe.fToggleBody(); };
+    const d = oMMCC.oDom; if (location.search.indexOf("waves=1") !== -1 && d.elWaveSelect) { d.elWaveSelect.hidden = false; d.elWaveSelect.style.display = ""; } const aPlanetBtns = document.querySelectorAll(".planet-btn"); if (aPlanetBtns.length) { aPlanetBtns.forEach(function(btn) { btn.onclick = function() { const sTarget = String(btn.dataset.body || "EARTH").toUpperCase(); if (oMMCC.oState.sActiveBody !== sTarget) oMMCC.oGlobe.fToggleBody(sTarget); }; }); } else { const elBtnBody = document.getElementById("btnBody"); if (elBtnBody) elBtnBody.onclick = function() { oMMCC.oGlobe.fToggleBody(); }; }
     const fBindPillGroup = function(sId, fnSet) { const elWrap = document.getElementById(sId); if (!elWrap) return; elWrap.querySelectorAll(".tpill").forEach(function(btn) { btn.onclick = function() { const bWas = btn.classList.contains("active"); elWrap.querySelectorAll(".tpill").forEach(function(x) { x.classList.remove("active"); }); if (!bWas) { btn.classList.add("active"); fnSet(btn.dataset.val || "", btn.dataset.deg); } else fnSet("", null); }; }); };
     fBindPillGroup("distPills", function(val) { oMMCC.oState.sPickedDist = val; });
     fBindPillGroup("dirPills", function(val, deg) { oMMCC.oState.sPickedDir = val; oMMCC.oState.nPickedDirDeg = (deg !== null && deg !== undefined && deg !== "") ? Number(deg) : null; });
@@ -239,7 +296,7 @@
       const st = oMMCC.oState; const sLatRaw = d.elModalLat.value.trim(); const sLngRaw = d.elModalLng.value.trim(); const sBodyVal = elBodySel ? elBodySel.value : (st.sActiveBody || "EARTH");
       if (st.sModalEditFolder) { await oMMCC.oSightings.faSaveLocation({ folderName: st.sModalEditFolder, body: sBodyVal, category: d.elModalCat.value, region: d.elModalRegion.value.trim(), lat: sLatRaw === "" ? "" : Number(sLatRaw), lng: sLngRaw === "" ? "" : Number(sLngRaw), distanceEst: st.sPickedDist || "", bearing: st.sPickedDir || "", bearingDeg: st.nPickedDirDeg, waveId: d.elModalWave.value.trim(), summary: d.elModalSummary.value.trim(), coordSource: "OPSEC ~10km Sector Editor" }); d.elPinModal.classList.add("hidden"); return; }
       const sOrigBtn = d.elBtnSavePin.textContent; d.elBtnSavePin.textContent = "Posting & Scrubbing...";
-      const sAutoTitle = d.elModalTitle.value.trim() || ((sBodyVal === "MOON" ? "Lunar Anomaly " : (d.elModalCat.value + " Sighting ")) + new Date().toISOString().replace("T", " ").slice(0, 16));
+      const sAutoTitle = d.elModalTitle.value.trim() || ((sBodyVal === "MARS" ? "Martian Anomaly " : (sBodyVal === "MOON" ? "Lunar Anomaly " : (d.elModalCat.value + " Sighting "))) + new Date().toISOString().replace("T", " ").slice(0, 16));
       const aNoteParts = []; if (st.sPickedDist) aNoteParts.push("Est. Distance: " + st.sPickedDist); if (st.sPickedDir) aNoteParts.push("Looking: " + st.sPickedDir + " (" + st.nPickedDirDeg + " deg)");
       const sFinalSummary = [aNoteParts.join(" • "), d.elModalSummary.value.trim()].filter(Boolean).join(" — ");
       const oBody = { title: sAutoTitle, body: sBodyVal, category: d.elModalCat.value, region: d.elModalRegion.value.trim() || d.elModalGeoQuery.value.trim() || (sLatRaw ? ("Near Sector " + Number(sLatRaw).toFixed(2) + ", " + Number(sLngRaw).toFixed(2) + " (~10km Ring)") : ""), lat: sLatRaw === "" ? "" : Number(sLatRaw), lng: sLngRaw === "" ? "" : Number(sLngRaw), radiusKm: 10, distanceEst: st.sPickedDist || "", bearing: st.sPickedDir || "", bearingDeg: st.nPickedDirDeg, opsecScrubbed: true, waveId: d.elModalWave.value.trim(), summary: sFinalSummary };
