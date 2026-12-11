@@ -198,7 +198,7 @@
   const fOrigApplySkin = oMMCC.oGlobe.faApplySkin;
   oMMCC.oGlobe.faApplySkin = async function(sSkinMode) { await fOrigApplySkin.call(oMMCC.oGlobe, sSkinMode); if (oMMCC.oState.sActiveBody === "MOON" && oMMCC.oGlobe.oWorld) { oMMCC.oGlobe.oWorld.globeImageUrl(oMMCC.oMoon.fGetTextureUrl()).bumpImageUrl(oMMCC.oMoon.fGetBumpUrl()).atmosphereColor("#94a3b8").atmosphereAltitude(0.045); oMMCC.oMoon.fTuneMaterial(oMMCC.oGlobe.oWorld, true); } };
   oMMCC.oGlobe.fToggleBody = async function(sForceBody) {
-    const oW = oMMCC.oGlobe.oWorld; const sNext = sForceBody || (oMMCC.oState.sActiveBody === "EARTH" ? "MOON" : "EARTH"); oMMCC.oState.sActiveBody = sNext;
+    const oW = oMMCC.oGlobe.oWorld; const sNext = sForceBody || (oMMCC.oState.sActiveBody === "EARTH" ? "MOON" : "EARTH"); oMMCC.oState.sActiveBody = sNext; /*MOON_RESET_ALL_PILL*/ if (sNext === "MOON" && oMMCC.oState.sActiveCategory !== "ALL") { oMMCC.oState.sActiveCategory = "ALL"; document.querySelectorAll(".pill").forEach(function(elP) { elP.classList.toggle("active", elP.dataset.cat === "ALL"); }); }
     const elBtn = document.getElementById("btnBody"); if (elBtn) elBtn.textContent = (sNext === "MOON") ? "🌙 Moon" : "🌍 Earth";
     if (oW) {
       if (sNext === "MOON") { if (!aCachedEarthPolys && typeof oW.polygonsData === "function") aCachedEarthPolys = oW.polygonsData(); oW.polygonsData([]); oW.globeImageUrl(oMMCC.oMoon.fGetTextureUrl()).bumpImageUrl(oMMCC.oMoon.fGetBumpUrl()).atmosphereColor("#94a3b8").atmosphereAltitude(0.045); oMMCC.oMoon.fTuneMaterial(oW, true); setTimeout(function() { oMMCC.oMoon.fTuneMaterial(oW, true); }, 350); oW.pointOfView({ lat: 18.0, lng: -25.0, altitude: 2.0 }, 900); }
@@ -417,7 +417,7 @@
       const src = Object.assign({}, oItem, oLiveOverride || {});
       const sTargetHref = src.latestPostUrl || sThreadUrl;
       const sWho = src.latestPostAuthor || src.discordAuthor || "witness";
-      const sWhen = fFmtPostDate(src.latestPostTs || src.ts || src.date);
+      const sWhen = fFmtPostDate(src.latestPostTs || src.postedAt || src.ts || src.date);
       const nCnt = Number(src.discordReplyCount || 1);
       const sRawSnip = String(src.latestPostText || src.summary || oItem.title || "");
       const iWit = sRawSnip.indexOf("[Witness:");
