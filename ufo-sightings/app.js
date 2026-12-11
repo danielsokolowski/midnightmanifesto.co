@@ -401,7 +401,7 @@ const oMMCC = {
 
       d.elCategory.textContent = oItem.category + (oItem.waveId ? (' • ' + oItem.waveId) : '');
       d.elTitle.textContent = oItem.title;
-      d.elRegion.textContent = oItem.region + ' • ' + String(oItem.ts || '').replace('T', ' ').slice(0, 16) + ' UTC';
+      d.elRegion.textContent = oItem.region + ' • ' + oMMCC.oUI.fFormatIncidentDate(oItem, true);
       d.elSummary.textContent = oItem.summary || '';
       d.elCoords.textContent = (oItem.hasCoords === false) ? 'UNPLOTTED (CLICK PIN ON GLOBE ->)' : ('LAT ' + Number(oItem.lat).toFixed(4) + ' / LNG ' + Number(oItem.lng).toFixed(4));
       d.elLocActions.style.display = oItem.folderName ? 'flex' : 'none';
@@ -1641,6 +1641,32 @@ const oMMCC = {
       return String(sText == null ? '' : sText).split('&').join('&').split('<').join('<').split('>').join('>');
     },
 
+    fFormatIncidentDate: function(oItem, bLong) {
+      const sRaw = String((oItem && (oItem.ts || oItem.date)) || '').trim();
+      if (!sRaw) return '';
+      const sPrec = String((oItem && oItem.datePrecision) || '');
+      const aMon = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+      const mIso = sRaw.match(/^(\d{4})(?:-(\d{2})(?:-(\d{2}))?)?/);
+      if (sPrec === 'year' || /^\d{4}$/.test(sRaw)) {
+        const sY = mIso ? mIso[1] : sRaw.slice(0, 4);
+        return bLong ? ('Incident: ' + sY) : sY;
+      }
+      if (sPrec === 'month' || /^\d{4}-\d{2}$/.test(sRaw)) {
+        if (mIso && mIso[2]) {
+          const sLbl = (aMon[Math.max(0, Math.min(11, parseInt(mIso[2], 10) - 1))] || mIso[2]) + ' ' + mIso[1];
+          return bLong ? ('Incident: ' + sLbl) : sLbl;
+        }
+      }
+      if (sPrec === 'day' || /^\d{4}-\d{2}-\d{2}$/.test(sRaw)) {
+        if (mIso && mIso[2] && mIso[3]) {
+          const sShort = mIso[1] + '-' + mIso[2] + '-' + mIso[3];
+          const sHuman = (aMon[Math.max(0, Math.min(11, parseInt(mIso[2], 10) - 1))] || mIso[2]) + ' ' + parseInt(mIso[3], 10) + ', ' + mIso[1];
+          return bLong ? ('Incident: ' + sHuman) : sShort;
+        }
+      }
+      return bLong ? (sRaw.replace('T', ' ').slice(0, 16) + ' UTC') : sRaw.slice(0, 10);
+    },
+
     fFormatBytes: function(nBytes) {
       const nVal = Number(nBytes) || 0;
       if (nVal < 1024) return nVal + ' B';
@@ -1672,7 +1698,7 @@ const oMMCC = {
         elCat.textContent = '● ' + oItem.category;
 
         const elRight = document.createElement('span');
-        elRight.textContent = String(oItem.ts || '').slice(0, 10);
+        elRight.textContent = oMMCC.oUI.fFormatIncidentDate(oItem, false);
         if (oItem.files && oItem.files.length) {
           const elBadge = document.createElement('span');
           elBadge.className = 'fc-badge';
