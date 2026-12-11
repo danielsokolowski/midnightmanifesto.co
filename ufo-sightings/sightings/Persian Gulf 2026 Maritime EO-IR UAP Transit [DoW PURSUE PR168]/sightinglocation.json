@@ -17,7 +17,7 @@
   "latestPostTs": "2026-12-11T01:34:10.084000+00:00",
   "latestPostUrl": "https://discord.com/channels/965771016947253248/1580754584790503535/1580759567917121648",
   "coordSource": "Discord #ufo-sightings (~10km OPSEC)",
-  "date": "2026-12-11T01:14:22.014000+00:00",
+  "date": "2026-01-01T00:00:00Z",
   "tamperScore": 25,
   "verdict": "UPLOAD SCAN: STRIPPED VIDEO META • OPSEC ~10KM OK",
   "source": "https://discord.com/channels/965771016947253248/1580754584790503535",
@@ -47,5 +47,8 @@
         ]
       }
     ]
-  }
+  },
+  "postedAt": "2026-12-11T01:14:22.014000+00:00",
+  "datePrecision": "year",
+  "dateSource": "landmark_lookup"
 }
