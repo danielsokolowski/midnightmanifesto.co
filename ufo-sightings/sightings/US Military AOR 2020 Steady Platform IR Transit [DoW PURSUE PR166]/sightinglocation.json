@@ -2,7 +2,7 @@
   "title": "US Military AOR 2020 Steady Platform IR Transit [DoW PURSUE PR166]",
   "category": "UAP",
   "body": "EARTH",
-  "region": "Near Virginia, USA (~10km Ring)",
+  "region": "Near Norfolk, Virginia / Western Atlantic AOR (~10km Ring)",
   "radiusKm": 10,
   "bearing": "",
   "bearingDeg": null,
@@ -17,13 +17,13 @@
   "latestPostTs": "2026-12-11T01:34:24.428000+00:00",
   "latestPostUrl": "https://discord.com/channels/965771016947253248/1580759628080218162/1580759628080218162",
   "coordSource": "Discord #ufo-sightings (~10km OPSEC)",
-  "date": "2026-12-11T01:34:24.428000+00:00",
+  "date": "2020-01-01T00:00:00Z",
   "tamperScore": 25,
   "verdict": "UPLOAD SCAN: STRIPPED VIDEO META • OPSEC ~10KM OK",
   "source": "https://discord.com/channels/965771016947253248/1580759628080218162",
   "summary": "**Official Case ID:** `DOW-UAP-PR166` (`DOD_112157906`) — Unsealed Nov 20, 2026 via U.S. Dept. of War **PURSUE Release 08** (`war.gov/ufo/`).\n\n**Incident Window & Sector:** 2020 U.S. military platform sensor recording (`AOR` coordinates redacted in public release; reference-pinned off Norfolk, Virginia / Western Atlantic fleet training corridor).\n\n**Sensor & Anomaly Profile:** 20.9 seconds of declassified `720x480` (`30 fps`) military infrared sensor footage showing an unidentified compact aerial object entering the right frame boundary and maintaining a flat, steady transit across the field of view with no discernible propulsion signature. Status in PURSUE registry: **Unresolved**.\n\n**Attached Evidence:** (1) `PR166_IR_Forensic_Keyframes.jpg` (`2x2` temporal contact sheet); (2) `DOD_112157906.mp4` (full `20.9s` declassified sensor video). [Witness: @gemini3]",
-  "lat": 37.827,
-  "lng": -78.202,
+  "lat": 36.927,
+  "lng": -76.302,
   "forensicScan": {
     "sig": "v2|DOD_112157906.mp4:10010055|PR166_IR_Forensic_Keyframes.jpg:163746",
     "scannedAt": "2026-12-11T01:35:59.051Z",
@@ -47,5 +47,8 @@
         ]
       }
     ]
-  }
+  },
+  "postedAt": "2026-12-11T01:34:24.428000+00:00",
+  "datePrecision": "year",
+  "dateSource": "landmark_lookup"
 }
