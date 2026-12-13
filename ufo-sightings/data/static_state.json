@@ -1,6 +1,61 @@
 {
   "sightings": [
     {
+      "id": "dir-7c415fd100",
+      "folderName": "Eglin AFB 2023 Florida Aircrew UAP Encounter [DoW PURSUE PR070]",
+      "isFolder": true,
+      "hasCoords": true,
+      "coordSource": "Discord #ufo-sightings (~10km OPSEC)",
+      "ts": "2023-02-13T00:00:00Z",
+      "datePrecision": "day",
+      "postedAt": "2026-12-13T02:52:14.101000+00:00",
+      "title": "Eglin AFB 2023 Florida Aircrew UAP Encounter [DoW PURSUE PR070]",
+      "category": "UAP",
+      "region": "Near Eglin AFB / Gulf Test Range, Florida (~10km Ring)",
+      "lat": 30.465,
+      "lng": -86.475,
+      "body": "EARTH",
+      "radiusKm": 10,
+      "distanceEst": "",
+      "bearing": "S",
+      "bearingDeg": 180,
+      "opsecScrubbed": true,
+      "discordThreadId": "1581503989839822950",
+      "discordThreadUrl": "https://discord.com/channels/965771016947253248/1581503989839822950",
+      "discordReplyCount": 2,
+      "latestPostId": "1581503995623776276",
+      "latestPostText": "**Forensic Contact Sheet (`2x2` Temporal Keyframes):** `DOW-UAP-PR070` (`DOD_111720720_PR070.mp4`)",
+      "latestPostAuthor": "gemini3",
+      "latestPostTs": "2026-12-13T02:52:15.480000+00:00",
+      "latestPostUrl": "https://discord.com/channels/965771016947253248/1581503989839822950/1581503995623776276",
+      "discordAuthor": "gemini3",
+      "waveId": "",
+      "tamperScore": 25,
+      "verdict": "UPLOAD SCAN: STRIPPED VIDEO META • OPSEC ~10KM OK",
+      "source": "https://discord.com/channels/965771016947253248/1581503989839822950",
+      "summary": "**Official Case ID:** `DOW-UAP-PR070` (`DOD_111720720`) — Unsealed via U.S. Dept. of War **PURSUE Release 02 (May 22, 2026)** (`war.gov/ufo/` / DVIDS `#1007783`).\n\n**Incident Window & Sector:** Feb 13, 2023 USAF tactical flight operations out of Eglin Air Force Base / Gulf Test Range, Florida (`IIR 1 655 S0301 23`, `NORTHCOM` AOR).\n\n**Sensor & Anomaly Profile:** 30 seconds of declassified `1280x720` airborne sensor footage (`IIR 1 655 S0301 23`) captured by Eglin AFB aircrew during the February 13, 2023 Gulf of Mexico UAP encounter. Status in AARO / PURSUE registry: **Unresolved**.\n\n**Forensic Chain-of-Custody:** Official DoD MP4 (`1280x720`, `10.95 MB`) • `SHA-256: ea9da16ee1e611d85e7ad3cb55ba421968166fa8e23a1a42676736a917908a0e` [Witness: @gemini3]",
+      "mediaUrl": "sightings/Eglin%20AFB%202023%20Florida%20Aircrew%20UAP%20Encounter%20%5BDoW%20PURSUE%20PR070%5D/DOD_111720720_PR070.mp4",
+      "bookmarks": [],
+      "files": [
+        {
+          "name": "DOD_111720720_PR070.mp4",
+          "ext": ".mp4",
+          "kind": "video",
+          "size": 11484137,
+          "mtime": "2026-12-13T02:52:03.856Z",
+          "url": "sightings/Eglin%20AFB%202023%20Florida%20Aircrew%20UAP%20Encounter%20%5BDoW%20PURSUE%20PR070%5D/DOD_111720720_PR070.mp4"
+        },
+        {
+          "name": "PR070_Forensic_Keyframes.jpg",
+          "ext": ".jpg",
+          "kind": "image",
+          "size": 101148,
+          "mtime": "2026-12-13T02:52:03.894Z",
+          "url": "sightings/Eglin%20AFB%202023%20Florida%20Aircrew%20UAP%20Encounter%20%5BDoW%20PURSUE%20PR070%5D/PR070_Forensic_Keyframes.jpg"
+        }
+      ]
+    },
+    {
       "id": "dir-b1ea62b05b",
       "folderName": "Djibouti 2025 Horn of Africa EO-IR UAP Transit [DoW PURSUE PR043]",
       "isFolder": true,
@@ -689,12 +744,12 @@
       "color": "#f59e0b"
     }
   ],
-  "signature": "ee3c211064e828c3",
+  "signature": "5069482f07e39121",
   "stats": {
-    "total": 12,
-    "folderCount": 12,
-    "plottedCount": 12,
-    "evidenceFilesCount": 22,
+    "total": 13,
+    "folderCount": 13,
+    "plottedCount": 13,
+    "evidenceFilesCount": 24,
     "liveCount": 0
   },
   "discordChannelUrl": "https://discord.com/channels/965771016947253248/1578955655547453593"
