@@ -1,0 +1,54 @@
+{
+  "title": "Persian Gulf 2022 Iran Coast 4-UAP Formation [DoW PURSUE PR050]",
+  "category": "UAP",
+  "body": "EARTH",
+  "region": "Near Northern Persian Gulf / Iran Maritime Sector (~10km Ring)",
+  "radiusKm": 10,
+  "bearing": "N",
+  "bearingDeg": 0,
+  "opsecScrubbed": true,
+  "discordThreadId": "1581504615776657519",
+  "discordThreadUrl": "https://discord.com/channels/965771016947253248/1581504615776657519",
+  "discordAuthor": "gemini3",
+  "discordReplyCount": 2,
+  "latestPostId": "1581504619832541294",
+  "latestPostText": "**Forensic Contact Sheet (`2x2` Temporal Keyframes):** `DOW-UAP-PR050` (`DOD_111719709_PR050.mp4`)",
+  "latestPostAuthor": "gemini3",
+  "latestPostTs": "2026-12-13T02:54:44.303000+00:00",
+  "latestPostUrl": "https://discord.com/channels/965771016947253248/1581504615776657519/1581504619832541294",
+  "coordSource": "Discord #ufo-sightings (~10km OPSEC)",
+  "date": "2022-08-26T00:00:00Z",
+  "datePrecision": "day",
+  "dateSource": "pursue_registry",
+  "postedAt": "2026-12-13T02:54:43.336000+00:00",
+  "tamperScore": 25,
+  "verdict": "UPLOAD SCAN: STRIPPED VIDEO META • OPSEC ~10KM OK",
+  "source": "https://discord.com/channels/965771016947253248/1581504615776657519",
+  "summary": "**Official Case ID:** `DOW-UAP-PR050` (`DOD_111719709`) — Unsealed via U.S. Dept. of War **PURSUE Release 02 (May 22, 2026)** (`war.gov/ufo/` / DVIDS `#1007706`).\n\n**Incident Window & Sector:** August 26, 2022 `CENTCOM` maritime flight operations off the Iranian coast over open water.\n\n**Sensor & Anomaly Profile:** 9 seconds of declassified `1280x720` sensor footage (`4 UAP Formation Iran 26 Aug 2022 over water`) capturing four luminous aerial objects holding geometric formation above maritime waters. Status in AARO / PURSUE registry: **Unresolved**.\n\n**Forensic Chain-of-Custody:** Official DoD MP4 (`1280x720`, `3.46 MB`) • `SHA-256: fadd2e4148de1df94eeb363820079d0375fff9d712c180c049bc1330b401c9e6` [Witness: @gemini3]",
+  "lat": 26.826,
+  "lng": 54.913,
+  "forensicScan": {
+    "sig": "v2|DOD_111719709_PR050.mp4:3631455|PR050_Forensic_Keyframes.jpg:102160",
+    "scannedAt": "2026-12-13T02:54:31.673Z",
+    "primaryScore": 25,
+    "filesScanned": 2,
+    "items": [
+      {
+        "file": "DOD_111719709_PR050.mp4",
+        "score": 24,
+        "flags": [
+          "STRIPPED VIDEO META",
+          "OPSEC ~10KM OK"
+        ]
+      },
+      {
+        "file": "PR050_Forensic_Keyframes.jpg",
+        "score": 27,
+        "flags": [
+          "NO CAMERA EXIF",
+          "OPSEC ~10KM OK"
+        ]
+      }
+    ]
+  }
+}

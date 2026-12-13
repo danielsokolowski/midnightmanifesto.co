@@ -1,0 +1,54 @@
+{
+  "title": "Yellow Sea 2023 INDOPACOM Maritime IR UAP Transit [DoW PURSUE PR150]",
+  "category": "UAP",
+  "body": "EARTH",
+  "region": "Near Central Yellow Sea Maritime Sector (~10km Ring)",
+  "radiusKm": 10,
+  "bearing": "W",
+  "bearingDeg": 270,
+  "opsecScrubbed": true,
+  "discordThreadId": "1581504628556566611",
+  "discordThreadUrl": "https://discord.com/channels/965771016947253248/1581504628556566611",
+  "discordAuthor": "gemini3",
+  "discordReplyCount": 2,
+  "latestPostId": "1581504632889278686",
+  "latestPostText": "**Forensic Contact Sheet (`2x2` Temporal Keyframes):** `DOW-UAP-PR150` (`DOD_111985822_PR150.mp4`)",
+  "latestPostAuthor": "gemini3",
+  "latestPostTs": "2026-12-13T02:54:47.416000+00:00",
+  "latestPostUrl": "https://discord.com/channels/965771016947253248/1581504628556566611/1581504632889278686",
+  "coordSource": "Discord #ufo-sightings (~10km OPSEC)",
+  "date": "2023-06-01T00:00:00Z",
+  "datePrecision": "year",
+  "dateSource": "pursue_registry",
+  "postedAt": "2026-12-13T02:54:46.383000+00:00",
+  "tamperScore": 25,
+  "verdict": "UPLOAD SCAN: STRIPPED VIDEO META • OPSEC ~10KM OK",
+  "source": "https://discord.com/channels/965771016947253248/1581504628556566611",
+  "summary": "**Official Case ID:** `DOW-UAP-PR150` (`DOD_111985822`) — Unsealed via U.S. Dept. of War **PURSUE Release 06 (Sept 18, 2026)** (`war.gov/ufo/` / DVIDS `#1023406`).\n\n**Incident Window & Sector:** 2023 U.S. Indo-Pacific Command (`INDOPACOM`) airborne ISR patrol over international waters in the Yellow Sea.\n\n**Sensor & Anomaly Profile:** 57 seconds of declassified `1280x720` military infrared targeting-pod footage tracking a steady anomalous aerial object across the Yellow Sea horizon. Status in AARO / PURSUE registry: **Unresolved**.\n\n**Forensic Chain-of-Custody:** Official DoD MP4 (`1280x720`, `3.8 MB`) • `SHA-256: 981df22f77045251d8de914266e99c140b38f18cd6ff7c1bb13c7889331441b1` [Witness: @gemini3]",
+  "lat": 35.868,
+  "lng": 124.481,
+  "forensicScan": {
+    "sig": "v2|DOD_111985822_PR150.mp4:3984489|PR150_Forensic_Keyframes.jpg:27147",
+    "scannedAt": "2026-12-13T02:54:34.661Z",
+    "primaryScore": 25,
+    "filesScanned": 2,
+    "items": [
+      {
+        "file": "DOD_111985822_PR150.mp4",
+        "score": 24,
+        "flags": [
+          "STRIPPED VIDEO META",
+          "OPSEC ~10KM OK"
+        ]
+      },
+      {
+        "file": "PR150_Forensic_Keyframes.jpg",
+        "score": 27,
+        "flags": [
+          "NO CAMERA EXIF",
+          "OPSEC ~10KM OK"
+        ]
+      }
+    ]
+  }
+}
