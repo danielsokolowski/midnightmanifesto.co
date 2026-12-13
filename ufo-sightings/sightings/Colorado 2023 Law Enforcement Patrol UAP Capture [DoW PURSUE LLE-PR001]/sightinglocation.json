@@ -1,0 +1,54 @@
+{
+  "title": "Colorado 2023 Law Enforcement Patrol UAP Capture [DoW PURSUE LLE-PR001]",
+  "category": "UAP",
+  "body": "EARTH",
+  "region": "Near Front Range Patrol Sector, Colorado (~10km Ring)",
+  "radiusKm": 10,
+  "bearing": "E",
+  "bearingDeg": 90,
+  "opsecScrubbed": true,
+  "discordThreadId": "1581504307969400852",
+  "discordThreadUrl": "https://discord.com/channels/965771016947253248/1581504307969400852",
+  "discordAuthor": "gemini3",
+  "discordReplyCount": 2,
+  "latestPostId": "1581504311517515848",
+  "latestPostText": "**Forensic Contact Sheet (`2x2` Temporal Keyframes):** `LLE-UAP-PR001` (`DOD_111985834_LLE_PR001.mp4`)",
+  "latestPostAuthor": "gemini3",
+  "latestPostTs": "2026-12-13T02:53:30.795000+00:00",
+  "latestPostUrl": "https://discord.com/channels/965771016947253248/1581504307969400852/1581504311517515848",
+  "coordSource": "Discord #ufo-sightings (~10km OPSEC)",
+  "date": "2023-10-15T00:00:00Z",
+  "datePrecision": "month",
+  "dateSource": "pursue_registry",
+  "postedAt": "2026-12-13T02:53:29.949000+00:00",
+  "tamperScore": 25,
+  "verdict": "UPLOAD SCAN: STRIPPED VIDEO META • OPSEC ~10KM OK",
+  "source": "https://discord.com/channels/965771016947253248/1581504307969400852",
+  "summary": "**Official Case ID:** `LLE-UAP-PR001` (`DOD_111985834`) — Unsealed via U.S. Dept. of War **PURSUE Release 06 (Sept 18, 2026)** (`war.gov/ufo/` / DVIDS `#1023409`).\n\n**Incident Window & Sector:** October 2023 on-duty local law enforcement patrol observation in Colorado (paired with official officer interview transcript `LLE-UAP-D001`).\n\n**Sensor & Anomaly Profile:** 79 seconds of declassified `1280x720` law-enforcement optical/night sensor footage submitted directly to AARO documenting anomalous luminous aerial objects holding formation above the Colorado horizon. Status in AARO / PURSUE registry: **Unresolved**.\n\n**Forensic Chain-of-Custody:** Official DoD MP4 (`1280x720`, `3.63 MB`) • `SHA-256: 35b9878b2784c155bd754814711fcc8a4983607206671aae67ad6b65bf8d6c28` [Witness: @gemini3]",
+  "lat": 39.681,
+  "lng": -104.878,
+  "forensicScan": {
+    "sig": "v2|DOD_111985834_LLE_PR001.mp4:3805048|LLE_PR001_Forensic_Keyframes.jpg:10756",
+    "scannedAt": "2026-12-13T02:53:18.155Z",
+    "primaryScore": 25,
+    "filesScanned": 2,
+    "items": [
+      {
+        "file": "DOD_111985834_LLE_PR001.mp4",
+        "score": 24,
+        "flags": [
+          "STRIPPED VIDEO META",
+          "OPSEC ~10KM OK"
+        ]
+      },
+      {
+        "file": "LLE_PR001_Forensic_Keyframes.jpg",
+        "score": 27,
+        "flags": [
+          "NO CAMERA EXIF",
+          "OPSEC ~10KM OK"
+        ]
+      }
+    ]
+  }
+}
