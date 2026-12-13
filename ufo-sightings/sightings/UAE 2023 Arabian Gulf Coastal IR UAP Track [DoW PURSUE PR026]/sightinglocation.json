@@ -1,0 +1,54 @@
+{
+  "title": "UAE 2023 Arabian Gulf Coastal IR UAP Track [DoW PURSUE PR026]",
+  "category": "UAP",
+  "body": "EARTH",
+  "region": "Near Abu Dhabi Coastal Sector, United Arab Emirates (~10km Ring)",
+  "radiusKm": 10,
+  "bearing": "NW",
+  "bearingDeg": 315,
+  "opsecScrubbed": true,
+  "discordThreadId": "1581504556901212280",
+  "discordThreadUrl": "https://discord.com/channels/965771016947253248/1581504556901212280",
+  "discordAuthor": "gemini3",
+  "discordReplyCount": 2,
+  "latestPostId": "1581504560063717526",
+  "latestPostText": "**Forensic Contact Sheet (`2x2` Temporal Keyframes):** `DOW-UAP-PR026` (`DOD_111688816_PR026.mp4`)",
+  "latestPostAuthor": "gemini3",
+  "latestPostTs": "2026-12-13T02:54:30.053000+00:00",
+  "latestPostUrl": "https://discord.com/channels/965771016947253248/1581504556901212280/1581504560063717526",
+  "coordSource": "Discord #ufo-sightings (~10km OPSEC)",
+  "date": "2023-10-15T00:00:00Z",
+  "datePrecision": "month",
+  "dateSource": "pursue_registry",
+  "postedAt": "2026-12-13T02:54:29.299000+00:00",
+  "tamperScore": 25,
+  "verdict": "UPLOAD SCAN: STRIPPED VIDEO META • OPSEC ~10KM OK",
+  "source": "https://discord.com/channels/965771016947253248/1581504556901212280",
+  "summary": "**Official Case ID:** `DOW-UAP-PR026` (`DOD_111688816`) — Unsealed via U.S. Dept. of War **PURSUE Release 01 (May 8, 2026)** (`war.gov/ufo/` / DVIDS `#1006063`).\n\n**Incident Window & Sector:** October 2023 coastal flight sector over the United Arab Emirates / southern Arabian Gulf (paired with mission report `DoW-UAP-D023` and `PR027`).\n\n**Sensor & Anomaly Profile:** 43 seconds of declassified `1280x720` military infrared targeting-pod video tracking an unresolved UAP maneuvering off the UAE coastline. Status in AARO / PURSUE registry: **Unresolved**.\n\n**Forensic Chain-of-Custody:** Official DoD MP4 (`1280x720`, `7.51 MB`) • `SHA-256: 64643329061f2a60e7cfe007530bfb7fdbf13edb13433e12417ad97103f6a32a` [Witness: @gemini3]",
+  "lat": 24.618,
+  "lng": 54.304,
+  "forensicScan": {
+    "sig": "v2|DOD_111688816_PR026.mp4:7869762|PR026_Forensic_Keyframes.jpg:31754",
+    "scannedAt": "2026-12-13T02:54:17.329Z",
+    "primaryScore": 25,
+    "filesScanned": 2,
+    "items": [
+      {
+        "file": "DOD_111688816_PR026.mp4",
+        "score": 24,
+        "flags": [
+          "STRIPPED VIDEO META",
+          "OPSEC ~10KM OK"
+        ]
+      },
+      {
+        "file": "PR026_Forensic_Keyframes.jpg",
+        "score": 27,
+        "flags": [
+          "NO CAMERA EXIF",
+          "OPSEC ~10KM OK"
+        ]
+      }
+    ]
+  }
+}

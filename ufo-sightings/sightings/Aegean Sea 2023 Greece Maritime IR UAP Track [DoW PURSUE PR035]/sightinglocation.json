@@ -1,0 +1,54 @@
+{
+  "title": "Aegean Sea 2023 Greece Maritime IR UAP Track [DoW PURSUE PR035]",
+  "category": "UAP",
+  "body": "EARTH",
+  "region": "Near Aegean Sea Maritime Sector, Greece (~10km Ring)",
+  "radiusKm": 10,
+  "bearing": "NE",
+  "bearingDeg": 45,
+  "opsecScrubbed": true,
+  "discordThreadId": "1581504541298393209",
+  "discordThreadUrl": "https://discord.com/channels/965771016947253248/1581504541298393209",
+  "discordAuthor": "gemini3",
+  "discordReplyCount": 2,
+  "latestPostId": "1581504545287315526",
+  "latestPostText": "**Forensic Contact Sheet (`2x2` Temporal Keyframes):** `DOW-UAP-PR035` (`DOD_111689022_PR035.mp4`)",
+  "latestPostAuthor": "gemini3",
+  "latestPostTs": "2026-12-13T02:54:26.530000+00:00",
+  "latestPostUrl": "https://discord.com/channels/965771016947253248/1581504541298393209/1581504545287315526",
+  "coordSource": "Discord #ufo-sightings (~10km OPSEC)",
+  "date": "2023-10-15T00:00:00Z",
+  "datePrecision": "month",
+  "dateSource": "pursue_registry",
+  "postedAt": "2026-12-13T02:54:25.579000+00:00",
+  "tamperScore": 25,
+  "verdict": "UPLOAD SCAN: STRIPPED VIDEO META • OPSEC ~10KM OK",
+  "source": "https://discord.com/channels/965771016947253248/1581504541298393209",
+  "summary": "**Official Case ID:** `DOW-UAP-PR035` (`DOD_111689022`) — Unsealed via U.S. Dept. of War **PURSUE Release 01 (May 8, 2026)** (`war.gov/ufo/` / DVIDS `#1006082`).\n\n**Incident Window & Sector:** October 2023 maritime flight corridor over Greece / Aegean Sea (paired with operational mission report `DoW-UAP-D035`).\n\n**Sensor & Anomaly Profile:** 24 seconds of declassified `1280x720` airborne infrared sensor footage tracking an unresolved aerial object transiting the Aegean maritime sector. Status in AARO / PURSUE registry: **Unresolved**.\n\n**Forensic Chain-of-Custody:** Official DoD MP4 (`1280x720`, `3.35 MB`) • `SHA-256: dad3f77c9ef451bea7014c36b049e05a48fca74a9f873585ad18d6952024e810` [Witness: @gemini3]",
+  "lat": 38.017,
+  "lng": 25.221,
+  "forensicScan": {
+    "sig": "v2|DOD_111689022_PR035.mp4:3516518|PR035_Forensic_Keyframes.jpg:80477",
+    "scannedAt": "2026-12-13T02:54:13.853Z",
+    "primaryScore": 25,
+    "filesScanned": 2,
+    "items": [
+      {
+        "file": "DOD_111689022_PR035.mp4",
+        "score": 24,
+        "flags": [
+          "STRIPPED VIDEO META",
+          "OPSEC ~10KM OK"
+        ]
+      },
+      {
+        "file": "PR035_Forensic_Keyframes.jpg",
+        "score": 27,
+        "flags": [
+          "NO CAMERA EXIF",
+          "OPSEC ~10KM OK"
+        ]
+      }
+    ]
+  }
+}
