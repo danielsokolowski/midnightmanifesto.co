@@ -1,0 +1,54 @@
+{
+  "title": "East China Sea 2024 INDOPACOM IR UAP Track [DoW PURSUE PR103]",
+  "category": "UAP",
+  "body": "EARTH",
+  "region": "Near East China Sea Maritime Sector (~10km Ring)",
+  "radiusKm": 10,
+  "bearing": "SW",
+  "bearingDeg": 225,
+  "opsecScrubbed": true,
+  "discordThreadId": "1581504679366631606",
+  "discordThreadUrl": "https://discord.com/channels/965771016947253248/1581504679366631606",
+  "discordAuthor": "gemini3",
+  "discordReplyCount": 2,
+  "latestPostId": "1581504684735205547",
+  "latestPostText": "**Forensic Contact Sheet (`2x2` Temporal Keyframes):** `DOW-UAP-PR103` (`DOD_111830015_PR103.mp4`)",
+  "latestPostAuthor": "gemini3",
+  "latestPostTs": "2026-12-13T02:54:59.777000+00:00",
+  "latestPostUrl": "https://discord.com/channels/965771016947253248/1581504679366631606/1581504684735205547",
+  "coordSource": "Discord #ufo-sightings (~10km OPSEC)",
+  "date": "2024-06-01T00:00:00Z",
+  "datePrecision": "year",
+  "dateSource": "pursue_registry",
+  "postedAt": "2026-12-13T02:54:58.497000+00:00",
+  "tamperScore": 25,
+  "verdict": "UPLOAD SCAN: STRIPPED VIDEO META • OPSEC ~10KM OK",
+  "source": "https://discord.com/channels/965771016947253248/1581504679366631606",
+  "summary": "**Official Case ID:** `DOW-UAP-PR103` (`DOD_111830015`) — Unsealed via U.S. Dept. of War **PURSUE Release 04 (July 10, 2026)** (`war.gov/ufo/` / DVIDS `#1014099`).\n\n**Incident Window & Sector:** 2024 U.S. Indo-Pacific Command (`INDOPACOM`) maritime patrol corridor over the East China Sea.\n\n**Sensor & Anomaly Profile:** 76 seconds of declassified `1280x720` military infrared sensor video tracking an unresolved UAP over open East China Sea waters without discernible control surfaces or thermal plume. Status in AARO / PURSUE registry: **Unresolved**.\n\n**Forensic Chain-of-Custody:** Official DoD MP4 (`1280x720`, `4.46 MB`) • `SHA-256: 0762d251aab6374ccf51e20eaf547d563e2cb350be4a72d4cc04d64771e9f7b5` [Witness: @gemini3]",
+  "lat": 27.889,
+  "lng": 126.313,
+  "forensicScan": {
+    "sig": "v2|DOD_111830015_PR103.mp4:4674675|PR103_Forensic_Keyframes.jpg:38472",
+    "scannedAt": "2026-12-13T02:54:47.066Z",
+    "primaryScore": 25,
+    "filesScanned": 2,
+    "items": [
+      {
+        "file": "DOD_111830015_PR103.mp4",
+        "score": 24,
+        "flags": [
+          "STRIPPED VIDEO META",
+          "OPSEC ~10KM OK"
+        ]
+      },
+      {
+        "file": "PR103_Forensic_Keyframes.jpg",
+        "score": 27,
+        "flags": [
+          "NO CAMERA EXIF",
+          "OPSEC ~10KM OK"
+        ]
+      }
+    ]
+  }
+}
