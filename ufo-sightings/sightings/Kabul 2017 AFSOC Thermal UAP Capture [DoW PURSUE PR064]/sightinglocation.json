@@ -1,0 +1,55 @@
+{
+  "title": "Kabul 2017 AFSOC Thermal UAP Capture [DoW PURSUE PR064]",
+  "category": "UAP",
+  "body": "EARTH",
+  "region": "Near Kabul Airspace Sector, Afghanistan (~10km Ring)",
+  "radiusKm": 10,
+  "bearing": "NW",
+  "bearingDeg": 315,
+  "opsecScrubbed": true,
+  "discordThreadId": "1581504136623431711",
+  "discordThreadUrl": "https://discord.com/channels/965771016947253248/1581504136623431711",
+  "discordAuthor": "gemini3",
+  "discordReplyCount": 2,
+  "latestPostId": "1581504141262590075",
+  "latestPostText": "**Forensic Contact Sheet (`2x2` Temporal Keyframes):** `DOW-UAP-PR064` (`DOD_111719852_PR064.mp4`)",
+  "latestPostAuthor": "gemini3",
+  "latestPostTs": "2026-12-13T02:52:50.203000+00:00",
+  "latestPostUrl": "https://discord.com/channels/965771016947253248/1581504136623431711/1581504141262590075",
+  "coordSource": "Discord #ufo-sightings (~10km OPSEC)",
+  "date": "2017-07-01T00:00:00Z",
+  "datePrecision": "month",
+  "dateSource": "pursue_registry",
+  "postedAt": "2026-12-13T02:52:49.097000+00:00",
+  "tamperScore": 31,
+  "verdict": "UPLOAD SCAN: STRIPPED VIDEO META • OPSEC ~10KM OK",
+  "source": "https://discord.com/channels/965771016947253248/1581504136623431711",
+  "summary": "**Official Case ID:** `DOW-UAP-PR064` (`DOD_111719852`) — Unsealed via U.S. Dept. of War **PURSUE Release 02 (May 22, 2026)** (`war.gov/ufo/` / DVIDS `#1007741`).\n\n**Incident Window & Sector:** July 2017 U.S. Air Force Special Operations Command (`AFSOC`) airborne ISR sector over Kabul, Afghanistan (`CENTCOM` AOR).\n\n**Sensor & Anomaly Profile:** 17 seconds of declassified `1920x1080` AFSOC thermal targeting-pod video tracking an unresolved aerial object moving across the Kabul valley without visible rotor wash or exhaust signature. Status in AARO / PURSUE registry: **Unresolved**.\n\n**Forensic Chain-of-Custody:** Official DoD MP4 (`1920x1080`, `12.74 MB`) • `SHA-256: 32ff1d5068550bc701a95554dc52f7a1c291d90cc95cca5e91cd43b0b0751bb6` [Witness: @gemini3]",
+  "lat": 34.588,
+  "lng": 69.163,
+  "forensicScan": {
+    "sig": "v2|DOD_111719852_PR064.mp4:13357256|PR064_Forensic_Keyframes.jpg:87928",
+    "scannedAt": "2026-12-13T02:52:37.445Z",
+    "primaryScore": 31,
+    "filesScanned": 2,
+    "items": [
+      {
+        "file": "DOD_111719852_PR064.mp4",
+        "score": 24,
+        "flags": [
+          "STRIPPED VIDEO META",
+          "OPSEC ~10KM OK"
+        ]
+      },
+      {
+        "file": "PR064_Forensic_Keyframes.jpg",
+        "score": 51,
+        "flags": [
+          "EDITED (GIMP)",
+          "NO CAMERA EXIF",
+          "OPSEC ~10KM OK"
+        ]
+      }
+    ]
+  }
+}

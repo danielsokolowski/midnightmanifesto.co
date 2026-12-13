@@ -1,0 +1,54 @@
+{
+  "title": "Tyndall AFB 2024 USCG C-144 Tic-Tac IR Track [DoW PURSUE PR066]",
+  "category": "UAP",
+  "body": "EARTH",
+  "region": "Near Tyndall AFB / Panama City Sector, Florida (~10km Ring)",
+  "radiusKm": 10,
+  "bearing": "SW",
+  "bearingDeg": 225,
+  "opsecScrubbed": true,
+  "discordThreadId": "1581504109184557197",
+  "discordThreadUrl": "https://discord.com/channels/965771016947253248/1581504109184557197",
+  "discordAuthor": "gemini3",
+  "discordReplyCount": 2,
+  "latestPostId": "1581504118265094194",
+  "latestPostText": "**Forensic Contact Sheet (`2x2` Temporal Keyframes):** `DOW-UAP-PR066` (`DOD_111720693_PR066.mp4`)",
+  "latestPostAuthor": "gemini3",
+  "latestPostTs": "2026-12-13T02:52:44.720000+00:00",
+  "latestPostUrl": "https://discord.com/channels/965771016947253248/1581504109184557197/1581504118265094194",
+  "coordSource": "Discord #ufo-sightings (~10km OPSEC)",
+  "date": "2024-04-24T00:00:00Z",
+  "datePrecision": "day",
+  "dateSource": "pursue_registry",
+  "postedAt": "2026-12-13T02:52:42.555000+00:00",
+  "tamperScore": 25,
+  "verdict": "UPLOAD SCAN: STRIPPED VIDEO META • OPSEC ~10KM OK",
+  "source": "https://discord.com/channels/965771016947253248/1581504109184557197",
+  "summary": "**Official Case ID:** `DOW-UAP-PR066` (`DOD_111720693`) — Unsealed via U.S. Dept. of War **PURSUE Release 02 (May 22, 2026)** (`war.gov/ufo/` / DVIDS `#1007778`).\n\n**Incident Window & Sector:** April 24, 2024 U.S. Coast Guard `HC-144 Ocean Sentry` maritime patrol sector near Tyndall AFB, Florida, looking southwest over coastal waters.\n\n**Sensor & Anomaly Profile:** 48 seconds of declassified `1280x720` forward-looking infrared (`FLIR`) footage (`USCG C-144 Tyndall UAP 1 TIC TAC IR hot`, paired with `DOW-UAP-PR065`) tracking an IR-hot cylindrical object holding steady flight. Status in AARO / PURSUE registry: **Unresolved**.\n\n**Forensic Chain-of-Custody:** Official DoD MP4 (`1280x720`, `11.73 MB`) • `SHA-256: dd9da5336599b5818e8a6473052c38e082be8d1f807a039e4782d9c6c4eed6e1` [Witness: @gemini3]",
+  "lat": 30.078,
+  "lng": -85.569,
+  "forensicScan": {
+    "sig": "v2|DOD_111720693_PR066.mp4:12301051|PR066_Forensic_Keyframes.jpg:84886",
+    "scannedAt": "2026-12-13T02:52:32.203Z",
+    "primaryScore": 25,
+    "filesScanned": 2,
+    "items": [
+      {
+        "file": "DOD_111720693_PR066.mp4",
+        "score": 24,
+        "flags": [
+          "STRIPPED VIDEO META",
+          "OPSEC ~10KM OK"
+        ]
+      },
+      {
+        "file": "PR066_Forensic_Keyframes.jpg",
+        "score": 27,
+        "flags": [
+          "NO CAMERA EXIF",
+          "OPSEC ~10KM OK"
+        ]
+      }
+    ]
+  }
+}
