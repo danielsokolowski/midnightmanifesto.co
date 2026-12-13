@@ -1295,6 +1295,17 @@
           "frame": 565,
           "filter": "NVG",
           "createdAt": "2026-12-10T01:39:11.022Z"
+        },
+        {
+          "id": "bm-mxl9pu96-qcc",
+          "mediaMode": "video",
+          "sourceFile": "Video_2026-12-12_213125.mp4",
+          "snapFile": "snap_F4458_NVG_38991.png",
+          "snapUrl": "sightings/Mississippi%20UFO%20Sighting/snap_F4458_NVG_38991.png",
+          "timeSec": 148.597,
+          "frame": 4458,
+          "filter": "NVG",
+          "createdAt": "2026-12-13T03:12:19.050Z"
         }
       ],
       "files": [
@@ -1313,6 +1324,14 @@
           "size": 9604822,
           "mtime": "2026-12-13T03:08:01.628Z",
           "url": "sightings/Mississippi%20UFO%20Sighting/Video_2026-12-12_213125.mp4"
+        },
+        {
+          "name": "snap_F4458_NVG_38991.png",
+          "ext": ".png",
+          "kind": "image",
+          "size": 143674,
+          "mtime": "2026-12-13T03:12:19.030Z",
+          "url": "sightings/Mississippi%20UFO%20Sighting/snap_F4458_NVG_38991.png"
         },
         {
           "name": "snap_F565_NVG_50921.png",
@@ -1357,12 +1376,12 @@
       "color": "#f59e0b"
     }
   ],
-  "signature": "200bf3b36d173e69",
+  "signature": "c21366171809b6bf",
   "stats": {
     "total": 24,
     "folderCount": 24,
     "plottedCount": 24,
-    "evidenceFilesCount": 47,
+    "evidenceFilesCount": 48,
     "liveCount": 0
   },
   "discordChannelUrl": "https://discord.com/channels/965771016947253248/1578955655547453593"
