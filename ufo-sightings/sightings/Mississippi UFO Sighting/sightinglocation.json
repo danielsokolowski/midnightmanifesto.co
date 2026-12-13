@@ -10,31 +10,39 @@
   "discordThreadId": "1579697464695455765",
   "discordThreadUrl": "https://discord.com/channels/965771016947253248/1579697464695455765",
   "discordAuthor": "stribe",
-  "discordReplyCount": 1,
-  "latestPostId": "1579697464695455765",
-  "latestPostText": "Attached eb8b708b-af06-45a9-9f76-a4fad6951dc3.mp4",
+  "discordReplyCount": 2,
+  "latestPostId": "1581507956149588039",
+  "latestPostText": "second sighting",
   "latestPostAuthor": "stribe",
-  "latestPostTs": "2026-12-08T03:13:44.943000+00:00",
-  "latestPostUrl": "https://discord.com/channels/965771016947253248/1579697464695455765/1579697464695455765",
+  "latestPostTs": "2026-12-13T03:07:59.743000+00:00",
+  "latestPostUrl": "https://discord.com/channels/965771016947253248/1579697464695455765/1581507956149588039",
   "coordSource": "Discord #ufo-sightings (~10km OPSEC)",
   "date": "2026-12-08T03:13:44.943000+00:00",
-  "tamperScore": 9,
+  "tamperScore": 13,
   "verdict": "UPLOAD SCAN: NATIVE CAPTURE META • OPSEC ~10KM OK",
   "source": "https://discord.com/channels/965771016947253248/1579697464695455765",
   "summary": "Submitted via Midnight Manifesto #ufo-sightings Discord channel. [Witness: @stribe]",
   "lat": 32.73,
   "lng": -89.709,
   "forensicScan": {
-    "sig": "v2|eb8b708b-af06-45a9-9f76-a4fad6951dc3.mp4:4232763",
-    "scannedAt": "2026-12-08T03:13:40.863Z",
-    "primaryScore": 9,
-    "filesScanned": 1,
+    "sig": "v2|eb8b708b-af06-45a9-9f76-a4fad6951dc3.mp4:4232763|Video_2026-12-12_213125.mp4:9604822",
+    "scannedAt": "2026-12-13T03:08:07.345Z",
+    "primaryScore": 13,
+    "filesScanned": 2,
     "items": [
       {
         "file": "eb8b708b-af06-45a9-9f76-a4fad6951dc3.mp4",
         "score": 9,
         "flags": [
           "NATIVE CAPTURE META",
+          "OPSEC ~10KM OK"
+        ]
+      },
+      {
+        "file": "Video_2026-12-12_213125.mp4",
+        "score": 24,
+        "flags": [
+          "STRIPPED VIDEO META",
           "OPSEC ~10KM OK"
         ]
       }
@@ -51,6 +59,17 @@
       "frame": 565,
       "filter": "NVG",
       "createdAt": "2026-12-10T01:39:11.022Z"
+    },
+    {
+      "id": "bm-mxl9pu96-qcc",
+      "mediaMode": "video",
+      "sourceFile": "Video_2026-12-12_213125.mp4",
+      "snapFile": "snap_F4458_NVG_38991.png",
+      "snapUrl": "sightings/Mississippi%20UFO%20Sighting/snap_F4458_NVG_38991.png",
+      "timeSec": 148.597,
+      "frame": 4458,
+      "filter": "NVG",
+      "createdAt": "2026-12-13T03:12:19.050Z"
     }
   ],
   "postedAt": "2026-12-08T03:13:44.943000+00:00",
