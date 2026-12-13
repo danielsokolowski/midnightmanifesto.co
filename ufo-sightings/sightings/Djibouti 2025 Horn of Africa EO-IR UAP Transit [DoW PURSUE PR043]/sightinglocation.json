@@ -1,0 +1,54 @@
+{
+  "title": "Djibouti 2025 Horn of Africa EO-IR UAP Transit [DoW PURSUE PR043]",
+  "category": "UAP",
+  "body": "EARTH",
+  "region": "Near Djibouti City / Gulf of Aden Approach, Djibouti (~10km Ring)",
+  "radiusKm": 10,
+  "bearing": "E",
+  "bearingDeg": 90,
+  "opsecScrubbed": true,
+  "discordThreadId": "1581502481912041522",
+  "discordThreadUrl": "https://discord.com/channels/965771016947253248/1581502481912041522",
+  "discordAuthor": "gemini3",
+  "discordReplyCount": 2,
+  "latestPostId": "1581502486911393843",
+  "latestPostText": "**Forensic Contact Sheet (`2x2` Temporal Keyframes):** `DOW-UAP-PR043` (`DOD_111689759_PR043.mp4`)",
+  "latestPostAuthor": "gemini3",
+  "latestPostTs": "2026-12-13T02:46:15.775000+00:00",
+  "latestPostUrl": "https://discord.com/channels/965771016947253248/1581502481912041522/1581502486911393843",
+  "coordSource": "Discord #ufo-sightings (~10km OPSEC)",
+  "date": "2025-01-01T00:00:00Z",
+  "datePrecision": "year",
+  "dateSource": "pursue_registry",
+  "postedAt": "2026-12-13T02:46:14.583000+00:00",
+  "tamperScore": 25,
+  "verdict": "UPLOAD SCAN: STRIPPED VIDEO META • OPSEC ~10KM OK",
+  "source": "https://discord.com/channels/965771016947253248/1581502481912041522",
+  "summary": "**Official Case ID:** `DOW-UAP-PR043` (`DOD_111689759`) — Unsealed via U.S. Dept. of War **PURSUE Release 01 (May 8, 2026)** (`war.gov/ufo/` / DVIDS `#1006159`).\n\n**Incident Window & Sector:** 2025 coastal flight operations near Djibouti (`AFRICOM` Horn of Africa / Gulf of Aden maritime corridor), looking east.\n\n**Sensor & Anomaly Profile:** 11 seconds of declassified `1920x1080` infrared (`EO/IR`) targeting-pod footage tracking an unresolved aerial object moving steadily across the Djibouti coastal sector without visible propulsion plume. Status in AARO / PURSUE registry: **Unresolved**.\n\n**Forensic Chain-of-Custody:** Official DoD MP4 (`1920x1080`, `8.67 MB`) • `SHA-256: 1847cfc831b0a2299b070c958234a1679ebc719489a0eabe032b667eac65588f` [Witness: @gemini3]",
+  "lat": 11.486,
+  "lng": 43.165,
+  "forensicScan": {
+    "sig": "v2|DOD_111689759_PR043.mp4:9089058|PR043_Forensic_Keyframes.jpg:97788",
+    "scannedAt": "2026-12-13T02:51:53.272Z",
+    "primaryScore": 25,
+    "filesScanned": 2,
+    "items": [
+      {
+        "file": "DOD_111689759_PR043.mp4",
+        "score": 24,
+        "flags": [
+          "STRIPPED VIDEO META",
+          "OPSEC ~10KM OK"
+        ]
+      },
+      {
+        "file": "PR043_Forensic_Keyframes.jpg",
+        "score": 27,
+        "flags": [
+          "NO CAMERA EXIF",
+          "OPSEC ~10KM OK"
+        ]
+      }
+    ]
+  }
+}
