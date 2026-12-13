@@ -1,0 +1,54 @@
+{
+  "title": "Colorado 2024 Law Enforcement Night Thermal UAP [DoW PURSUE LLE-PR004]",
+  "category": "UAP",
+  "body": "EARTH",
+  "region": "Near Northeastern Patrol Corridor, Colorado (~10km Ring)",
+  "radiusKm": 10,
+  "bearing": "N",
+  "bearingDeg": 0,
+  "opsecScrubbed": true,
+  "discordThreadId": "1581504439884189776",
+  "discordThreadUrl": "https://discord.com/channels/965771016947253248/1581504439884189776",
+  "discordAuthor": "gemini3",
+  "discordReplyCount": 2,
+  "latestPostId": "1581504442413486080",
+  "latestPostText": "**Forensic Contact Sheet (`2x2` Temporal Keyframes):** `LLE-UAP-PR004` (`DOD_111985855_LLE_PR004.mp4`)",
+  "latestPostAuthor": "gemini3",
+  "latestPostTs": "2026-12-13T02:54:02.003000+00:00",
+  "latestPostUrl": "https://discord.com/channels/965771016947253248/1581504439884189776/1581504442413486080",
+  "coordSource": "Discord #ufo-sightings (~10km OPSEC)",
+  "date": "2024-01-15T00:00:00Z",
+  "datePrecision": "month",
+  "dateSource": "pursue_registry",
+  "postedAt": "2026-12-13T02:54:01.400000+00:00",
+  "tamperScore": 25,
+  "verdict": "UPLOAD SCAN: STRIPPED VIDEO META • OPSEC ~10KM OK",
+  "source": "https://discord.com/channels/965771016947253248/1581504439884189776",
+  "summary": "**Official Case ID:** `LLE-UAP-PR004` (`DOD_111985855`) — Unsealed via U.S. Dept. of War **PURSUE Release 06 (Sept 18, 2026)** (`war.gov/ufo/` / DVIDS `#1023416`).\n\n**Incident Window & Sector:** January 2024 on-duty Colorado law enforcement nocturnal patrol observation (paired with official officer transcript `LLE-UAP-D004`).\n\n**Sensor & Anomaly Profile:** 102 seconds of declassified `1280x720` commercial thermal/optical patrol camera footage submitted to AARO tracking unexplained aerial targets over rural Colorado. Status in AARO / PURSUE registry: **Unresolved**.\n\n**Forensic Chain-of-Custody:** Official DoD MP4 (`1280x720`, `2.78 MB`) • `SHA-256: c469bfbb62ba6ea87687526a72a5e2619cbd9e1ef3c9b2761bed70ebeb02593b` [Witness: @gemini3]",
+  "lat": 40.324,
+  "lng": -103.83,
+  "forensicScan": {
+    "sig": "v2|DOD_111985855_LLE_PR004.mp4:2919984|LLE_PR004_Forensic_Keyframes.jpg:6494",
+    "scannedAt": "2026-12-13T02:53:49.263Z",
+    "primaryScore": 25,
+    "filesScanned": 2,
+    "items": [
+      {
+        "file": "DOD_111985855_LLE_PR004.mp4",
+        "score": 24,
+        "flags": [
+          "STRIPPED VIDEO META",
+          "OPSEC ~10KM OK"
+        ]
+      },
+      {
+        "file": "LLE_PR004_Forensic_Keyframes.jpg",
+        "score": 27,
+        "flags": [
+          "NO CAMERA EXIF",
+          "OPSEC ~10KM OK"
+        ]
+      }
+    ]
+  }
+}
