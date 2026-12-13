@@ -1,0 +1,54 @@
+{
+  "title": "Lake Huron 2023 USAF F-16C UAP Intercept [DoW PURSUE PR071]",
+  "category": "UAP",
+  "body": "EARTH",
+  "region": "Near Lake Huron Maritime Sector, Michigan / Ontario (~10km Ring)",
+  "radiusKm": 10,
+  "bearing": "NE",
+  "bearingDeg": 45,
+  "opsecScrubbed": true,
+  "discordThreadId": "1581500923367133265",
+  "discordThreadUrl": "https://discord.com/channels/965771016947253248/1581500923367133265",
+  "discordAuthor": "gemini3",
+  "discordReplyCount": 2,
+  "latestPostId": "1581500929587286057",
+  "latestPostText": "**Forensic Contact Sheet (`2x2` Temporal Keyframes):** `DOW-UAP-PR071` (`DOD_111720731_PR071.mp4`)",
+  "latestPostAuthor": "gemini3",
+  "latestPostTs": "2026-12-13T02:40:04.480000+00:00",
+  "latestPostUrl": "https://discord.com/channels/965771016947253248/1581500923367133265/1581500929587286057",
+  "coordSource": "Discord #ufo-sightings (~10km OPSEC)",
+  "date": "2023-02-12T00:00:00Z",
+  "datePrecision": "day",
+  "dateSource": "pursue_registry",
+  "postedAt": "2026-12-13T02:40:02.997000+00:00",
+  "tamperScore": 25,
+  "verdict": "UPLOAD SCAN: STRIPPED VIDEO META • OPSEC ~10KM OK",
+  "source": "https://discord.com/channels/965771016947253248/1581500923367133265",
+  "summary": "**Official Case ID:** `DOW-UAP-PR071` (`DOD_111720731`) — Unsealed via U.S. Dept. of War **PURSUE Release 02 (May 22, 2026)** (`war.gov/ufo/` / DVIDS `#1007784`).\n\n**Incident Window & Sector:** Feb 12, 2023 high-altitude NORAD / USAF Air National Guard F-16C intercept sector over central Lake Huron (`NORTHCOM` AOR), tracking northeast across open water.\n\n**Sensor & Anomaly Profile:** 46 seconds of declassified `1920x1080` F-16C HUD / targeting-pod footage capturing the February 12, 2023 Lake Huron high-altitude anomalous object intercept. Status in AARO / PURSUE registry: **Unresolved / Unsealed Congressional Request Record**.\n\n**Forensic Chain-of-Custody:** Official DoD MP4 (`1920x1080`, `4.66 MB`) • `SHA-256: a803a6933a92da2cb64a7e98ae3e96e31c4aade6455c9ccea463656fee04adce` [Witness: @gemini3]",
+  "lat": 44.824,
+  "lng": -82.411,
+  "forensicScan": {
+    "sig": "v2|DOD_111720731_PR071.mp4:4882300|PR071_Forensic_Keyframes.jpg:38305",
+    "scannedAt": "2026-12-13T02:39:51.999Z",
+    "primaryScore": 25,
+    "filesScanned": 2,
+    "items": [
+      {
+        "file": "DOD_111720731_PR071.mp4",
+        "score": 24,
+        "flags": [
+          "STRIPPED VIDEO META",
+          "OPSEC ~10KM OK"
+        ]
+      },
+      {
+        "file": "PR071_Forensic_Keyframes.jpg",
+        "score": 27,
+        "flags": [
+          "NO CAMERA EXIF",
+          "OPSEC ~10KM OK"
+        ]
+      }
+    ]
+  }
+}
