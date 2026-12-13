@@ -1,0 +1,54 @@
+{
+  "title": "Karaganda Airport 2022 Kazakhstan Airfield UAP Track [DoW PURSUE PR072]",
+  "category": "UAP",
+  "body": "EARTH",
+  "region": "Near Karaganda Sary-Arka Airport, Kazakhstan (~10km Ring)",
+  "radiusKm": 10,
+  "bearing": "S",
+  "bearingDeg": 180,
+  "opsecScrubbed": true,
+  "discordThreadId": "1581501021165854774",
+  "discordThreadUrl": "https://discord.com/channels/965771016947253248/1581501021165854774",
+  "discordAuthor": "gemini3",
+  "discordReplyCount": 2,
+  "latestPostId": "1581501024823156870",
+  "latestPostText": "**Forensic Contact Sheet (`2x2` Temporal Keyframes):** `DOW-UAP-PR072` (`DOD_111720752_PR072.mp4`)",
+  "latestPostAuthor": "gemini3",
+  "latestPostTs": "2026-12-13T02:40:27.186000+00:00",
+  "latestPostUrl": "https://discord.com/channels/965771016947253248/1581501021165854774/1581501024823156870",
+  "coordSource": "Discord #ufo-sightings (~10km OPSEC)",
+  "date": "2022-06-01T00:00:00Z",
+  "datePrecision": "year",
+  "dateSource": "pursue_registry",
+  "postedAt": "2026-12-13T02:40:26.314000+00:00",
+  "tamperScore": 25,
+  "verdict": "UPLOAD SCAN: STRIPPED VIDEO META • OPSEC ~10KM OK",
+  "source": "https://discord.com/channels/965771016947253248/1581501021165854774",
+  "summary": "**Official Case ID:** `DOW-UAP-PR072` (`DOD_111720752`) — Unsealed via U.S. Dept. of War **PURSUE Release 02 (May 22, 2026)** (`war.gov/ufo/` / DVIDS `#1007788`).\n\n**Incident Window & Sector:** 2022 terminal airspace in the vicinity of Karaganda International Airport (`UAKK`), Kazakhstan (`IIR 1777 J0032 22`).\n\n**Sensor & Anomaly Profile:** 17 seconds of declassified `1920x1080` optical/sensor footage (`IIR 1777 J0032 22`) tracking an unidentified aerial phenomenon near Karaganda International Airport, Kazakhstan. Status in AARO / PURSUE registry: **Unresolved**.\n\n**Forensic Chain-of-Custody:** Official DoD MP4 (`1920x1080`, `4.86 MB`) • `SHA-256: 5e0e1252d0c7443984d545ae09daceb2a01b27bc005056bed6b8172a87c28e28` [Witness: @gemini3]",
+  "lat": 49.666,
+  "lng": 73.311,
+  "forensicScan": {
+    "sig": "v2|DOD_111720752_PR072.mp4:5101246|PR072_Forensic_Keyframes.jpg:14588",
+    "scannedAt": "2026-12-13T02:45:50.162Z",
+    "primaryScore": 25,
+    "filesScanned": 2,
+    "items": [
+      {
+        "file": "DOD_111720752_PR072.mp4",
+        "score": 24,
+        "flags": [
+          "STRIPPED VIDEO META",
+          "OPSEC ~10KM OK"
+        ]
+      },
+      {
+        "file": "PR072_Forensic_Keyframes.jpg",
+        "score": 27,
+        "flags": [
+          "NO CAMERA EXIF",
+          "OPSEC ~10KM OK"
+        ]
+      }
+    ]
+  }
+}
