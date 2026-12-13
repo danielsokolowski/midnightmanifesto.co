@@ -1,6 +1,61 @@
 {
   "sightings": [
     {
+      "id": "dir-32b5b26c94",
+      "folderName": "East China Sea 2024 INDOPACOM IR UAP Track [DoW PURSUE PR103]",
+      "isFolder": true,
+      "hasCoords": true,
+      "coordSource": "Discord #ufo-sightings (~10km OPSEC)",
+      "ts": "2024-06-01T00:00:00Z",
+      "datePrecision": "year",
+      "postedAt": "2026-12-13T02:54:58.497000+00:00",
+      "title": "East China Sea 2024 INDOPACOM IR UAP Track [DoW PURSUE PR103]",
+      "category": "UAP",
+      "region": "Near East China Sea Maritime Sector (~10km Ring)",
+      "lat": 27.889,
+      "lng": 126.313,
+      "body": "EARTH",
+      "radiusKm": 10,
+      "distanceEst": "",
+      "bearing": "SW",
+      "bearingDeg": 225,
+      "opsecScrubbed": true,
+      "discordThreadId": "1581504679366631606",
+      "discordThreadUrl": "https://discord.com/channels/965771016947253248/1581504679366631606",
+      "discordReplyCount": 2,
+      "latestPostId": "1581504684735205547",
+      "latestPostText": "**Forensic Contact Sheet (`2x2` Temporal Keyframes):** `DOW-UAP-PR103` (`DOD_111830015_PR103.mp4`)",
+      "latestPostAuthor": "gemini3",
+      "latestPostTs": "2026-12-13T02:54:59.777000+00:00",
+      "latestPostUrl": "https://discord.com/channels/965771016947253248/1581504679366631606/1581504684735205547",
+      "discordAuthor": "gemini3",
+      "waveId": "",
+      "tamperScore": 25,
+      "verdict": "UPLOAD SCAN: STRIPPED VIDEO META • OPSEC ~10KM OK",
+      "source": "https://discord.com/channels/965771016947253248/1581504679366631606",
+      "summary": "**Official Case ID:** `DOW-UAP-PR103` (`DOD_111830015`) — Unsealed via U.S. Dept. of War **PURSUE Release 04 (July 10, 2026)** (`war.gov/ufo/` / DVIDS `#1014099`).\n\n**Incident Window & Sector:** 2024 U.S. Indo-Pacific Command (`INDOPACOM`) maritime patrol corridor over the East China Sea.\n\n**Sensor & Anomaly Profile:** 76 seconds of declassified `1280x720` military infrared sensor video tracking an unresolved UAP over open East China Sea waters without discernible control surfaces or thermal plume. Status in AARO / PURSUE registry: **Unresolved**.\n\n**Forensic Chain-of-Custody:** Official DoD MP4 (`1280x720`, `4.46 MB`) • `SHA-256: 0762d251aab6374ccf51e20eaf547d563e2cb350be4a72d4cc04d64771e9f7b5` [Witness: @gemini3]",
+      "mediaUrl": "sightings/East%20China%20Sea%202024%20INDOPACOM%20IR%20UAP%20Track%20%5BDoW%20PURSUE%20PR103%5D/DOD_111830015_PR103.mp4",
+      "bookmarks": [],
+      "files": [
+        {
+          "name": "DOD_111830015_PR103.mp4",
+          "ext": ".mp4",
+          "kind": "video",
+          "size": 4674675,
+          "mtime": "2026-12-13T02:54:46.992Z",
+          "url": "sightings/East%20China%20Sea%202024%20INDOPACOM%20IR%20UAP%20Track%20%5BDoW%20PURSUE%20PR103%5D/DOD_111830015_PR103.mp4"
+        },
+        {
+          "name": "PR103_Forensic_Keyframes.jpg",
+          "ext": ".jpg",
+          "kind": "image",
+          "size": 38472,
+          "mtime": "2026-12-13T02:54:47.010Z",
+          "url": "sightings/East%20China%20Sea%202024%20INDOPACOM%20IR%20UAP%20Track%20%5BDoW%20PURSUE%20PR103%5D/PR103_Forensic_Keyframes.jpg"
+        }
+      ]
+    },
+    {
       "id": "dir-a49d975b0c",
       "folderName": "Yellow Sea 2023 INDOPACOM Maritime IR UAP Transit [DoW PURSUE PR150]",
       "isFolder": true,
@@ -1294,12 +1349,12 @@
       "color": "#f59e0b"
     }
   ],
-  "signature": "d28e24adf199c4fb",
+  "signature": "f13b21fbf4ac4f96",
   "stats": {
-    "total": 23,
-    "folderCount": 23,
-    "plottedCount": 23,
-    "evidenceFilesCount": 44,
+    "total": 24,
+    "folderCount": 24,
+    "plottedCount": 24,
+    "evidenceFilesCount": 46,
     "liveCount": 0
   },
   "discordChannelUrl": "https://discord.com/channels/965771016947253248/1578955655547453593"
