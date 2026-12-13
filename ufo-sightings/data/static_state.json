@@ -1,6 +1,61 @@
 {
   "sightings": [
     {
+      "id": "dir-b1ea62b05b",
+      "folderName": "Djibouti 2025 Horn of Africa EO-IR UAP Transit [DoW PURSUE PR043]",
+      "isFolder": true,
+      "hasCoords": true,
+      "coordSource": "Discord #ufo-sightings (~10km OPSEC)",
+      "ts": "2025-01-01T00:00:00Z",
+      "datePrecision": "year",
+      "postedAt": "2026-12-13T02:46:14.583000+00:00",
+      "title": "Djibouti 2025 Horn of Africa EO-IR UAP Transit [DoW PURSUE PR043]",
+      "category": "UAP",
+      "region": "Near Djibouti City / Gulf of Aden Approach, Djibouti (~10km Ring)",
+      "lat": 11.486,
+      "lng": 43.165,
+      "body": "EARTH",
+      "radiusKm": 10,
+      "distanceEst": "",
+      "bearing": "E",
+      "bearingDeg": 90,
+      "opsecScrubbed": true,
+      "discordThreadId": "1581502481912041522",
+      "discordThreadUrl": "https://discord.com/channels/965771016947253248/1581502481912041522",
+      "discordReplyCount": 2,
+      "latestPostId": "1581502486911393843",
+      "latestPostText": "**Forensic Contact Sheet (`2x2` Temporal Keyframes):** `DOW-UAP-PR043` (`DOD_111689759_PR043.mp4`)",
+      "latestPostAuthor": "gemini3",
+      "latestPostTs": "2026-12-13T02:46:15.775000+00:00",
+      "latestPostUrl": "https://discord.com/channels/965771016947253248/1581502481912041522/1581502486911393843",
+      "discordAuthor": "gemini3",
+      "waveId": "",
+      "tamperScore": 25,
+      "verdict": "UPLOAD SCAN: STRIPPED VIDEO META • OPSEC ~10KM OK",
+      "source": "https://discord.com/channels/965771016947253248/1581502481912041522",
+      "summary": "**Official Case ID:** `DOW-UAP-PR043` (`DOD_111689759`) — Unsealed via U.S. Dept. of War **PURSUE Release 01 (May 8, 2026)** (`war.gov/ufo/` / DVIDS `#1006159`).\n\n**Incident Window & Sector:** 2025 coastal flight operations near Djibouti (`AFRICOM` Horn of Africa / Gulf of Aden maritime corridor), looking east.\n\n**Sensor & Anomaly Profile:** 11 seconds of declassified `1920x1080` infrared (`EO/IR`) targeting-pod footage tracking an unresolved aerial object moving steadily across the Djibouti coastal sector without visible propulsion plume. Status in AARO / PURSUE registry: **Unresolved**.\n\n**Forensic Chain-of-Custody:** Official DoD MP4 (`1920x1080`, `8.67 MB`) • `SHA-256: 1847cfc831b0a2299b070c958234a1679ebc719489a0eabe032b667eac65588f` [Witness: @gemini3]",
+      "mediaUrl": "sightings/Djibouti%202025%20Horn%20of%20Africa%20EO-IR%20UAP%20Transit%20%5BDoW%20PURSUE%20PR043%5D/DOD_111689759_PR043.mp4",
+      "bookmarks": [],
+      "files": [
+        {
+          "name": "DOD_111689759_PR043.mp4",
+          "ext": ".mp4",
+          "kind": "video",
+          "size": 9089058,
+          "mtime": "2026-12-13T02:46:03.063Z",
+          "url": "sightings/Djibouti%202025%20Horn%20of%20Africa%20EO-IR%20UAP%20Transit%20%5BDoW%20PURSUE%20PR043%5D/DOD_111689759_PR043.mp4"
+        },
+        {
+          "name": "PR043_Forensic_Keyframes.jpg",
+          "ext": ".jpg",
+          "kind": "image",
+          "size": 97788,
+          "mtime": "2026-12-13T02:46:03.088Z",
+          "url": "sightings/Djibouti%202025%20Horn%20of%20Africa%20EO-IR%20UAP%20Transit%20%5BDoW%20PURSUE%20PR043%5D/PR043_Forensic_Keyframes.jpg"
+        }
+      ]
+    },
+    {
       "id": "dir-8aded964eb",
       "folderName": "Karaganda Airport 2022 Kazakhstan Airfield UAP Track [DoW PURSUE PR072]",
       "isFolder": true,
@@ -634,12 +689,12 @@
       "color": "#f59e0b"
     }
   ],
-  "signature": "9f8d13b0f3253537",
+  "signature": "ee3c211064e828c3",
   "stats": {
-    "total": 11,
-    "folderCount": 11,
-    "plottedCount": 11,
-    "evidenceFilesCount": 20,
+    "total": 12,
+    "folderCount": 12,
+    "plottedCount": 12,
+    "evidenceFilesCount": 22,
     "liveCount": 0
   },
   "discordChannelUrl": "https://discord.com/channels/965771016947253248/1578955655547453593"
