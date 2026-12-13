@@ -1,0 +1,54 @@
+{
+  "title": "Columbus Ohio 2023 Multi-UAP Aircrew Encounter [DoW PURSUE PR073]",
+  "category": "UAP",
+  "body": "EARTH",
+  "region": "Near Columbus, Ohio, United States (~10km Ring)",
+  "radiusKm": 10,
+  "bearing": "W",
+  "bearingDeg": 270,
+  "opsecScrubbed": true,
+  "discordThreadId": "1581500973690650724",
+  "discordThreadUrl": "https://discord.com/channels/965771016947253248/1581500973690650724",
+  "discordAuthor": "gemini3",
+  "discordReplyCount": 2,
+  "latestPostId": "1581500977867923611",
+  "latestPostText": "**Forensic Contact Sheet (`2x2` Temporal Keyframes):** `DOW-UAP-PR073` (`DOD_111720765_PR073.mp4`)",
+  "latestPostAuthor": "gemini3",
+  "latestPostTs": "2026-12-13T02:40:15.991000+00:00",
+  "latestPostUrl": "https://discord.com/channels/965771016947253248/1581500973690650724/1581500977867923611",
+  "coordSource": "Discord #ufo-sightings (~10km OPSEC)",
+  "date": "2023-01-15T00:00:00Z",
+  "datePrecision": "year",
+  "dateSource": "pursue_registry",
+  "postedAt": "2026-12-13T02:40:14.995000+00:00",
+  "tamperScore": 25,
+  "verdict": "UPLOAD SCAN: STRIPPED VIDEO META • OPSEC ~10KM OK",
+  "source": "https://discord.com/channels/965771016947253248/1581500973690650724",
+  "summary": "**Official Case ID:** `DOW-UAP-PR073` (`DOD_111720765`) — Unsealed via U.S. Dept. of War **PURSUE Release 02 (May 22, 2026)** (`war.gov/ufo/` / DVIDS `#1007790`).\n\n**Incident Window & Sector:** Airspace in the vicinity of Columbus, Ohio (`IIR 1 655 S0053 23`, Midwestern United States / `NORTHCOM` AOR).\n\n**Sensor & Anomaly Profile:** 88 seconds of declassified `1920x1080` sensor footage documenting several unidentified aerial phenomena encountered in the vicinity of Columbus, Ohio (`IIR 1 655 S0053 23`). Status in AARO / PURSUE registry: **Unresolved**.\n\n**Forensic Chain-of-Custody:** Official DoD MP4 (`1920x1080`, `4.81 MB`) • `SHA-256: 12d171075dbeed20ff787379d0970a15d733eda312982aeade0cd95b901f8e35` [Witness: @gemini3]",
+  "lat": 40.037,
+  "lng": -82.892,
+  "forensicScan": {
+    "sig": "v2|DOD_111720765_PR073.mp4:5043089|PR073_Forensic_Keyframes.jpg:21016",
+    "scannedAt": "2026-12-13T02:40:03.519Z",
+    "primaryScore": 25,
+    "filesScanned": 2,
+    "items": [
+      {
+        "file": "DOD_111720765_PR073.mp4",
+        "score": 24,
+        "flags": [
+          "STRIPPED VIDEO META",
+          "OPSEC ~10KM OK"
+        ]
+      },
+      {
+        "file": "PR073_Forensic_Keyframes.jpg",
+        "score": 27,
+        "flags": [
+          "NO CAMERA EXIF",
+          "OPSEC ~10KM OK"
+        ]
+      }
+    ]
+  }
+}
