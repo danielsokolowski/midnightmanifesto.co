@@ -1,6 +1,61 @@
 {
   "sightings": [
     {
+      "id": "dir-8aded964eb",
+      "folderName": "Karaganda Airport 2022 Kazakhstan Airfield UAP Track [DoW PURSUE PR072]",
+      "isFolder": true,
+      "hasCoords": true,
+      "coordSource": "Discord #ufo-sightings (~10km OPSEC)",
+      "ts": "2022-06-01T00:00:00Z",
+      "datePrecision": "year",
+      "postedAt": "2026-12-13T02:40:26.314000+00:00",
+      "title": "Karaganda Airport 2022 Kazakhstan Airfield UAP Track [DoW PURSUE PR072]",
+      "category": "UAP",
+      "region": "Near Karaganda Sary-Arka Airport, Kazakhstan (~10km Ring)",
+      "lat": 49.666,
+      "lng": 73.311,
+      "body": "EARTH",
+      "radiusKm": 10,
+      "distanceEst": "",
+      "bearing": "S",
+      "bearingDeg": 180,
+      "opsecScrubbed": true,
+      "discordThreadId": "1581501021165854774",
+      "discordThreadUrl": "https://discord.com/channels/965771016947253248/1581501021165854774",
+      "discordReplyCount": 2,
+      "latestPostId": "1581501024823156870",
+      "latestPostText": "**Forensic Contact Sheet (`2x2` Temporal Keyframes):** `DOW-UAP-PR072` (`DOD_111720752_PR072.mp4`)",
+      "latestPostAuthor": "gemini3",
+      "latestPostTs": "2026-12-13T02:40:27.186000+00:00",
+      "latestPostUrl": "https://discord.com/channels/965771016947253248/1581501021165854774/1581501024823156870",
+      "discordAuthor": "gemini3",
+      "waveId": "",
+      "tamperScore": 25,
+      "verdict": "UPLOAD SCAN: STRIPPED VIDEO META • OPSEC ~10KM OK",
+      "source": "https://discord.com/channels/965771016947253248/1581501021165854774",
+      "summary": "**Official Case ID:** `DOW-UAP-PR072` (`DOD_111720752`) — Unsealed via U.S. Dept. of War **PURSUE Release 02 (May 22, 2026)** (`war.gov/ufo/` / DVIDS `#1007788`).\n\n**Incident Window & Sector:** 2022 terminal airspace in the vicinity of Karaganda International Airport (`UAKK`), Kazakhstan (`IIR 1777 J0032 22`).\n\n**Sensor & Anomaly Profile:** 17 seconds of declassified `1920x1080` optical/sensor footage (`IIR 1777 J0032 22`) tracking an unidentified aerial phenomenon near Karaganda International Airport, Kazakhstan. Status in AARO / PURSUE registry: **Unresolved**.\n\n**Forensic Chain-of-Custody:** Official DoD MP4 (`1920x1080`, `4.86 MB`) • `SHA-256: 5e0e1252d0c7443984d545ae09daceb2a01b27bc005056bed6b8172a87c28e28` [Witness: @gemini3]",
+      "mediaUrl": "sightings/Karaganda%20Airport%202022%20Kazakhstan%20Airfield%20UAP%20Track%20%5BDoW%20PURSUE%20PR072%5D/DOD_111720752_PR072.mp4",
+      "bookmarks": [],
+      "files": [
+        {
+          "name": "DOD_111720752_PR072.mp4",
+          "ext": ".mp4",
+          "kind": "video",
+          "size": 5101246,
+          "mtime": "2026-12-13T02:40:14.464Z",
+          "url": "sightings/Karaganda%20Airport%202022%20Kazakhstan%20Airfield%20UAP%20Track%20%5BDoW%20PURSUE%20PR072%5D/DOD_111720752_PR072.mp4"
+        },
+        {
+          "name": "PR072_Forensic_Keyframes.jpg",
+          "ext": ".jpg",
+          "kind": "image",
+          "size": 14588,
+          "mtime": "2026-12-13T02:40:14.484Z",
+          "url": "sightings/Karaganda%20Airport%202022%20Kazakhstan%20Airfield%20UAP%20Track%20%5BDoW%20PURSUE%20PR072%5D/PR072_Forensic_Keyframes.jpg"
+        }
+      ]
+    },
+    {
       "id": "dir-0075a6c100",
       "folderName": "Columbus Ohio 2023 Multi-UAP Aircrew Encounter [DoW PURSUE PR073]",
       "isFolder": true,
@@ -579,12 +634,12 @@
       "color": "#f59e0b"
     }
   ],
-  "signature": "eb58afc6d957ec7e",
+  "signature": "9f8d13b0f3253537",
   "stats": {
-    "total": 10,
-    "folderCount": 10,
-    "plottedCount": 10,
-    "evidenceFilesCount": 18,
+    "total": 11,
+    "folderCount": 11,
+    "plottedCount": 11,
+    "evidenceFilesCount": 20,
     "liveCount": 0
   },
   "discordChannelUrl": "https://discord.com/channels/965771016947253248/1578955655547453593"
