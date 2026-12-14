@@ -507,3 +507,17 @@ body.theme-light #btnJoinDiscordInvite { background: #ffffff !important; border-
 .planet-switch .planet-btn[data-body="MOON"].btn-primary{background:rgba(56,189,248,0.24);border-color:#38bdf8;color:#e0f2fe;box-shadow:0 0 12px rgba(56,189,248,0.26)}
 body.theme-light .planet-switch{background:rgba(241,245,249,0.92);border-color:rgba(100,116,139,0.28)}
 body.theme-light .planet-switch .planet-btn{color:#334155}
+
+/* >>> BLACK_GROVE_STYLES */
+.btn-bgrove{background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.45);color:#a7f3d0;font-weight:700;padding:6px 11px;border-radius:7px;cursor:pointer;transition:all 0.16s ease}
+.btn-bgrove.active{background:rgba(16,185,129,0.28);border-color:#10b981;color:#ecfdf5;box-shadow:0 0 14px rgba(16,185,129,0.32)}
+.pill-bgrove{border-color:rgba(16,185,129,0.52) !important;color:#6ee7b7}
+.pill-bgrove.active{background:rgba(16,185,129,0.32) !important;border-color:#10b981 !important;color:#ffffff !important;box-shadow:0 0 10px rgba(16,185,129,0.3)}
+.feed-card.bgrove-card{border-color:rgba(16,185,129,0.32);background:rgba(6,28,24,0.72)}
+.feed-card.bgrove-card:hover,.feed-card.bgrove-card.selected{border-color:#10b981;background:rgba(16,185,129,0.18)}
+.bgrove-win{font-size:10.5px;color:#fcd34d;margin-top:4px;font-family:Consolas,monospace;line-height:1.35}
+body.theme-light .btn-bgrove{background:rgba(16,185,129,0.12);border-color:#059669;color:#065f46}
+body.theme-light .btn-bgrove.active{background:#059669;color:#ffffff;box-shadow:none}
+body.theme-light .feed-card.bgrove-card{background:#f0fdf4;border-color:rgba(5,150,105,0.35)}
+body.theme-light .bgrove-win{color:#b45309}
+/* <<< BLACK_GROVE_STYLES */

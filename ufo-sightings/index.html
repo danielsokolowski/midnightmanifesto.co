@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>MNX COMMAND CENTER // Midnight Manifesto</title>
   <link rel="icon" type="image/webp" href="./media/logo.webp" />
-  <link rel="stylesheet" href="./styles.css?v=live10" />
+  <link rel="stylesheet" href="./styles.css?v=live11" />
   <script src="./vendor/globe.gl.min.js"></script>
   <script src="./vendor/mammoth.browser.min.js"></script>
 </head>
@@ -38,6 +38,7 @@
     <div class="controls-bar">
       <select id="waveSelect" hidden style="display:none;"><option value="">All Wave Corridors</option></select>
       <div class="planet-switch" role="group" aria-label="3D Target Body"><button id="btnBody" type="button" class="planet-btn btn-primary" data-body="EARTH" title="3D Earth Anomaly Globe">🌍 Earth</button><button id="btnBodyMoon" type="button" class="planet-btn" data-body="MOON" title="3D Lunar Anomaly Globe (NASA LROC)">🌙 Moon</button><button id="btnBodyMars" type="button" class="planet-btn" data-body="MARS" title="3D Mars Anomaly Globe (NASA / USGS MOLA)">🔴 Mars</button></div>
+      <button id="btnBlackGrove" type="button" class="btn-bgrove active" title="Toggle Black Grove 160km Geodesic Viewing Hotspots">🌲 Black Grove: ON</button>
       <button id="btnSkin">Skin: Night</button>
       <button id="btnNewPin" class="btn-crimson" style="font-weight:800;padding:7px 14px;">＋ Post Sighting</button>
     </div>
@@ -52,6 +53,7 @@
       <span class="pill" data-cat="UAP">UAP / ORB</span>
       <span class="pill" data-cat="CRYPTID">CRYPTID</span>
       <span class="pill" data-cat="STRANGENESS">STRANGENESS</span>
+      <span class="pill pill-bgrove" data-cat="BLACK_GROVE" title="Ranked Black Grove Viewing Hotspots (GeneResearch)">🌲 BLACK GROVE</span>
     </div>
     <div class="feed-list" id="feedList"></div>
   </aside>
@@ -257,7 +259,7 @@
     </div>
   </div>
   
-  <script src="./app.js?v=live10"></script>
-  <script src="./mmcc_opsec_moon.js?v=live10"></script>
+  <script src="./app.js?v=live11"></script>
+  <script src="./mmcc_opsec_moon.js?v=live11"></script>
 </body>
 </html>
