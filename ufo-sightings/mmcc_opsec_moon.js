@@ -543,6 +543,15 @@
     aHotspots: [],
     aGeodesicPaths: [],
     sSelectedId: "",
+    sHoveredId: "",
+    fCleanName: function(oH) {
+      return String((oH && (oH.name || oH.title)) || "Sector").replace(/^Black Grove\s*\/\/\s*/i, "").replace(/^BLACK GROVE\s*•\s*/i, "").trim();
+    },
+    fBuildTipHtml: function(d) {
+      const sLoc = oMMCC.oUI.fEscHtml(oMMCC.oBlackGrove.fCleanName(d));
+      const sVis = (d.visualMatches && d.visualMatches.length) ? ("<br><span class=bg-tip-vis>🎥 " + d.visualMatches.length + " nearby verified visual capture(s)</span>") : "";
+      return "<div class=globe-tip><span class=bg-tip-title>" + sLoc + "</span><br><span class=gt-reg>#" + d.rank + " • " + oMMCC.oUI.fEscHtml(d.tier || "HOTSPOT") + " • SNR " + d.snrScore + "/100 • " + Number(d.nT || 0).toLocaleString() + " nT</span><br>Dark Sky: " + oMMCC.oUI.fEscHtml(d.lightPollution) + " • Storm: " + oMMCC.oUI.fEscHtml(d.stormActivity) + " • 160km Ring<br><span class=bg-tip-win>Window: " + oMMCC.oUI.fEscHtml(d.peakWindow) + "</span>" + sVis + "</div>";
+    },
     fHasVisualAndDate: function(oItem) {
       if (!oItem) return false;
       const sTs = String(oItem.ts || oItem.date || "").trim();
@@ -566,6 +575,15 @@
       }
       return pts;
     },
+    fSetDiscHover: function(oCurr, oPrev) {
+      oMMCC.oBlackGrove.sHoveredId = oCurr ? oCurr.id : "";
+      if (oPrev && oPrev.__threeObjLabel && oPrev.__threeObjLabel.children[0] && oPrev.__threeObjLabel.children[0].material) {
+        oPrev.__threeObjLabel.children[0].material.opacity = (oPrev.id === oMMCC.oBlackGrove.sSelectedId) ? 0.16 : 0.008;
+      }
+      if (oCurr && oCurr.__threeObjLabel && oCurr.__threeObjLabel.children[0] && oCurr.__threeObjLabel.children[0].material) {
+        oCurr.__threeObjLabel.children[0].material.opacity = 0.18;
+      }
+    },
     fSyncGlobeOverlay: function() {
       const oW = oMMCC.oGlobe && oMMCC.oGlobe.oWorld;
       if (!oW || typeof oW.pathsData !== "function") return;
@@ -576,6 +594,22 @@
         if (typeof oW.labelsData === "function") oW.labelsData([]);
         return;
       }
+      const fLeftClick = function(d, ev, coords) {
+        if (oMMCC.oState.bPickingLocation) {
+          const c = (coords && typeof coords.lat === "number") ? coords : d;
+          oMMCC.oGlobe.faHandleGlobePick(c.lat, c.lng);
+          return;
+        }
+        oMMCC.oBlackGrove.fFocusHotspot(d);
+      };
+      const fRightClick = function(d, ev, coords) {
+        const c = (coords && typeof coords.lat === "number") ? coords : d;
+        if (oMMCC.oState.bPickingLocation) {
+          oMMCC.oGlobe.faHandleGlobePick(c.lat, c.lng);
+          return;
+        }
+        oMMCC.oUI.fOpenCreateModal(c.lat, c.lng);
+      };
       oW.pathsData(oMMCC.oBlackGrove.aGeodesicPaths)
         .pathPoints("pts")
         .pathPointLat("lat")
@@ -590,24 +624,27 @@
         .pathDashGap(0.18)
         .pathDashAnimateTime(4600)
         .pathTransitionDuration(0)
-        .pathLabel(function(d) {
-          const sVis = (d.visualMatches && d.visualMatches.length) ? ("<br><span style=color:#67e8f9>🎥 " + d.visualMatches.length + " nearby verified visual capture(s)</span>") : "";
-          return "<div class=globe-tip><b style=color:#6ee7b7>🌲 " + oMMCC.oUI.fEscHtml(d.title) + "</b><br><span class=gt-reg>" + d.tier + " • SNR " + d.snrScore + "/100 • " + d.nT.toLocaleString() + " nT</span><br>Dark Sky: " + oMMCC.oUI.fEscHtml(d.lightPollution) + " • Storm: " + oMMCC.oUI.fEscHtml(d.stormActivity) + " • 160km Ring<br><span style=color:#fcd34d>Window: " + oMMCC.oUI.fEscHtml(d.peakWindow) + "</span>" + sVis + "</div>";
-        })
-        .onPathClick(function(d) { oMMCC.oBlackGrove.fFocusHotspot(d); });
+        .pathLabel(oMMCC.oBlackGrove.fBuildTipHtml)
+        .onPathClick(fLeftClick);
+      if (typeof oW.onPathRightClick === "function") oW.onPathRightClick(fRightClick);
       if (typeof oW.labelsData === "function") {
-        const aLbls = (oMMCC.oState.sActiveCategory === "BLACK_GROVE") ? oMMCC.oBlackGrove.aHotspots : oMMCC.oBlackGrove.aHotspots.slice(0, 14);
-        oW.labelsData(aLbls)
+        oW.labelsData(oMMCC.oBlackGrove.aHotspots)
           .labelLat("lat")
           .labelLng("lng")
-          .labelAltitude(0.011)
-          .labelText("globeLabel")
-          .labelSize(function(d) { return d.id === oMMCC.oBlackGrove.sSelectedId ? 0.62 : 0.44; })
-          .labelDotRadius(0.19)
-          .labelColor(function(d) { return d.id === oMMCC.oBlackGrove.sSelectedId ? "#fde047" : (d.tier === "PRIME CORRIDOR" ? "#fbbf24" : "#6ee7b7"); })
-          .labelResolution(2)
-          .labelLabel(function(d) { return "<div class=globe-tip><b style=color:#6ee7b7>🌲 " + oMMCC.oUI.fEscHtml(d.title) + "</b><br>SNR " + d.snrScore + "/100 • " + d.nT.toLocaleString() + " nT • " + oMMCC.oUI.fEscHtml(d.peakWindow) + "</div>"; })
-          .onLabelClick(function(d) { oMMCC.oBlackGrove.fFocusHotspot(d); });
+          .labelAltitude(function(d) { return 0.0068 + ((Number(d.rank) || 1) * 0.00004); })
+          .labelText(function() { return ""; })
+          .labelSize(0)
+          .labelIncludeDot(true)
+          .labelDotRadius(function(d) { return ((Number(d.radiusKm) || 160) / 111.195); })
+          .labelColor(function(d) {
+            if (d.id === oMMCC.oBlackGrove.sSelectedId) return "rgba(250, 204, 21, 0.16)";
+            return d.tier === "PRIME CORRIDOR" ? "rgba(245, 158, 11, 0.008)" : "rgba(16, 185, 129, 0.008)";
+          })
+          .labelsTransitionDuration(0)
+          .labelLabel(oMMCC.oBlackGrove.fBuildTipHtml)
+          .onLabelHover(oMMCC.oBlackGrove.fSetDiscHover)
+          .onLabelClick(fLeftClick);
+        if (typeof oW.onLabelRightClick === "function") oW.onLabelRightClick(fRightClick);
       }
     },
     fFocusHotspot: function(oH) {
@@ -630,13 +667,13 @@
         elTop.className = "fc-top";
         const elCat = document.createElement("span");
         elCat.style.color = "#34d399";
-        elCat.textContent = "🌲 BLACK GROVE #" + oH.rank;
+        elCat.textContent = "#" + oH.rank + " • " + (oH.tier || "HOTSPOT");
         const elRight = document.createElement("span");
         elRight.textContent = "SNR " + oH.snrScore + " • " + Math.round(oH.nT / 1000) + "k nT";
         elTop.appendChild(elCat); elTop.appendChild(elRight);
         const elTitle = document.createElement("div");
         elTitle.className = "fc-title";
-        elTitle.textContent = oH.title;
+        elTitle.textContent = oMMCC.oBlackGrove.fCleanName(oH);
         const elReg = document.createElement("div");
         elReg.className = "fc-reg";
         const sVisNote = (oH.visualMatches && oH.visualMatches.length) ? (" • 🎥 " + oH.visualMatches.length + " visual hit(s)") : "";
@@ -651,7 +688,7 @@
     },
     faBoot: async function() {
       try {
-        const r = await fetch("./data/black_grove_hotspots.json?v=live11");
+        const r = await fetch("./data/black_grove_hotspots.json?v=live12");
         if (r.ok) {
           const j = await r.json();
           oMMCC.oBlackGrove.aHotspots = Array.isArray(j.hotspots) ? j.hotspots : [];

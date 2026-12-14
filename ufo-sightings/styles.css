@@ -516,8 +516,14 @@ body.theme-light .planet-switch .planet-btn{color:#334155}
 .feed-card.bgrove-card{border-color:rgba(16,185,129,0.32);background:rgba(6,28,24,0.72)}
 .feed-card.bgrove-card:hover,.feed-card.bgrove-card.selected{border-color:#10b981;background:rgba(16,185,129,0.18)}
 .bgrove-win{font-size:10.5px;color:#fcd34d;margin-top:4px;font-family:Consolas,monospace;line-height:1.35}
+.bg-tip-title{color:#6ee7b7;font-weight:800}
+.bg-tip-win{color:#fcd34d}
+.bg-tip-vis{color:#67e8f9}
 body.theme-light .btn-bgrove{background:rgba(16,185,129,0.12);border-color:#059669;color:#065f46}
 body.theme-light .btn-bgrove.active{background:#059669;color:#ffffff;box-shadow:none}
 body.theme-light .feed-card.bgrove-card{background:#f0fdf4;border-color:rgba(5,150,105,0.35)}
 body.theme-light .bgrove-win{color:#b45309}
+body.theme-light .bg-tip-title{color:#047857}
+body.theme-light .bg-tip-win{color:#b45309}
+body.theme-light .bg-tip-vis{color:#0369a1}
 /* <<< BLACK_GROVE_STYLES */
