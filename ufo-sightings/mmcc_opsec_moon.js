@@ -561,7 +561,9 @@
       if (bFileVis) return true;
       const sMed = String(oItem.mediaUrl || "").toLowerCase();
       const aExts = (oMMCC.oConfig.aVideoExts || []).concat(oMMCC.oConfig.aImageExts || []);
-      return aExts.some(function(sE) { return sMed.endsWith(sE); });
+      if (aExts.some(function(sE) { return sMed.endsWith(sE); })) return true;
+      if (oItem.discordThreadId && oItem.hasCoords !== false && Number.isFinite(Number(oItem.lat)) && Number.isFinite(Number(oItem.lng)) && (Number(oItem.lat) !== 0 || Number(oItem.lng) !== 0)) return true;
+      return false;
     },
     fBuildCirclePts: function(lat, lng, radiusKm, steps) {
       const R = 6371.0088, dR = radiusKm / R;

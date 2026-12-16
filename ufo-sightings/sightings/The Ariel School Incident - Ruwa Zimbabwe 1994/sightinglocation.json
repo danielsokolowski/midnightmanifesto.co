@@ -2,7 +2,7 @@
   "title": "The Ariel School Incident: Ruwa Zimbabwe 1994",
   "category": "UAP",
   "body": "EARTH",
-  "region": "Discord #ufo-sightings (Unplotted)",
+  "region": "Near Ruwa, Mashonaland East, Zimbabwe (~10km Ring)",
   "radiusKm": 10,
   "bearing": "",
   "bearingDeg": null,
@@ -18,11 +18,13 @@
   "latestPostUrl": "https://discord.com/channels/965771016947253248/1582586456252358656/1582586456252358656",
   "coordSource": "Discord #ufo-sightings (~10km OPSEC)",
   "postedAt": "2026-12-16T02:33:34.205000+00:00",
-  "date": "1994-01-01T00:00:00Z",
+  "date": "1994-09-16T00:00:00Z",
   "tamperScore": 18,
   "verdict": "DISCORD #UFO-SIGHTINGS // OPSEC SCRUBBED",
   "source": "https://discord.com/channels/965771016947253248/1582586456252358656",
   "summary": "17.863520°S, 31.291140°E [Witness: @Brad (Grimble)]",
-  "datePrecision": "year",
-  "dateSource": "explicit_tag"
+  "datePrecision": "day",
+  "dateSource": "landmark_lookup",
+  "lat": -17.922,
+  "lng": 31.283
 }
