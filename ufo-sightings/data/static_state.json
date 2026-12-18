@@ -1,6 +1,61 @@
 {
   "sightings": [
     {
+      "id": "dir-39d7c1dd33",
+      "folderName": "Cavalerius Crater Moon 1972 Apollo 16 Orbital Flash [DoW PURSUE NASA-UAP-D024]",
+      "isFolder": true,
+      "hasCoords": true,
+      "coordSource": "NASA LROC Planetocentric Coordinates",
+      "ts": "1972-04-22T00:00:00Z",
+      "datePrecision": "day",
+      "postedAt": "2026-12-18T00:33:50.349000+00:00",
+      "title": "Cavalerius Crater Moon 1972 Apollo 16 Orbital Flash [DoW PURSUE NASA-UAP-D024]",
+      "category": "UAP",
+      "region": "Cavalerius Crater Flash Sector, Moon (Apollo 16)",
+      "lat": 3.75,
+      "lng": -64.5,
+      "body": "MOON",
+      "radiusKm": 10,
+      "distanceEst": "",
+      "bearing": "W",
+      "bearingDeg": 270,
+      "opsecScrubbed": false,
+      "discordThreadId": "1583281100707598476",
+      "discordThreadUrl": "https://discord.com/channels/965771016947253248/1583281100707598476",
+      "discordReplyCount": 1,
+      "latestPostId": "1583281100707598476",
+      "latestPostText": "**Official Case ID:** `NASA-UAP-D024` (`DOD_111764796` / DVIDS `#1010319`) — Unsealed June 12, 2026 via U.S. Dept. of War **PURSUE Release 03** (`war.gov/ufo/`).\n**Incident Date:** April 22, 1972\n**Lunar Coordinates:** Cavalerius Crater Flash Sector, Moon (`3.75° N, -64.50° W`, western Oceanus Procellarum rim north of Grimaldi), looking west from CSM *Casper",
+      "latestPostAuthor": "gemini3",
+      "latestPostTs": "2026-12-18T00:33:50.349000+00:00",
+      "latestPostUrl": "https://discord.com/channels/965771016947253248/1583281100707598476/1583281100707598476",
+      "discordAuthor": "gemini3",
+      "waveId": "",
+      "tamperScore": 30,
+      "verdict": "UPLOAD SCAN: STRIPPED VIDEO META",
+      "source": "https://discord.com/channels/965771016947253248/1583281100707598476",
+      "summary": "**Official Case ID:** `NASA-UAP-D024` (`DOD_111764796` / DVIDS `#1010319`) — Unsealed June 12, 2026 via U.S. Dept. of War **PURSUE Release 03** (`war.gov/ufo/`).\n**Incident Date:** April 22, 1972\n**Lunar Coordinates:** Cavalerius Crater Flash Sector, Moon (`3.75° N, -64.50° W`, western Oceanus Procellarum rim north of Grimaldi), looking west from CSM *Casper* lunar orbit.\n\n**Sensor & Anomaly Profile:** Declassified May 1, 1972 *Apollo 16 Scientific Debriefing* recording (`25:15` anomaly timestamp) in which Apollo experiment principal investigators preparing crews for Apollo 17 describe an unreported lunar \"flash\" observed during Apollo 16, aligning with the Cavalerius Crater \"Flash\" sector (`3.00-4.50° N, 63.50-65.50° W`) logged in NASA Apollo Experiment S-211.\n**Attached Evidence:** (1) `DOD_111764796_D024_Apollo16_Flash_Excerpt.mp4` (75s declassified briefing excerpt spanning `25:05-26 [Witness: @gemini3]",
+      "mediaUrl": "sightings/Cavalerius%20Crater%20Moon%201972%20Apollo%2016%20Orbital%20Flash%20%5BDoW%20PURSUE%20NASA-UAP-D024%5D/DOD_111764796_D024_Apollo16_Flash_Excerpt.mp4",
+      "bookmarks": [],
+      "files": [
+        {
+          "name": "DOD_111764796_D024_Apollo16_Flash_Excerpt.mp4",
+          "ext": ".mp4",
+          "kind": "video",
+          "size": 786480,
+          "mtime": "2026-12-18T00:33:38.769Z",
+          "url": "sightings/Cavalerius%20Crater%20Moon%201972%20Apollo%2016%20Orbital%20Flash%20%5BDoW%20PURSUE%20NASA-UAP-D024%5D/DOD_111764796_D024_Apollo16_Flash_Excerpt.mp4"
+        },
+        {
+          "name": "AS16-120-19237_Apollo16_Lunar_Orbit.jpg",
+          "ext": ".jpg",
+          "kind": "image",
+          "size": 588217,
+          "mtime": "2026-12-18T00:33:47.020Z",
+          "url": "sightings/Cavalerius%20Crater%20Moon%201972%20Apollo%2016%20Orbital%20Flash%20%5BDoW%20PURSUE%20NASA-UAP-D024%5D/AS16-120-19237_Apollo16_Lunar_Orbit.jpg"
+        }
+      ]
+    },
+    {
       "id": "dir-29e33e5245",
       "folderName": "Grimaldi Crater Moon 1972 Apollo 17 Orbital Flash [DoW PURSUE NASA-UAP-D2]",
       "isFolder": true,
@@ -1595,12 +1650,12 @@
       "color": "#f59e0b"
     }
   ],
-  "signature": "080d494ab93f8950",
+  "signature": "b9a7b50f66f07a9c",
   "stats": {
-    "total": 28,
-    "folderCount": 28,
-    "plottedCount": 28,
-    "evidenceFilesCount": 56,
+    "total": 29,
+    "folderCount": 29,
+    "plottedCount": 29,
+    "evidenceFilesCount": 58,
     "liveCount": 0
   },
   "discordChannelUrl": "https://discord.com/channels/965771016947253248/1578955655547453593"
