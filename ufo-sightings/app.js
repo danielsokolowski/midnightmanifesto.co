@@ -1690,7 +1690,7 @@ const oMMCC = {
         const elEmpty = document.createElement('div');
         elEmpty.style.cssText = 'padding:14px 12px;border-radius:8px;border:1px dashed rgba(148,163,184,0.28);color:#94a3b8;font-size:12px;line-height:1.5;text-align:center;margin-top:6px;';
         const sB = String(oMMCC.oState.sActiveBody || 'EARTH').toUpperCase();
-        const sBodyName = sB === 'MARS' ? 'Mars' : (sB === 'MOON' ? 'the Moon' : 'this filter');
+        const sBodyName = sB === 'SUN' ? 'the Sun' : (sB === 'MARS' ? 'Mars' : (sB === 'MOON' ? 'the Moon' : 'this filter'));
         elEmpty.textContent = 'No #ufo-sightings threads plotted on ' + sBodyName + ' yet. Post an anomaly in Discord #ufo-sightings to auto-pin it on the 3D globe.';
         elList.appendChild(elEmpty);
       }
