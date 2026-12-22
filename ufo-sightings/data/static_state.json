@@ -35,7 +35,19 @@
       "source": "https://discord.com/channels/965771016947253248/1584733087961714721",
       "summary": "See bottom right corner about 10 seconds in, notice how bright it is. [Witness: @stribe]",
       "mediaUrl": "sightings/Sun%20UFO/SOHOUAP.mp4",
-      "bookmarks": [],
+      "bookmarks": [
+        {
+          "id": "bm-mxy12irf-fxk",
+          "mediaMode": "video",
+          "sourceFile": "SOHOUAP.mp4",
+          "snapFile": "snap_F292_EDGE_74345.png",
+          "snapUrl": "sightings/Sun%20UFO/snap_F292_EDGE_74345.png",
+          "timeSec": 9.749,
+          "frame": 292,
+          "filter": "EDGE",
+          "createdAt": "2026-12-22T01:31:14.427Z"
+        }
+      ],
       "files": [
         {
           "name": "SOHOUAP.mp4",
@@ -44,6 +56,14 @@
           "size": 2874270,
           "mtime": "2026-12-22T01:00:05.046Z",
           "url": "sightings/Sun%20UFO/SOHOUAP.mp4"
+        },
+        {
+          "name": "snap_F292_EDGE_74345.png",
+          "ext": ".png",
+          "kind": "image",
+          "size": 297712,
+          "mtime": "2026-12-22T01:31:14.385Z",
+          "url": "sightings/Sun%20UFO/snap_F292_EDGE_74345.png"
         }
       ]
     },
@@ -1697,12 +1717,12 @@
       "color": "#f59e0b"
     }
   ],
-  "signature": "160841eb9abe362c",
+  "signature": "3287d43c6d3f6a43",
   "stats": {
     "total": 30,
     "folderCount": 30,
     "plottedCount": 30,
-    "evidenceFilesCount": 59,
+    "evidenceFilesCount": 60,
     "liveCount": 0
   },
   "discordChannelUrl": "https://discord.com/channels/965771016947253248/1578955655547453593"
