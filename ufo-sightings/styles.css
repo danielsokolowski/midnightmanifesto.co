@@ -505,6 +505,7 @@ body.theme-light #btnJoinDiscordInvite { background: #ffffff !important; border-
 .planet-switch .planet-btn.btn-primary{background:rgba(168,85,247,0.32);border-color:#a855f7;color:#f3e8ff;box-shadow:0 0 12px rgba(168,85,247,0.28)}
 .planet-switch .planet-btn[data-body="MARS"].btn-primary{background:rgba(234,88,12,0.30);border-color:#f97316;color:#ffedd5;box-shadow:0 0 12px rgba(249,115,22,0.32)}
 .planet-switch .planet-btn[data-body="MOON"].btn-primary{background:rgba(56,189,248,0.24);border-color:#38bdf8;color:#e0f2fe;box-shadow:0 0 12px rgba(56,189,248,0.26)}
+.planet-switch .planet-btn[data-body="SUN"].btn-primary{background:rgba(245,158,11,0.30);border-color:#fbbf24;color:#fef3c7;box-shadow:0 0 14px rgba(251,191,36,0.42)}
 body.theme-light .planet-switch{background:rgba(241,245,249,0.92);border-color:rgba(100,116,139,0.28)}
 body.theme-light .planet-switch .planet-btn{color:#334155}
 
