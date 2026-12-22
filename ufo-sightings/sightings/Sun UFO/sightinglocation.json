@@ -42,5 +42,18 @@
         ]
       }
     ]
-  }
+  },
+  "bookmarks": [
+    {
+      "id": "bm-mxy12irf-fxk",
+      "mediaMode": "video",
+      "sourceFile": "SOHOUAP.mp4",
+      "snapFile": "snap_F292_EDGE_74345.png",
+      "snapUrl": "sightings/Sun%20UFO/snap_F292_EDGE_74345.png",
+      "timeSec": 9.749,
+      "frame": 292,
+      "filter": "EDGE",
+      "createdAt": "2026-12-22T01:31:14.427Z"
+    }
+  ]
 }
