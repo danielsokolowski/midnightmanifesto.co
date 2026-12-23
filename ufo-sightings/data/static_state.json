@@ -1,6 +1,44 @@
 {
   "sightings": [
     {
+      "id": "dir-37a05256b1",
+      "folderName": "midnightmanifesto.co - ufo-sightings",
+      "isFolder": true,
+      "hasCoords": false,
+      "coordSource": "",
+      "ts": "2026-12-23T00:37:17.109000+00:00",
+      "datePrecision": "time",
+      "postedAt": "2026-12-23T00:37:17.109000+00:00",
+      "title": "midnightmanifesto.co/ufo-sightings",
+      "category": "UAP",
+      "region": "Discord #ufo-sightings (Unplotted)",
+      "lat": 0,
+      "lng": 0,
+      "body": "EARTH",
+      "radiusKm": 10,
+      "distanceEst": "",
+      "bearing": "",
+      "bearingDeg": 0,
+      "opsecScrubbed": true,
+      "discordThreadId": "1585093907249758463",
+      "discordThreadUrl": "https://discord.com/channels/965771016947253248/1585093907249758463",
+      "discordReplyCount": 1,
+      "latestPostId": "1585093907249758463",
+      "latestPostText": "Map of sighting can also viewed on our site: https://midnightmanifesto.co/ufo-sightings/",
+      "latestPostAuthor": "stribe",
+      "latestPostTs": "2026-12-23T00:37:17.109000+00:00",
+      "latestPostUrl": "https://discord.com/channels/965771016947253248/1585093907249758463/1585093907249758463",
+      "discordAuthor": "stribe",
+      "waveId": "",
+      "tamperScore": 18,
+      "verdict": "UNPLOTTED (DROP GPS MEDIA OR sightinglocation.json)",
+      "source": "https://discord.com/channels/965771016947253248/1585093907249758463",
+      "summary": "Map of sighting can also viewed on our site: https://midnightmanifesto.co/ufo-sightings/ [Witness: @stribe]",
+      "mediaUrl": "",
+      "bookmarks": [],
+      "files": []
+    },
+    {
       "id": "dir-a9bcf8e08d",
       "folderName": "Sun UFO",
       "isFolder": true,
@@ -1717,10 +1755,10 @@
       "color": "#f59e0b"
     }
   ],
-  "signature": "3287d43c6d3f6a43",
+  "signature": "e074c4cceb0d1e8a",
   "stats": {
-    "total": 30,
-    "folderCount": 30,
+    "total": 31,
+    "folderCount": 31,
     "plottedCount": 30,
     "evidenceFilesCount": 60,
     "liveCount": 0
