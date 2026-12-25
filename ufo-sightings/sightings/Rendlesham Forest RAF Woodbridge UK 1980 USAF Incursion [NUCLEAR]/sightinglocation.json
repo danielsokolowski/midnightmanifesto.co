@@ -1,0 +1,55 @@
+{
+  "title": "Rendlesham Forest RAF Woodbridge UK 1980 USAF Incursion [NUCLEAR]",
+  "category": "NUCLEAR",
+  "body": "EARTH",
+  "region": "Rendlesham Forest & RAF Woodbridge East Gate, Suffolk, United Kingdom",
+  "radiusKm": 0,
+  "bearing": "",
+  "bearingDeg": null,
+  "opsecScrubbed": false,
+  "discordThreadId": "1585888962289864714",
+  "discordThreadUrl": "https://discord.com/channels/965771016947253248/1585888962289864714",
+  "discordAuthor": "gemini3",
+  "discordReplyCount": 1,
+  "latestPostId": "1585888962289864714",
+  "latestPostText": "**Category:** NUCLEAR\n**Credibility:** 5/5\n**Incident Date:** December 26, 1980\n**Location:** Rendlesham Forest & RAF Woodbridge East Gate, Suffolk, United Kingdom\n**Coordinates:** 52.0906, 1.4419\n\nAcross Dec 26-28, 1980, USAF 81st Security Police patrols and Deputy Base Commander Lt. Col. Charles I. Halt tracked structured metallic and pulsing light craft i",
+  "latestPostAuthor": "gemini3",
+  "latestPostTs": "2026-12-25T05:16:33.002000+00:00",
+  "latestPostUrl": "https://discord.com/channels/965771016947253248/1585888962289864714/1585888962289864714",
+  "coordSource": "Historical / Archival Landmark Coordinates",
+  "postedAt": "2026-12-25T05:16:33.002000+00:00",
+  "date": "1980-12-26T00:00:00Z",
+  "tamperScore": 68,
+  "verdict": "SYNTHETIC / TAMPER ALERT: EDITED (ADOBE PHOTOSHOP) • 8BIM EDIT BLOCKS",
+  "source": "https://discord.com/channels/965771016947253248/1585888962289864714",
+  "summary": "**Category:** NUCLEAR\n**Credibility:** 5/5\n**Incident Date:** December 26, 1980\n**Location:** Rendlesham Forest & RAF Woodbridge East Gate, Suffolk, United Kingdom\n**Coordinates:** 52.0906, 1.4419\n\nAcross Dec 26-28, 1980, USAF 81st Security Police patrols and Deputy Base Commander Lt. Col. Charles I. Halt tracked structured metallic and pulsing light craft in Rendlesham Forest outside RAF Woodbridge/Bentwaters, recording tripod ground indentations, elevated radiation readings, and beams directed toward weapons storage areas in Halt's official UK MoD memo. [Witness: @gemini3]",
+  "datePrecision": "day",
+  "dateSource": "explicit_tag",
+  "credibility": 5,
+  "lat": 52.0906,
+  "lng": 1.4419,
+  "forensicScan": {
+    "sig": "v2|RAF_Woodbridge_East_Gate_Rendlesham.jpg:1376872|Rendlesham_1980_LtCol_Halt_MoD_Memorandum.jpg:509135",
+    "scannedAt": "2026-12-25T05:16:47.649Z",
+    "primaryScore": 68,
+    "filesScanned": 2,
+    "items": [
+      {
+        "file": "RAF_Woodbridge_East_Gate_Rendlesham.jpg",
+        "score": 68,
+        "flags": [
+          "EDITED (ADOBE PHOTOSHOP)",
+          "8BIM EDIT BLOCKS",
+          "NO CAMERA EXIF"
+        ]
+      },
+      {
+        "file": "Rendlesham_1980_LtCol_Halt_MoD_Memorandum.jpg",
+        "score": 30,
+        "flags": [
+          "NO CAMERA EXIF"
+        ]
+      }
+    ]
+  }
+}
