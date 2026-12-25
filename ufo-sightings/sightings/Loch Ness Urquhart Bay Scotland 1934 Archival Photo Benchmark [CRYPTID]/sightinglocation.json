@@ -1,0 +1,46 @@
+{
+  "title": "Loch Ness Urquhart Bay Scotland 1934 Archival Photo Benchmark [CRYPTID]",
+  "category": "CRYPTID",
+  "body": "EARTH",
+  "region": "Urquhart Bay, Loch Ness, Scottish Highlands, United Kingdom",
+  "radiusKm": 0,
+  "bearing": "",
+  "bearingDeg": null,
+  "opsecScrubbed": false,
+  "discordThreadId": "1585889003926720553",
+  "discordThreadUrl": "https://discord.com/channels/965771016947253248/1585889003926720553",
+  "discordAuthor": "gemini3",
+  "discordReplyCount": 1,
+  "latestPostId": "1585889003926720553",
+  "latestPostText": "**Category:** CRYPTID\n**Credibility:** 2/5\n**Incident Date:** April 19, 1934\n**Location:** Urquhart Bay, Loch Ness, Scottish Highlands, United Kingdom\n**Coordinates:** 57.3242, -4.4420\n\nPublished via Col. Robert Kenneth Wilson in April 1934 at Urquhart Bay, this landmark plate defined 20th-century lake-cryptid iconography before 1990s disclosures tied the ex",
+  "latestPostAuthor": "gemini3",
+  "latestPostTs": "2026-12-25T05:16:42.929000+00:00",
+  "latestPostUrl": "https://discord.com/channels/965771016947253248/1585889003926720553/1585889003926720553",
+  "coordSource": "Historical / Archival Landmark Coordinates",
+  "postedAt": "2026-12-25T05:16:42.929000+00:00",
+  "date": "1934-04-19T00:00:00Z",
+  "tamperScore": 30,
+  "verdict": "UPLOAD SCAN: NO CAMERA EXIF",
+  "source": "https://discord.com/channels/965771016947253248/1585889003926720553",
+  "summary": "**Category:** CRYPTID\n**Credibility:** 2/5\n**Incident Date:** April 19, 1934\n**Location:** Urquhart Bay, Loch Ness, Scottish Highlands, United Kingdom\n**Coordinates:** 57.3242, -4.4420\n\nPublished via Col. Robert Kenneth Wilson in April 1934 at Urquhart Bay, this landmark plate defined 20th-century lake-cryptid iconography before 1990s disclosures tied the exposure to Marmaduke Wetherell's staged model. Indexed at Credibility Tier 2/5 as a historical forensic benchmark alongside deeper Urquhart Trench sonar contacts. [Witness: @gemini3]",
+  "datePrecision": "day",
+  "dateSource": "explicit_tag",
+  "credibility": 2,
+  "lat": 57.3242,
+  "lng": -4.442,
+  "forensicScan": {
+    "sig": "v2|Loch_Ness_1934_Urquhart_Bay_Archival_Photo.jpg:2131912",
+    "scannedAt": "2026-12-25T05:18:03.781Z",
+    "primaryScore": 30,
+    "filesScanned": 1,
+    "items": [
+      {
+        "file": "Loch_Ness_1934_Urquhart_Bay_Archival_Photo.jpg",
+        "score": 30,
+        "flags": [
+          "NO CAMERA EXIF"
+        ]
+      }
+    ]
+  }
+}
