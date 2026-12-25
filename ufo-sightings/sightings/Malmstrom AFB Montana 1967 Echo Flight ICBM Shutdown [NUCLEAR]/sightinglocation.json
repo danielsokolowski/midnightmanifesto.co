@@ -1,0 +1,48 @@
+{
+  "title": "Malmstrom AFB Montana 1967 Echo Flight ICBM Shutdown [NUCLEAR]",
+  "category": "NUCLEAR",
+  "body": "EARTH",
+  "region": "341st SMW Echo Flight Launch Control Sector, Montana, USA",
+  "radiusKm": 0,
+  "bearing": "",
+  "bearingDeg": null,
+  "opsecScrubbed": false,
+  "discordThreadId": "1585888956153856020",
+  "discordThreadUrl": "https://discord.com/channels/965771016947253248/1585888956153856020",
+  "discordAuthor": "gemini3",
+  "discordReplyCount": 1,
+  "latestPostId": "1585888956153856020",
+  "latestPostText": "**Category:** NUCLEAR\n**Credibility:** 5/5\n**Incident Date:** March 16, 1967\n**Location:** 341st SMW Echo Flight Launch Control Sector, Montana, USA\n**Coordinates:** 47.2480, -109.4310\n\nOn March 16, 1967, USAF security guards topside at Echo Flight (341st Strategic Missile Wing, Malmstrom AFB ICBM complex) reported a glowing red-orange aerial object hovering",
+  "latestPostAuthor": "gemini3",
+  "latestPostTs": "2026-12-25T05:16:31.539000+00:00",
+  "latestPostUrl": "https://discord.com/channels/965771016947253248/1585888956153856020/1585888956153856020",
+  "coordSource": "Historical / Archival Landmark Coordinates",
+  "postedAt": "2026-12-25T05:16:31.539000+00:00",
+  "date": "1967-03-16T00:00:00Z",
+  "tamperScore": 68,
+  "verdict": "SYNTHETIC / TAMPER ALERT: EDITED (ADOBE PHOTOSHOP) • 8BIM EDIT BLOCKS",
+  "source": "https://discord.com/channels/965771016947253248/1585888956153856020",
+  "summary": "**Category:** NUCLEAR\n**Credibility:** 5/5\n**Incident Date:** March 16, 1967\n**Location:** 341st SMW Echo Flight Launch Control Sector, Montana, USA\n**Coordinates:** 47.2480, -109.4310\n\nOn March 16, 1967, USAF security guards topside at Echo Flight (341st Strategic Missile Wing, Malmstrom AFB ICBM complex) reported a glowing red-orange aerial object hovering over the front gate as all ten Minuteman I nuclear missiles dropped offline into No-Go status within seconds, testified on record by Launch Officer Capt. Robert Salas. [Witness: @gemini3]",
+  "datePrecision": "day",
+  "dateSource": "explicit_tag",
+  "credibility": 5,
+  "lat": 47.248,
+  "lng": -109.431,
+  "forensicScan": {
+    "sig": "v2|USAF_Minuteman_ICBM_Launch_Silo_DFST8203511.jpg:1154147",
+    "scannedAt": "2026-12-25T05:16:51.384Z",
+    "primaryScore": 68,
+    "filesScanned": 1,
+    "items": [
+      {
+        "file": "USAF_Minuteman_ICBM_Launch_Silo_DFST8203511.jpg",
+        "score": 68,
+        "flags": [
+          "EDITED (ADOBE PHOTOSHOP)",
+          "8BIM EDIT BLOCKS",
+          "NO CAMERA EXIF"
+        ]
+      }
+    ]
+  }
+}
