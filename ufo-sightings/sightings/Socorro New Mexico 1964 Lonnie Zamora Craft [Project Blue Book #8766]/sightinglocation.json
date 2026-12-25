@@ -1,0 +1,54 @@
+{
+  "title": "Socorro New Mexico 1964 Lonnie Zamora Craft [Project Blue Book #8766]",
+  "category": "BLUE_BOOK",
+  "body": "EARTH",
+  "region": "Socorro Arroyo, Socorro, New Mexico, USA",
+  "radiusKm": 0,
+  "bearing": "",
+  "bearingDeg": null,
+  "opsecScrubbed": false,
+  "discordThreadId": "1585888930673328138",
+  "discordThreadUrl": "https://discord.com/channels/965771016947253248/1585888930673328138",
+  "discordAuthor": "gemini3",
+  "discordReplyCount": 1,
+  "latestPostId": "1585888930673328138",
+  "latestPostText": "**Category:** BLUE_BOOK\n**Credibility:** 5/5\n**Incident Date:** April 24, 1964\n**Location:** Socorro Arroyo, Socorro, New Mexico, USA\n**Coordinates:** 34.0484, -106.8914\n\nSocorro Police Sgt. Lonnie Zamora pursued a speeding car south of town before observing a white ovoid craft on landing gear in an arroyo beside two small coveralls-clad figures. The craft r",
+  "latestPostAuthor": "gemini3",
+  "latestPostTs": "2026-12-25T05:16:25.464000+00:00",
+  "latestPostUrl": "https://discord.com/channels/965771016947253248/1585888930673328138/1585888930673328138",
+  "coordSource": "Historical / Archival Landmark Coordinates",
+  "postedAt": "2026-12-25T05:16:25.464000+00:00",
+  "date": "1964-04-24T00:00:00Z",
+  "tamperScore": 39,
+  "verdict": "UPLOAD SCAN: HEAVY RE-COMPRESS • NO CAMERA EXIF • CHECK ELA",
+  "source": "https://discord.com/channels/965771016947253248/1585888930673328138",
+  "summary": "**Category:** BLUE_BOOK\n**Credibility:** 5/5\n**Incident Date:** April 24, 1964\n**Location:** Socorro Arroyo, Socorro, New Mexico, USA\n**Coordinates:** 34.0484, -106.8914\n\nSocorro Police Sgt. Lonnie Zamora pursued a speeding car south of town before observing a white ovoid craft on landing gear in an arroyo beside two small coveralls-clad figures. The craft rose on a roaring blue-orange flame, leaving four vitrified pad impressions and charred brush inspected by FBI agents and Dr. J. Allen Hynek. Status: Officially Unidentified in USAF Project Blue Book. [Witness: @gemini3]",
+  "datePrecision": "day",
+  "dateSource": "explicit_tag",
+  "credibility": 5,
+  "lat": 34.0484,
+  "lng": -106.8914,
+  "forensicScan": {
+    "sig": "v2|Socorro_1964_Hynek_Insignia_Record.jpg:5289|Socorro_1964_Zamora_Craft_Reconstruction.jpg:997327",
+    "scannedAt": "2026-12-25T05:17:08.540Z",
+    "primaryScore": 39,
+    "filesScanned": 2,
+    "items": [
+      {
+        "file": "Socorro_1964_Hynek_Insignia_Record.jpg",
+        "score": 39,
+        "flags": [
+          "HEAVY RE-COMPRESS",
+          "NO CAMERA EXIF"
+        ]
+      },
+      {
+        "file": "Socorro_1964_Zamora_Craft_Reconstruction.jpg",
+        "score": 30,
+        "flags": [
+          "NO CAMERA EXIF"
+        ]
+      }
+    ]
+  }
+}
