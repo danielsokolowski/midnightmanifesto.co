@@ -549,24 +549,36 @@ const oMMCC = {
     fGetCredibilityTier: function(oD) {
       if (!oD) return 3;
       const nExp = Number(oD.credibility || oD.credibilityTier);
-      if (Number.isFinite(nExp) && nExp >= 1 && nExp <= 5) return Math.round(nExp * 10) / 10;
-      const sTit = String(oD.title || '') + ' ' + String(oD.verdict || '');
-      if (/DoW PURSUE|NASA-UAP|BLUE BOOK|MALMSTROM|SOCORRO|SOHO/i.test(sTit)) return 5;
+      if (Number.isFinite(nExp) && nExp >= 1 && nExp <= 5) return Math.round(nExp);
+      const sTit = String(oD.title || "") + " " + String(oD.verdict || "");
+      const nFiles = Array.isArray(oD.files) ? oD.files.length : 0;
       const nT = Number(oD.tamperScore);
+      if (/ARIEL SCHOOL|SOCORRO|MALMSTROM|NIMITZ|TIC[- ]?TAC|GIMBAL|GOFAST|AGUADILLA|RENDLESHAM|LAKENHEATH|RB-47|PORTAGE COUNTY|WASHINGTON.*1952|NASA-UAP|APOLLO|SOHO/i.test(sTit)) return 5;
+      if (/DoW PURSUE|AARO|BLUE BOOK|NUCLEAR|CURIOSITY|PIA18071/i.test(sTit)) {
+        return (Number.isFinite(nT) && nT <= 18 && nFiles >= 3) ? 5 : 4;
+      }
       if (Number.isFinite(nT)) {
-        if (nT <= 22) return 4;
-        if (nT <= 34) return 3;
-        return 2;
+        if (nT <= 20) return 4;
+        if (nT <= 32) return 3;
+        if (nT <= 44) return 2;
+        return 1;
       }
       return 3;
     },
     fGetPillarAltitude: function(oD) {
       const nTier = oMMCC.oGlobe.fGetCredibilityTier(oD);
-      const nBase = 0.024 + ((Math.max(1, Math.min(5, nTier)) - 1) / 4) * 0.072;
+      const oAltMap = { 1: 0.016, 2: 0.025, 3: 0.036, 4: 0.048, 5: 0.064 };
+      const nBase = oAltMap[nTier] || 0.036;
       const oSel = oMMCC.oSightings.oSelected;
-      return (oSel && oD && oSel.id === oD.id) ? Math.max(0.14, nBase + 0.045) : Number(nBase.toFixed(4));
+      return (oSel && oD && oSel.id === oD.id) ? Number(Math.max(0.092, nBase + 0.032).toFixed(4)) : nBase;
     },
-
+    fGetPillarRadius: function(oD) {
+      const oSel = oMMCC.oSightings.oSelected;
+      if (oSel && oD && oSel.id === oD.id) return 0.38;
+      const nTier = oMMCC.oGlobe.fGetCredibilityTier(oD);
+      const oRadMap = { 1: 0.18, 2: 0.20, 3: 0.21, 4: 0.22, 5: 0.24 };
+      return oRadMap[nTier] || 0.21;
+    },
     faApplySkin: async function(sSkinMode, bForceRefresh) {
       const st = oMMCC.oState;
       const d = oMMCC.oDom;
@@ -701,8 +713,7 @@ const oMMCC = {
           return oMMCC.oGlobe.fGetPillarAltitude(oD);
         })
         .pointRadius(function(oD) {
-          const oSel = oMMCC.oSightings.oSelected;
-          return (oSel && oSel.id === oD.id) ? 0.62 : 0.38;
+          return oMMCC.oGlobe.fGetPillarRadius(oD);
         })
         .pointLabel(function(oD) {
           const sFiles = (oD.files && oD.files.length) ? (' • [' + oD.files.length + ' file(s)]') : '';

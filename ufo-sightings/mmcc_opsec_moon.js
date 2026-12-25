@@ -198,7 +198,7 @@
   const fOrigUpdateLayers = oMMCC.oGlobe.fUpdateLayers;
   oMMCC.oGlobe.fUpdateLayers = function(aPlotted) {
     const oW = oMMCC.oGlobe.oWorld; if (!oW) return; fOrigUpdateLayers.call(oMMCC.oGlobe, aPlotted);
-    oW.ringsData(aPlotted.slice(0, 60)).ringMaxRadius(function(oD) { return oD.opsecScrubbed ? 2.4 : 3.2; }).ringPropagationSpeed(1.35).ringRepeatPeriod(1050);
+    oW.ringsData(aPlotted.slice(0, 60)).ringMaxRadius(function(oD) { return oD.opsecScrubbed ? 1.85 : 2.35; }).ringPropagationSpeed(1.35).ringRepeatPeriod(1050);
     const aWaveArcs = (location.search.indexOf("waves=1") !== -1) ? oMMCC.oWaves.fBuildCorridorArcs(aPlotted) : []; const bMoon = (oMMCC.oState.sActiveBody || "EARTH");
     for (const oS of aPlotted) {
       if (oS.bearingDeg !== null && oS.bearingDeg !== undefined && Number.isFinite(Number(oS.bearingDeg))) {
