@@ -1,0 +1,57 @@
+{
+  "title": "Washington DC July 1952 Radar-Visual Flap [Project Blue Book #8]",
+  "category": "BLUE_BOOK",
+  "body": "EARTH",
+  "region": "Washington National Airport & Capitol Airspace, Washington, D.C., USA",
+  "radiusKm": 0,
+  "bearing": "",
+  "bearingDeg": null,
+  "opsecScrubbed": false,
+  "discordThreadId": "1585889370513346580",
+  "discordThreadUrl": "https://discord.com/channels/965771016947253248/1585889370513346580",
+  "discordAuthor": "gemini3",
+  "discordReplyCount": 1,
+  "latestPostId": "1585889370513346580",
+  "latestPostText": "**Category:** BLUE_BOOK\n**Credibility:** 5/5\n**Incident Date:** July 19, 1952\n**Location:** Washington National Airport & Capitol Airspace, Washington, D.C., USA\n**Coordinates:** 38.8512, -77.0402\n\nMultiple high-speed targets were tracked simultaneously on CAA ARTC radar at Washington National Airport, tower scopes, and Andrews AFB across July 19-20 and July",
+  "latestPostAuthor": "gemini3",
+  "latestPostTs": "2026-12-25T05:18:10.330000+00:00",
+  "latestPostUrl": "https://discord.com/channels/965771016947253248/1585889370513346580/1585889370513346580",
+  "coordSource": "Historical / Archival Landmark Coordinates",
+  "postedAt": "2026-12-25T05:18:10.330000+00:00",
+  "date": "1952-07-19T00:00:00Z",
+  "tamperScore": 68,
+  "verdict": "SYNTHETIC / TAMPER ALERT: EDITED (ADOBE PHOTOSHOP) • 8BIM EDIT BLOCKS",
+  "source": "https://discord.com/channels/965771016947253248/1585889370513346580",
+  "summary": "**Category:** BLUE_BOOK\n**Credibility:** 5/5\n**Incident Date:** July 19, 1952\n**Location:** Washington National Airport & Capitol Airspace, Washington, D.C., USA\n**Coordinates:** 38.8512, -77.0402\n\nMultiple high-speed targets were tracked simultaneously on CAA ARTC radar at Washington National Airport, tower scopes, and Andrews AFB across July 19-20 and July 26-27, 1952 over restricted White House and Capitol airspace. Airline crews visually confirmed lights pacing USAF F-94 Starfire interceptors, prompting NARA Project Blue Book Status Report #8. [Witness: @gemini3]",
+  "datePrecision": "day",
+  "dateSource": "explicit_tag",
+  "credibility": 5,
+  "lat": 38.8512,
+  "lng": -77.0402,
+  "forensicScan": {
+    "sig": "v2|BlueBook_Status_Report_8_July1952_NARA_595542.jpg:116272|Washington_National_ARTC_Airfield_Archive.jpg:2258633",
+    "scannedAt": "2026-12-25T05:18:50.376Z",
+    "primaryScore": 68,
+    "filesScanned": 2,
+    "items": [
+      {
+        "file": "BlueBook_Status_Report_8_July1952_NARA_595542.jpg",
+        "score": 68,
+        "flags": [
+          "EDITED (ADOBE PHOTOSHOP)",
+          "8BIM EDIT BLOCKS",
+          "NO CAMERA EXIF"
+        ]
+      },
+      {
+        "file": "Washington_National_ARTC_Airfield_Archive.jpg",
+        "score": 68,
+        "flags": [
+          "EDITED (ADOBE PHOTOSHOP)",
+          "8BIM EDIT BLOCKS",
+          "NO CAMERA EXIF"
+        ]
+      }
+    ]
+  }
+}
