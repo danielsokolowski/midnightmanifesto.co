@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>MNX COMMAND CENTER // Midnight Manifesto</title>
   <link rel="icon" type="image/webp" href="./media/logo.webp" />
-  <link rel="stylesheet" href="./styles.css?v=live14" />
+  <link rel="stylesheet" href="./styles.css?v=live15" />
   <script src="./vendor/globe.gl.min.js"></script>
   <script src="./vendor/mammoth.browser.min.js"></script>
 </head>
@@ -38,9 +38,15 @@
     <div class="controls-bar">
       <select id="waveSelect" hidden style="display:none;"><option value="">All Wave Corridors</option></select>
       <div class="planet-switch" role="group" aria-label="3D Target Body"><button id="btnBody" type="button" class="planet-btn btn-primary" data-body="EARTH" title="3D Earth Anomaly Globe">🌍 Earth</button><button id="btnBodyMoon" type="button" class="planet-btn" data-body="MOON" title="3D Lunar Anomaly Globe (NASA LROC)">🌙 Moon</button><button id="btnBodyMars" type="button" class="planet-btn" data-body="MARS" title="3D Mars Anomaly Globe (NASA / USGS MOLA)">🔴 Mars</button><button id="btnBodySun" type="button" class="planet-btn" data-body="SUN" title="3D Solar Coronagraph & Heliographic Anomaly Globe (SOHO / SDO)">☀️ Sun</button></div>
-      <button id="btnBlackGrove" type="button" class="btn-bgrove active" title="Toggle Black Grove 160km Geodesic Viewing Hotspots">🌲 Black Grove: ON</button>
-      <button id="btnSkin">Skin: Night</button>
-      <button id="btnNewPin" class="btn-crimson" style="font-weight:800;padding:7px 14px;">＋ Post Sighting</button>
+      <div class="bgrove-ctl-wrap">
+        <button id="btnBlackGrove" type="button" class="btn-bgrove active" title="Toggle Black Grove 160km Geodesic Viewing Hotspots">◉ Black Grove: ON</button>
+        <button id="btnBlackGroveHelp" type="button" class="btn-bgrove-help" aria-label="How Black Grove hotspots are derived" aria-expanded="false" title="How Black Grove hotspots are derived (Gene Sticco)">?</button>
+      </div>
+      <button id="btnSkin" type="button">Skin: Night</button>
+      <div class="post-nav-stack">
+        <button id="btnNewPin" type="button" class="btn-crimson" style="font-weight:800;padding:5px 13px;">＋ Post Sighting</button>
+        <a id="btnBackManifesto" class="btn-back-mm" href="https://midnightmanifesto.co/" title="Return to Midnight Manifesto main website">← Midnight Manifesto</a>
+      </div>
     </div>
   </header>
   <aside class="left-rail">
@@ -51,9 +57,10 @@
     <div class="cat-pills">
       <span class="pill active" data-cat="ALL">ALL</span>
       <span class="pill" data-cat="UAP">UAP / ORB</span>
-      <span class="pill" data-cat="CRYPTID">CRYPTID</span>
+      <span class="pill pill-bluebook" data-cat="BLUE_BOOK" title="Project Blue Book / Dr. J. Allen Hynek Cases">BLUE BOOK</span>
+      <span class="pill pill-nuclear" data-cat="NUCLEAR" title="Nuclear Power & Weapons Facility Incursions">NUCLEAR</span>
+      <span class="pill pill-cryptid" data-cat="CRYPTID" title="Verified Cryptid Video Sightings">CRYPTID</span>
       <span class="pill" data-cat="STRANGENESS">STRANGENESS</span>
-      <span class="pill pill-bgrove" data-cat="BLACK_GROVE" title="Ranked Black Grove Viewing Hotspots (GeneResearch)">🌲 BLACK GROVE</span>
     </div>
     <div class="feed-list" id="feedList"></div>
   </aside>
@@ -225,7 +232,7 @@
           <summary>Advanced Sector & Category</summary>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;">
             <label>Target Body <select id="mBody"><option value="EARTH">Earth</option><option value="MOON">Moon</option><option value="MARS">Mars</option><option value="SUN">Sun</option></select></label>
-            <label>Category <select id="mCat"><option value="UAP">UAP / ORB</option><option value="CRYPTID">CRYPTID</option><option value="STRANGENESS">STRANGENESS</option><option value="LUNAR">LUNAR</option><option value="LEGEND">LEGEND</option><option value="SOLAR">SOLAR</option></select></label>
+            <label>Category <select id="mCat"><option value="UAP">UAP / ORB</option><option value="BLUE_BOOK">BLUE BOOK</option><option value="NUCLEAR">NUCLEAR</option><option value="CRYPTID">CRYPTID</option><option value="STRANGENESS">STRANGENESS</option><option value="LUNAR">LUNAR</option><option value="LEGEND">LEGEND</option><option value="SOLAR">SOLAR</option></select></label>
             <label>Region Label <input id="mRegion" type="text" /></label>
             <label>Wave Corridor <input id="mWave" type="text" list="waveCorridorList" /><datalist id="waveCorridorList"></datalist></label>
             <label>Sector Lat <input id="mLat" type="number" step="any" /></label>
@@ -259,7 +266,19 @@
     </div>
   </div>
   
-  <script src="./app.js?v=live14"></script>
-  <script src="./mmcc_opsec_moon.js?v=live14"></script>
+  <div id="blackGrovePopover" class="bgrove-popover hidden" role="dialog" aria-label="Black Grove Viewing Hotspots Methodology">
+    <div class="bgp-hdr">
+      <span class="bgp-title">◉ BLACK GROVE // PREDICTIVE HOTSPOTS</span>
+      <button id="btnCloseBgPopover" type="button" class="bgp-close" aria-label="Close">✕</button>
+    </div>
+    <div class="bgp-body">
+      <p>These <b>25 translucent 160 km (99 mi) silver circles</b> map predictive high-probability skywatching zones on Earth—separate from dated <b>#ufo-sightings</b> incident pillars.</p>
+      <p><b>How Derived:</b> Cross-correlates geomagnetic field intensity (<code>52k–57.5k nT</code>), deep &amp; freshwater hydrological corridors, convective storm ignition, and low-Bortle dark-sky Signal-to-Noise Ratio (<code>SNR</code>) with peak solar/auroral alignment windows.</p>
+      <p class="bgp-credit"><b>Research Credit:</b> Predictive environmental &amp; propulsion-corridor modeling by <b>Gene Sticco</b> (<i>Engineering Infinity</i>).</p>
+      <div class="bgp-hint">Hover or tap any silver disc on the 3D Earth globe to inspect its local SNR, magnetic nT reading, and optimal viewing window.</div>
+    </div>
+  </div>
+  <script src="./app.js?v=live15"></script>
+  <script src="./mmcc_opsec_moon.js?v=live15"></script>
 </body>
 </html>

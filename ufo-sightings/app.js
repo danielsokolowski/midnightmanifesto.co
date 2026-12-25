@@ -7,7 +7,7 @@ if (!MMCC_IS_LOCAL && document.body) document.body.classList.add("public-static"
 
 const oMMCC = {
   oConfig: {
-    oCatColors: { UAP: '#a855f7', CRYPTID: '#10b981', STRANGENESS: '#06b6d4', SOLAR: '#f59e0b' },
+    oCatColors: { UAP: '#a855f7', BLUE_BOOK: '#3b82f6', NUCLEAR: '#22c55e', CRYPTID: '#f59e0b', STRANGENESS: '#06b6d4', SOLAR: '#fbbf24' },
     oKindBadges: { video: 'VIDEO', image: 'IMG', pdf: 'PDF', docx: 'DOCX', audio: 'AUDIO', text: 'NOTE', file: 'FILE' },
     aVideoExts: ['.mp4', '.webm', '.mov', '.m4v'],
     aImageExts: ['.jpg', '.jpeg', '.png', '.webp', '.gif'],
@@ -520,10 +520,59 @@ const oMMCC = {
       return g.pLightEarthPromise;
     },
 
-    faApplySkin: async function(sSkinMode) {
+    sAppliedPolyTheme: 'dark',
+    sAppliedBgMode: 'dark',
+    oPreloadedTex: {},
+    fPolyCapDark: function() { return 'rgba(168,85,247,0.03)'; },
+    fPolySideDark: function() { return 'rgba(6,182,212,0.05)'; },
+    fPolyStrokeDark: function() { return 'rgba(168,85,247,0.28)'; },
+    fPolyCapLight: function() { return 'rgba(147,51,234,0.06)'; },
+    fPolySideLight: function() { return 'rgba(8,145,178,0.10)'; },
+    fPolyStrokeLight: function() { return 'rgba(126,34,206,0.46)'; },
+    fPrewarmSkins: function() {
+      const g = oMMCC.oGlobe;
+      ['./vendor/earth-night.jpg', './vendor/earth-dark.jpg', './vendor/night-sky.png'].forEach(function(sUrl) {
+        if (g.oPreloadedTex[sUrl]) return;
+        const img = new Image();
+        img.src = sUrl;
+        if (typeof img.decode === 'function') img.decode().catch(function() {});
+        if (window.THREE && THREE.Texture) {
+          img.onload = function() {
+            const tex = new THREE.Texture(img);
+            if ('colorSpace' in tex && THREE.SRGBColorSpace) tex.colorSpace = THREE.SRGBColorSpace;
+            tex.needsUpdate = true;
+            g.oPreloadedTex[sUrl] = tex;
+          };
+        } else { g.oPreloadedTex[sUrl] = img; }
+      });
+    },
+    fGetCredibilityTier: function(oD) {
+      if (!oD) return 3;
+      const nExp = Number(oD.credibility || oD.credibilityTier);
+      if (Number.isFinite(nExp) && nExp >= 1 && nExp <= 5) return Math.round(nExp * 10) / 10;
+      const sTit = String(oD.title || '') + ' ' + String(oD.verdict || '');
+      if (/DoW PURSUE|NASA-UAP|BLUE BOOK|MALMSTROM|SOCORRO|SOHO/i.test(sTit)) return 5;
+      const nT = Number(oD.tamperScore);
+      if (Number.isFinite(nT)) {
+        if (nT <= 22) return 4;
+        if (nT <= 34) return 3;
+        return 2;
+      }
+      return 3;
+    },
+    fGetPillarAltitude: function(oD) {
+      const nTier = oMMCC.oGlobe.fGetCredibilityTier(oD);
+      const nBase = 0.024 + ((Math.max(1, Math.min(5, nTier)) - 1) / 4) * 0.072;
+      const oSel = oMMCC.oSightings.oSelected;
+      return (oSel && oD && oSel.id === oD.id) ? Math.max(0.14, nBase + 0.045) : Number(nBase.toFixed(4));
+    },
+
+    faApplySkin: async function(sSkinMode, bForceRefresh) {
       const st = oMMCC.oState;
       const d = oMMCC.oDom;
-      const oW = oMMCC.oGlobe.oWorld;
+      const g = oMMCC.oGlobe;
+      const oW = g.oWorld;
+      g.fPrewarmSkins();
       const aValid = ['night', 'dark', 'light'];
       const sNext = aValid.includes(sSkinMode) ? sSkinMode : 'night';
       st.sSkin = sNext;
@@ -531,6 +580,7 @@ const oMMCC = {
       try { localStorage.setItem('mmcc_skin', sNext); } catch (oErr) {}
 
       const bLight = (sNext === 'light');
+      const sPolyTarget = bLight ? 'light' : 'dark';
       document.body.classList.toggle('theme-light', bLight);
       if (d.elBtnSkin) {
         const oLabels = { night: 'Skin: Night', dark: 'Skin: Dark', light: 'Skin: Light' };
@@ -539,22 +589,43 @@ const oMMCC = {
       if (!oW) return;
 
       if (bLight) {
-        oW.backgroundImageUrl(null);
-        if (typeof oW.backgroundColor === 'function') oW.backgroundColor('#f8fafc');
-        oW.atmosphereColor('#9333ea');
-        oW.polygonCapColor(function() { return 'rgba(147,51,234,0.06)'; })
-          .polygonSideColor(function() { return 'rgba(8,145,178,0.10)'; })
-          .polygonStrokeColor(function() { return 'rgba(126,34,206,0.46)'; });
-        const sLightUrl = await oMMCC.oGlobe.faGetLightEarthUrl();
+        if (g.sAppliedBgMode !== 'light' || bForceRefresh) {
+          oW.backgroundImageUrl(null);
+          if (typeof oW.backgroundColor === 'function') oW.backgroundColor('#f8fafc');
+          oW.atmosphereColor('#9333ea');
+          g.sAppliedBgMode = 'light';
+        }
+        if (g.sAppliedPolyTheme !== 'light' || bForceRefresh) {
+          oW.polygonCapColor(g.fPolyCapLight).polygonSideColor(g.fPolySideLight).polygonStrokeColor(g.fPolyStrokeLight);
+          g.sAppliedPolyTheme = 'light';
+        }
+        const sLightUrl = await g.faGetLightEarthUrl();
         if (oMMCC.oState.sSkin === 'light') oW.globeImageUrl(sLightUrl);
       } else {
-        if (typeof oW.backgroundColor === 'function') oW.backgroundColor('#04060e');
-        oW.backgroundImageUrl('./vendor/night-sky.png');
-        oW.globeImageUrl(sNext === 'night' ? './vendor/earth-night.jpg' : './vendor/earth-dark.jpg');
-        oW.atmosphereColor('#a855f7');
-        oW.polygonCapColor(function() { return 'rgba(168,85,247,0.03)'; })
-          .polygonSideColor(function() { return 'rgba(6,182,212,0.05)'; })
-          .polygonStrokeColor(function() { return 'rgba(168,85,247,0.28)'; });
+        if (g.sAppliedBgMode !== 'dark' || bForceRefresh) {
+          if (typeof oW.backgroundColor === 'function') oW.backgroundColor('#04060e');
+          oW.backgroundImageUrl('./vendor/night-sky.png');
+          oW.atmosphereColor('#a855f7');
+          g.sAppliedBgMode = 'dark';
+        }
+        if (g.sAppliedPolyTheme !== 'dark' || bForceRefresh) {
+          oW.polygonCapColor(g.fPolyCapDark).polygonSideColor(g.fPolySideDark).polygonStrokeColor(g.fPolyStrokeDark);
+          g.sAppliedPolyTheme = 'dark';
+        }
+        const sTargetUrl = sNext === 'night' ? './vendor/earth-night.jpg' : './vendor/earth-dark.jpg';
+        const sBodyNow = String(st.sActiveBody || 'EARTH').toUpperCase();
+        if (sBodyNow === 'EARTH') {
+          const oCachedTex = g.oPreloadedTex[sTargetUrl];
+          const oMat = (typeof oW.globeMaterial === 'function') ? oW.globeMaterial() : null;
+          if (oMat && oCachedTex && oCachedTex.isTexture) {
+            oMat.map = oCachedTex;
+            oMat.needsUpdate = true;
+          }
+          oW.globeImageUrl(sTargetUrl);
+        }
+      }
+      if (oMMCC.oBlackGrove && typeof oMMCC.oBlackGrove.fSyncGlobeOverlay === 'function') {
+        oMMCC.oBlackGrove.fSyncGlobeOverlay();
       }
     },
 
@@ -627,8 +698,7 @@ const oMMCC = {
         .pointLng('lng')
         .pointColor(function(oD) { return oMMCC.oConfig.oCatColors[oD.category] || '#a855f7'; })
         .pointAltitude(function(oD) {
-          const oSel = oMMCC.oSightings.oSelected;
-          return (oSel && oSel.id === oD.id) ? 0.14 : 0.045;
+          return oMMCC.oGlobe.fGetPillarAltitude(oD);
         })
         .pointRadius(function(oD) {
           const oSel = oMMCC.oSightings.oSelected;
@@ -636,9 +706,10 @@ const oMMCC = {
         })
         .pointLabel(function(oD) {
           const sFiles = (oD.files && oD.files.length) ? (' • [' + oD.files.length + ' file(s)]') : '';
+          const nCred = oMMCC.oGlobe.fGetCredibilityTier(oD);
           return '<div class=globe-tip><b>'
             + oMMCC.oUI.fEscHtml(oD.title) + '</b><br><span class=gt-reg>'
-            + oMMCC.oUI.fEscHtml(oD.region) + '</span>' + sFiles + ' • Tamper: ' + oD.tamperScore + '%</div>';
+            + oMMCC.oUI.fEscHtml(oD.region) + '</span>' + sFiles + ' • Credibility: ' + nCred + '/5 • Tamper: ' + oD.tamperScore + '%</div>';
         })
         .onPointClick(function(oD) {
           if (oMMCC.oState.bPickingLocation) {

@@ -268,7 +268,7 @@
         oW.bumpImageUrl("./vendor/earth-topology.png").atmosphereAltitude(0.18);
         oMMCC.oMoon.fTuneMaterial(oW, "EARTH");
         if (aCachedEarthPolys) oW.polygonsData(aCachedEarthPolys);
-        await oMMCC.oGlobe.faApplySkin(oMMCC.oState.sSkin || "night");
+        await oMMCC.oGlobe.faApplySkin(oMMCC.oState.sSkin || "night", true);
         oW.pointOfView({ lat: 39.5, lng: -88.0, altitude: 2.05 }, 900);
       }
     }
@@ -554,20 +554,28 @@
 // >>> BLACK_GROVE_HOTSPOTS_MODULE
 (function() {
   if (!window.oMMCC) return;
-  oMMCC.oConfig.oCatColors.BLACK_GROVE = "#10b981";
+  oMMCC.oConfig.oCatColors.BLACK_GROVE = "#94a3b8";
+  oMMCC.oConfig.oCatColors.BLUE_BOOK = "#3b82f6";
+  oMMCC.oConfig.oCatColors.NUCLEAR = "#22c55e";
+  oMMCC.oConfig.oCatColors.CRYPTID = "#f59e0b";
+  if (oMMCC.oGlobe && typeof oMMCC.oGlobe.fPrewarmSkins === "function") {
+    setTimeout(function() { oMMCC.oGlobe.fPrewarmSkins(); }, 250);
+  }
   oMMCC.oBlackGrove = {
     bEnabled: true,
     aHotspots: [],
     aGeodesicPaths: [],
     sSelectedId: "",
     sHoveredId: "",
+    bHelpPinned: false,
+    nHelpHideTimer: null,
     fCleanName: function(oH) {
       return String((oH && (oH.name || oH.title)) || "Sector").replace(/^Black Grove\s*\/\/\s*/i, "").replace(/^BLACK GROVE\s*•\s*/i, "").trim();
     },
     fBuildTipHtml: function(d) {
       const sLoc = oMMCC.oUI.fEscHtml(oMMCC.oBlackGrove.fCleanName(d));
       const sVis = (d.visualMatches && d.visualMatches.length) ? ("<br><span class=bg-tip-vis>🎥 " + d.visualMatches.length + " nearby verified visual capture(s)</span>") : "";
-      return "<div class=globe-tip><span class=bg-tip-title>" + sLoc + "</span><br><span class=gt-reg>#" + d.rank + " • " + oMMCC.oUI.fEscHtml(d.tier || "HOTSPOT") + " • SNR " + d.snrScore + "/100 • " + Number(d.nT || 0).toLocaleString() + " nT</span><br>Dark Sky: " + oMMCC.oUI.fEscHtml(d.lightPollution) + " • Storm: " + oMMCC.oUI.fEscHtml(d.stormActivity) + " • 160km Ring<br><span class=bg-tip-win>Window: " + oMMCC.oUI.fEscHtml(d.peakWindow) + "</span>" + sVis + "</div>";
+      return "<div class=globe-tip><span class=bg-tip-title>◉ " + sLoc + "</span><br><span class=gt-reg>Black Grove #" + d.rank + " • " + oMMCC.oUI.fEscHtml(d.tier || "HOTSPOT") + " • SNR " + d.snrScore + "/100 • " + Number(d.nT || 0).toLocaleString() + " nT</span><br>Dark Sky: " + oMMCC.oUI.fEscHtml(d.lightPollution) + " • Storm: " + oMMCC.oUI.fEscHtml(d.stormActivity) + " • 160km Disc<br><span class=bg-tip-win>Window: " + oMMCC.oUI.fEscHtml(d.peakWindow) + "</span>" + sVis + "</div>";
     },
     fHasVisualAndDate: function(oItem) {
       if (!oItem) return false;
@@ -590,24 +598,48 @@
         const brng = (i / steps) * 2 * Math.PI;
         const lat2 = Math.asin(Math.sin(lat1) * Math.cos(dR) + Math.cos(lat1) * Math.sin(dR) * Math.cos(brng));
         const lon2 = lon1 + Math.atan2(Math.sin(brng) * Math.sin(dR) * Math.cos(lat1), Math.cos(dR) - Math.sin(lat1) * Math.sin(lat2));
-        pts.push({ lat: Number(((lat2 * 180) / Math.PI).toFixed(4)), lng: Number((((((lon2 * 180) / Math.PI) + 540) % 360) - 180).toFixed(4)), alt: 0.0065 });
+        pts.push({ lat: Number(((lat2 * 180) / Math.PI).toFixed(4)), lng: Number((((((lon2 * 180) / Math.PI) + 540) % 360) - 180).toFixed(4)), alt: 0.0066 });
       }
       return pts;
+    },
+    fGetBaseOpacity: function(d) {
+      const bLight = (oMMCC.oState && oMMCC.oState.sSkin === "light");
+      if (d && (d.id === oMMCC.oBlackGrove.sSelectedId || d.id === oMMCC.oBlackGrove.sHoveredId)) return bLight ? 0.38 : 0.42;
+      return bLight ? 0.25 : 0.28;
+    },
+    fTuneDiscMaterials: function() {
+      const bLight = (oMMCC.oState && oMMCC.oState.sSkin === "light");
+      for (const d of (oMMCC.oBlackGrove.aHotspots || [])) {
+        const grp = d && d.__threeObjLabel;
+        const mesh = grp && grp.children && grp.children[0];
+        const mat = mesh && mesh.material;
+        if (mat) {
+          mat.transparent = true;
+          mat.depthWrite = false;
+          mat.opacity = oMMCC.oBlackGrove.fGetBaseOpacity(d);
+          if (mat.emissive && typeof mat.emissive.setHex === "function") {
+            mat.emissive.setHex(bLight ? 0x1e293b : 0x94a3b8);
+            if (mat.emissiveIntensity !== undefined) mat.emissiveIntensity = bLight ? 0.10 : 0.38;
+          }
+          mat.needsUpdate = true;
+        }
+      }
     },
     fSetDiscHover: function(oCurr, oPrev) {
       oMMCC.oBlackGrove.sHoveredId = oCurr ? oCurr.id : "";
       if (oPrev && oPrev.__threeObjLabel && oPrev.__threeObjLabel.children[0] && oPrev.__threeObjLabel.children[0].material) {
-        oPrev.__threeObjLabel.children[0].material.opacity = (oPrev.id === oMMCC.oBlackGrove.sSelectedId) ? 0.16 : 0.008;
+        oPrev.__threeObjLabel.children[0].material.opacity = oMMCC.oBlackGrove.fGetBaseOpacity(oPrev);
       }
       if (oCurr && oCurr.__threeObjLabel && oCurr.__threeObjLabel.children[0] && oCurr.__threeObjLabel.children[0].material) {
-        oCurr.__threeObjLabel.children[0].material.opacity = 0.18;
+        oCurr.__threeObjLabel.children[0].material.opacity = oMMCC.oBlackGrove.fGetBaseOpacity(oCurr);
       }
     },
     fSyncGlobeOverlay: function() {
       const oW = oMMCC.oGlobe && oMMCC.oGlobe.oWorld;
       if (!oW || typeof oW.pathsData !== "function") return;
       const bEarth = String(oMMCC.oState.sActiveBody || "EARTH").toUpperCase() === "EARTH";
-      const bShow = bEarth && (oMMCC.oBlackGrove.bEnabled || oMMCC.oState.sActiveCategory === "BLACK_GROVE");
+      const bLight = (oMMCC.oState && oMMCC.oState.sSkin === "light");
+      const bShow = bEarth && oMMCC.oBlackGrove.bEnabled;
       if (!bShow || !oMMCC.oBlackGrove.aGeodesicPaths.length) {
         oW.pathsData([]);
         if (typeof oW.labelsData === "function") oW.labelsData([]);
@@ -635,13 +667,13 @@
         .pathPointLng("lng")
         .pathPointAlt("alt")
         .pathColor(function(d) {
-          if (d.id === oMMCC.oBlackGrove.sSelectedId) return "#facc15";
-          return d.tier === "PRIME CORRIDOR" ? "rgba(245,158,11,0.88)" : (d.snrScore >= 92 ? "rgba(16,185,129,0.92)" : "rgba(52,211,153,0.78)");
+          if (d.id === oMMCC.oBlackGrove.sSelectedId) return bLight ? "rgba(30,41,59,0.92)" : "rgba(248,250,252,0.95)";
+          return bLight ? "rgba(71,85,105,0.62)" : "rgba(203,213,225,0.58)";
         })
-        .pathStroke(function(d) { return d.id === oMMCC.oBlackGrove.sSelectedId ? 2.4 : 1.35; })
-        .pathDashLength(0.55)
-        .pathDashGap(0.18)
-        .pathDashAnimateTime(4600)
+        .pathStroke(function(d) { return d.id === oMMCC.oBlackGrove.sSelectedId ? 2.1 : 1.15; })
+        .pathDashLength(1)
+        .pathDashGap(0)
+        .pathDashAnimateTime(0)
         .pathTransitionDuration(0)
         .pathLabel(oMMCC.oBlackGrove.fBuildTipHtml)
         .onPathClick(fLeftClick);
@@ -650,64 +682,65 @@
         oW.labelsData(oMMCC.oBlackGrove.aHotspots)
           .labelLat("lat")
           .labelLng("lng")
-          .labelAltitude(function(d) { return 0.0068 + ((Number(d.rank) || 1) * 0.00004); })
+          .labelAltitude(function(d) { return 0.0064 + ((Number(d.rank) || 1) * 0.00004); })
           .labelText(function() { return ""; })
           .labelSize(0)
           .labelIncludeDot(true)
           .labelDotRadius(function(d) { return ((Number(d.radiusKm) || 160) / 111.195); })
           .labelColor(function(d) {
-            if (d.id === oMMCC.oBlackGrove.sSelectedId) return "rgba(250, 204, 21, 0.16)";
-            return d.tier === "PRIME CORRIDOR" ? "rgba(245, 158, 11, 0.008)" : "rgba(16, 185, 129, 0.008)";
+            const nOp = oMMCC.oBlackGrove.fGetBaseOpacity(d);
+            return bLight ? ("rgba(71, 85, 105, " + nOp + ")") : ("rgba(176, 190, 209, " + nOp + ")");
           })
           .labelsTransitionDuration(0)
           .labelLabel(oMMCC.oBlackGrove.fBuildTipHtml)
           .onLabelHover(oMMCC.oBlackGrove.fSetDiscHover)
           .onLabelClick(fLeftClick);
         if (typeof oW.onLabelRightClick === "function") oW.onLabelRightClick(fRightClick);
+        requestAnimationFrame(function() { oMMCC.oBlackGrove.fTuneDiscMaterials(); });
+        setTimeout(function() { oMMCC.oBlackGrove.fTuneDiscMaterials(); }, 80);
       }
     },
     fFocusHotspot: function(oH) {
       if (!oH) return;
-      oMMCC.oBlackGrove.sSelectedId = oH.id;
-      if (oMMCC.oGlobe && typeof oMMCC.oGlobe.fFlyTo === "function") oMMCC.oGlobe.fFlyTo(oH.lat, oH.lng, 0.92);
-      oMMCC.oBlackGrove.fSyncGlobeOverlay();
-      if (oMMCC.oState.sActiveCategory === "BLACK_GROVE") oMMCC.oBlackGrove.fRenderFeed();
-    },
-    fRenderFeed: function() {
-      const elList = oMMCC.oDom && oMMCC.oDom.elFeedList;
-      if (!elList) return;
-      const aList = oMMCC.oBlackGrove.aHotspots;
-      if (oMMCC.oDom.elCountLbl) oMMCC.oDom.elCountLbl.textContent = String(aList.length);
-      elList.textContent = "";
-      for (const oH of aList) {
-        const elCard = document.createElement("div");
-        elCard.className = "feed-card bgrove-card" + (oMMCC.oBlackGrove.sSelectedId === oH.id ? " selected" : "");
-        const elTop = document.createElement("div");
-        elTop.className = "fc-top";
-        const elCat = document.createElement("span");
-        elCat.style.color = "#34d399";
-        elCat.textContent = "#" + oH.rank + " • " + (oH.tier || "HOTSPOT");
-        const elRight = document.createElement("span");
-        elRight.textContent = "SNR " + oH.snrScore + " • " + Math.round(oH.nT / 1000) + "k nT";
-        elTop.appendChild(elCat); elTop.appendChild(elRight);
-        const elTitle = document.createElement("div");
-        elTitle.className = "fc-title";
-        elTitle.textContent = oMMCC.oBlackGrove.fCleanName(oH);
-        const elReg = document.createElement("div");
-        elReg.className = "fc-reg";
-        const sVisNote = (oH.visualMatches && oH.visualMatches.length) ? (" • 🎥 " + oH.visualMatches.length + " visual hit(s)") : "";
-        elReg.textContent = "Dark Sky: " + oH.lightPollution + " • Storm: " + oH.stormActivity + sVisNote;
-        const elWin = document.createElement("div");
-        elWin.className = "bgrove-win";
-        elWin.textContent = "⏱ " + oH.peakWindow;
-        elCard.appendChild(elTop); elCard.appendChild(elTitle); elCard.appendChild(elReg); elCard.appendChild(elWin);
-        elCard.onclick = function() { oMMCC.oBlackGrove.fFocusHotspot(oH); };
-        elList.appendChild(elCard);
+      oMMCC.oBlackGrove.sSelectedId = (oMMCC.oBlackGrove.sSelectedId === oH.id) ? "" : oH.id;
+      if (oMMCC.oBlackGrove.sSelectedId && oMMCC.oGlobe && typeof oMMCC.oGlobe.fFlyTo === "function") {
+        oMMCC.oGlobe.fFlyTo(oH.lat, oH.lng, 1.05);
       }
+      oMMCC.oBlackGrove.fSyncGlobeOverlay();
+    },
+    fPositionPopover: function() {
+      const elBtn = document.getElementById("btnBlackGroveHelp");
+      const elPop = document.getElementById("blackGrovePopover");
+      if (!elBtn || !elPop || elPop.classList.contains("hidden")) return;
+      const r = elBtn.getBoundingClientRect();
+      const nPopW = Math.min(350, window.innerWidth - 20);
+      let nLeft = Math.round(r.left + r.width / 2 - nPopW / 2);
+      if (nLeft < 10) nLeft = 10;
+      if (nLeft + nPopW > window.innerWidth - 10) nLeft = window.innerWidth - 10 - nPopW;
+      elPop.style.left = nLeft + "px";
+      elPop.style.right = "auto";
+      elPop.style.top = Math.round(r.bottom + 8) + "px";
+    },
+    fSetPopoverOpen: function(bOpen, bPin) {
+      const elBtn = document.getElementById("btnBlackGroveHelp");
+      const elPop = document.getElementById("blackGrovePopover");
+      if (!elPop) return;
+      if (oMMCC.oBlackGrove.nHelpHideTimer) { clearTimeout(oMMCC.oBlackGrove.nHelpHideTimer); oMMCC.oBlackGrove.nHelpHideTimer = null; }
+      if (!bOpen) {
+        oMMCC.oBlackGrove.bHelpPinned = false;
+        elPop.classList.add("hidden");
+        if (elBtn) { elBtn.classList.remove("active"); elBtn.setAttribute("aria-expanded", "false"); }
+        return;
+      }
+      if (bPin) oMMCC.oBlackGrove.bHelpPinned = true;
+      elPop.classList.remove("hidden");
+      if (elBtn) { elBtn.classList.add("active"); elBtn.setAttribute("aria-expanded", "true"); }
+      oMMCC.oBlackGrove.fPositionPopover();
     },
     faBoot: async function() {
+      if (oMMCC.oState && oMMCC.oState.sActiveCategory === "BLACK_GROVE") oMMCC.oState.sActiveCategory = "ALL";
       try {
-        const r = await fetch("./data/black_grove_hotspots.json?v=live12");
+        const r = await fetch("./data/black_grove_hotspots.json?v=live15");
         if (r.ok) {
           const j = await r.json();
           oMMCC.oBlackGrove.aHotspots = Array.isArray(j.hotspots) ? j.hotspots : [];
@@ -722,30 +755,47 @@
         elBtn.onclick = function() {
           oMMCC.oBlackGrove.bEnabled = !oMMCC.oBlackGrove.bEnabled;
           elBtn.classList.toggle("active", oMMCC.oBlackGrove.bEnabled);
-          elBtn.textContent = oMMCC.oBlackGrove.bEnabled ? "🌲 Black Grove: ON" : "🌲 Black Grove: OFF";
+          elBtn.textContent = oMMCC.oBlackGrove.bEnabled ? "◉ Black Grove: ON" : "◉ Black Grove: OFF";
           oMMCC.oBlackGrove.fSyncGlobeOverlay();
         };
+      }
+      const elHelp = document.getElementById("btnBlackGroveHelp");
+      const elPop = document.getElementById("blackGrovePopover");
+      const elClose = document.getElementById("btnCloseBgPopover");
+      if (elHelp && elPop) {
+        elHelp.onclick = function(ev) {
+          ev.stopPropagation();
+          const bIsOpen = !elPop.classList.contains("hidden");
+          if (bIsOpen && oMMCC.oBlackGrove.bHelpPinned) oMMCC.oBlackGrove.fSetPopoverOpen(false, false);
+          else oMMCC.oBlackGrove.fSetPopoverOpen(true, true);
+        };
+        elHelp.onmouseenter = function() { oMMCC.oBlackGrove.fSetPopoverOpen(true, false); };
+        elHelp.onmouseleave = function() {
+          if (oMMCC.oBlackGrove.bHelpPinned) return;
+          oMMCC.oBlackGrove.nHelpHideTimer = setTimeout(function() { if (!oMMCC.oBlackGrove.bHelpPinned) oMMCC.oBlackGrove.fSetPopoverOpen(false, false); }, 220);
+        };
+        elPop.onmouseenter = function() { if (oMMCC.oBlackGrove.nHelpHideTimer) { clearTimeout(oMMCC.oBlackGrove.nHelpHideTimer); oMMCC.oBlackGrove.nHelpHideTimer = null; } };
+        elPop.onmouseleave = function() {
+          if (oMMCC.oBlackGrove.bHelpPinned) return;
+          oMMCC.oBlackGrove.nHelpHideTimer = setTimeout(function() { if (!oMMCC.oBlackGrove.bHelpPinned) oMMCC.oBlackGrove.fSetPopoverOpen(false, false); }, 220);
+        };
+        elPop.onclick = function(ev) { ev.stopPropagation(); };
+        if (elClose) elClose.onclick = function() { oMMCC.oBlackGrove.fSetPopoverOpen(false, false); };
+        document.addEventListener("click", function() { if (!elPop.classList.contains("hidden")) oMMCC.oBlackGrove.fSetPopoverOpen(false, false); });
+        document.addEventListener("keydown", function(ev) { if (ev.key === "Escape" && !elPop.classList.contains("hidden")) oMMCC.oBlackGrove.fSetPopoverOpen(false, false); });
+        window.addEventListener("resize", function() { oMMCC.oBlackGrove.fPositionPopover(); });
       }
     }
   };
   const fPrevFiltered = oMMCC.oSightings.fGetFiltered;
   oMMCC.oSightings.fGetFiltered = function() {
-    if (oMMCC.oState.sActiveCategory === "BLACK_GROVE") {
-      return oMMCC.oSightings.aAll.filter(function(oItem) {
-        return String(oItem.body || "EARTH").toUpperCase() === "EARTH" && oMMCC.oBlackGrove.fHasVisualAndDate(oItem);
-      });
-    }
+    if (oMMCC.oState.sActiveCategory === "BLACK_GROVE") oMMCC.oState.sActiveCategory = "ALL";
     return fPrevFiltered.call(oMMCC.oSightings).filter(oMMCC.oBlackGrove.fHasVisualAndDate);
   };
   const fPrevUpdateLayers = oMMCC.oGlobe.fUpdateLayers;
   oMMCC.oGlobe.fUpdateLayers = function(aPlotted) {
     fPrevUpdateLayers.call(oMMCC.oGlobe, aPlotted);
     oMMCC.oBlackGrove.fSyncGlobeOverlay();
-  };
-  const fPrevRenderAll = oMMCC.oUI.fRenderAll;
-  oMMCC.oUI.fRenderAll = function() {
-    fPrevRenderAll.call(oMMCC.oUI);
-    if (oMMCC.oState.sActiveCategory === "BLACK_GROVE") oMMCC.oBlackGrove.fRenderFeed();
   };
   setTimeout(function() { oMMCC.oBlackGrove.faBoot(); }, 180);
 })();
