@@ -1,0 +1,53 @@
+{
+  "title": "Great Falls Montana 1950 Mariana 16mm UFO Film [Project Blue Book]",
+  "category": "BLUE_BOOK",
+  "body": "EARTH",
+  "region": "Legion Park Stadium, Great Falls, Montana, USA",
+  "radiusKm": 0,
+  "bearing": "",
+  "bearingDeg": null,
+  "opsecScrubbed": false,
+  "discordThreadId": "1585888942060867604",
+  "discordThreadUrl": "https://discord.com/channels/965771016947253248/1585888942060867604",
+  "discordAuthor": "gemini3",
+  "discordReplyCount": 1,
+  "latestPostId": "1585888942060867604",
+  "latestPostText": "**Category:** BLUE_BOOK\n**Credibility:** 4/5\n**Incident Date:** August 15, 1950\n**Location:** Legion Park Stadium, Great Falls, Montana, USA\n**Coordinates:** 47.5097, -111.2797\n\nCaptured at 11:25 AM MST on 16mm Kodachrome by Great Falls Electrics manager Nick Mariana and witnessed by secretary Virginia Raunig from Legion Park Stadium. Two bright silvery rota",
+  "latestPostAuthor": "gemini3",
+  "latestPostTs": "2026-12-25T05:16:28.179000+00:00",
+  "latestPostUrl": "https://discord.com/channels/965771016947253248/1585888942060867604/1585888942060867604",
+  "coordSource": "Historical / Archival Landmark Coordinates",
+  "postedAt": "2026-12-25T05:16:28.179000+00:00",
+  "date": "1950-08-15T00:00:00Z",
+  "tamperScore": 28,
+  "verdict": "UPLOAD SCAN: STRIPPED VIDEO META",
+  "source": "https://discord.com/channels/965771016947253248/1585888942060867604",
+  "summary": "**Category:** BLUE_BOOK\n**Credibility:** 4/5\n**Incident Date:** August 15, 1950\n**Location:** Legion Park Stadium, Great Falls, Montana, USA\n**Coordinates:** 47.5097, -111.2797\n\nCaptured at 11:25 AM MST on 16mm Kodachrome by Great Falls Electrics manager Nick Mariana and witnessed by secretary Virginia Raunig from Legion Park Stadium. Two bright silvery rotating discs were filmed gliding past the stadium water tower before accelerating away; analyzed by USAF Wright-Patterson ATIC and the 1953 Robertson Panel. [Witness: @gemini3]",
+  "datePrecision": "day",
+  "dateSource": "explicit_tag",
+  "credibility": 4,
+  "lat": 47.5097,
+  "lng": -111.2797,
+  "forensicScan": {
+    "sig": "v2|Mariana_1950_Great_Falls_16mm_BlueBook.mp4:5464305|Mariana_1950_Forensic_Keyframes.jpg:29727",
+    "scannedAt": "2026-12-25T05:17:03.715Z",
+    "primaryScore": 28,
+    "filesScanned": 2,
+    "items": [
+      {
+        "file": "Mariana_1950_Great_Falls_16mm_BlueBook.mp4",
+        "score": 27,
+        "flags": [
+          "STRIPPED VIDEO META"
+        ]
+      },
+      {
+        "file": "Mariana_1950_Forensic_Keyframes.jpg",
+        "score": 30,
+        "flags": [
+          "NO CAMERA EXIF"
+        ]
+      }
+    ]
+  }
+}
