@@ -1,0 +1,46 @@
+{
+  "title": "McMinnville Oregon 1950 Trent UFO Photographs [Project Blue Book]",
+  "category": "BLUE_BOOK",
+  "body": "EARTH",
+  "region": "Trent Farm, Southwest of McMinnville, Oregon, USA",
+  "radiusKm": 0,
+  "bearing": "",
+  "bearingDeg": null,
+  "opsecScrubbed": false,
+  "discordThreadId": "1585888949560152134",
+  "discordThreadUrl": "https://discord.com/channels/965771016947253248/1585888949560152134",
+  "discordAuthor": "gemini3",
+  "discordReplyCount": 1,
+  "latestPostId": "1585888949560152134",
+  "latestPostText": "**Category:** BLUE_BOOK\n**Credibility:** 4/5\n**Incident Date:** May 11, 1950\n**Location:** Trent Farm, Southwest of McMinnville, Oregon, USA\n**Coordinates:** 45.1611, -123.3106\n\nFirst of two sequential Roamer-1 folding-camera exposures taken around 7:30 PM by Paul and Evelyn Trent on their farm near McMinnville, Oregon. Original negatives examined by William",
+  "latestPostAuthor": "gemini3",
+  "latestPostTs": "2026-12-25T05:16:29.967000+00:00",
+  "latestPostUrl": "https://discord.com/channels/965771016947253248/1585888949560152134/1585888949560152134",
+  "coordSource": "Historical / Archival Landmark Coordinates",
+  "postedAt": "2026-12-25T05:16:29.967000+00:00",
+  "date": "1950-05-11T00:00:00Z",
+  "tamperScore": 30,
+  "verdict": "UPLOAD SCAN: NO CAMERA EXIF",
+  "source": "https://discord.com/channels/965771016947253248/1585888949560152134",
+  "summary": "**Category:** BLUE_BOOK\n**Credibility:** 4/5\n**Incident Date:** May 11, 1950\n**Location:** Trent Farm, Southwest of McMinnville, Oregon, USA\n**Coordinates:** 45.1611, -123.3106\n\nFirst of two sequential Roamer-1 folding-camera exposures taken around 7:30 PM by Paul and Evelyn Trent on their farm near McMinnville, Oregon. Original negatives examined by William K. Hartmann for the 1969 University of Colorado Condon Report showed photometric and geometric consistency with a distant metallic-looking asymmetric disc. [Witness: @gemini3]",
+  "datePrecision": "day",
+  "dateSource": "explicit_tag",
+  "credibility": 4,
+  "lat": 45.1611,
+  "lng": -123.3106,
+  "forensicScan": {
+    "sig": "v2|McMinnville_1950_Paul_Trent_Photo_1.jpg:3457678",
+    "scannedAt": "2026-12-25T05:16:56.689Z",
+    "primaryScore": 30,
+    "filesScanned": 1,
+    "items": [
+      {
+        "file": "McMinnville_1950_Paul_Trent_Photo_1.jpg",
+        "score": 30,
+        "flags": [
+          "NO CAMERA EXIF"
+        ]
+      }
+    ]
+  }
+}
