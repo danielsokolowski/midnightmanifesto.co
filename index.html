@@ -200,6 +200,7 @@
     const DISCORD_URL = "https://discord.gg/2H7Qshhqhx";
     const YOUTUBE_URL = "https://www.youtube.com/@MidnightManifesto-MNX";
     const UFO_SIGHTINGS_URL = "https://midnightmanifesto.co/ufo-sightings/";
+    const SETI_URL = "https://midnightmanifesto.co/seti/";
     const WELCOME_MESSAGE = ((document.querySelector('meta[name="description"]')?.getAttribute("content") || "").trim() + " ");
     const ENCODED_USER = "ZGVja2VyLm1hYy5yZXNlYXJjaA==";
     const ENCODED_DOMAIN = "Z21haWwuY29t";              
@@ -525,8 +526,11 @@
         printLine(out, "line system");
       } else if (cmd === "stop" || cmd === "pause") {
         mediaPlayer.pause(); printLine(">> TRANSMISSION PAUSED.", "line");
+      } else if (cmd === "#seti" || cmd === "seti" || cmd === "/seti" || cmd === "antenna") {
+        printLine(">> TUNING TERRESTRIAL FIREHOSE ANTENNA... LAUNCHING SETI OBSERVATORY &#128225;", "line system");
+        window.open(SETI_URL, "_blank", "noopener,noreferrer");
       } else if (cmd === "#ufo-sightings" || cmd === "ufo-sightings" || cmd === "ufo sightings" || cmd === "sightings") {
-        printLine(">> ROUTING TO #ufo-sightings... LAUNCHING SIGHTINGS PORTAL &#128760;", "line system");
+        printLine(c.dataset.cmd === "#seti" ? ">> TUNING TERRESTRIAL FIREHOSE ANTENNA... LAUNCHING SETI OBSERVATORY &#128225;" : ">> ROUTING TO #ufo-sightings... LAUNCHING SIGHTINGS PORTAL &#128760;", "line system");
         window.open(UFO_SIGHTINGS_URL, "_blank", "noopener,noreferrer");
       } else if (cmd === "join discord" || cmd === "discord" || cmd === "join" || cmd === "2") {
         printLine(">> ROUTING TO #rules-guidelines... LAUNCHING DISCORD PORTAL &#128760;", "line system");
