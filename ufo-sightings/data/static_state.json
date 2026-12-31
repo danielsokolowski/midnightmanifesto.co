@@ -694,12 +694,12 @@
       "opsecScrubbed": false,
       "discordThreadId": "1584733087961714721",
       "discordThreadUrl": "https://discord.com/channels/965771016947253248/1584733087961714721",
-      "discordReplyCount": 1,
-      "latestPostId": "1584733087961714721",
-      "latestPostText": "See bottom right corner about 10 seconds in, notice how bright it is.",
-      "latestPostAuthor": "stribe",
-      "latestPostTs": "2026-12-22T00:43:31.087000+00:00",
-      "latestPostUrl": "https://discord.com/channels/965771016947253248/1584733087961714721/1584733087961714721",
+      "discordReplyCount": 2,
+      "latestPostId": "1588017066412085326",
+      "latestPostText": "<@965966495219847168>",
+      "latestPostAuthor": "Renegade-LU0P10",
+      "latestPostTs": "2026-12-31T02:12:52.563000+00:00",
+      "latestPostUrl": "https://discord.com/channels/965771016947253248/1584733087961714721/1588017066412085326",
       "discordAuthor": "stribe",
       "waveId": "",
       "tamperScore": 24,
@@ -2418,7 +2418,7 @@
       "color": "#f59e0b"
     }
   ],
-  "signature": "79c535aaa2788265",
+  "signature": "eb7e9e4e4858db99",
   "stats": {
     "total": 43,
     "folderCount": 43,
