@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MIDNIGHT MANIFESTO // SETI PUBLIC ANTENNA</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+  <link rel="icon" sizes="48x48" href="/favicon.ico">
+  <meta name="description" content="Midnight Manifesto SETI — Search for Emergent Terrestrial Intelligence. Live 2.4s public firehose ephemeris receiver (MQTT, Nostr, RIPE BGP).">
+  <meta name="theme-color" content="#a855f7">
+  <style>
+    :root {
+      --deck-w: 100%; --bg-grad: radial-gradient(circle at 50% 0%, #150d2a 0%, #070510 70%);
+      --fg-main: #f3e8ff; --fg-foot: #94a3b8; --bar-bg: rgba(13, 11, 24, 0.94);
+      --top-border: rgba(168, 85, 247, 0.5); --btn-bg: #191430; --btn-fg: #e9d5ff;
+      --btn-border: rgba(168, 85, 247, 0.55); --btn-hover-bg: #2a1f4d; --btn-hover-border: #c084fc;
+      --btn-active-bg: rgba(16, 185, 129, 0.22); --btn-active-border: #10b981; --btn-active-fg: #6ee7b7;
+      --btn-audio-bg: rgba(34, 211, 238, 0.2); --btn-audio-border: #22d3ee; --btn-audio-fg: #67e8f9;
+      --btn-theme-bg: rgba(245, 158, 11, 0.18); --btn-theme-border: #f59e0b; --btn-theme-fg: #fde68a;
+      --stage-bg: #070510; --stage-border: rgba(168, 85, 247, 0.45); --stage-shadow: 0 10px 34px rgba(0, 0, 0, 0.72);
+    }
+    body.theme-light {
+      --bg-grad: radial-gradient(circle at 50% 0%, #f8fafc 0%, #e2e8f0 78%);
+      --fg-main: #0f172a; --fg-foot: #475569; --bar-bg: rgba(255, 255, 255, 0.96);
+      --top-border: rgba(109, 40, 217, 0.38); --btn-bg: #f1f5f9; --btn-fg: #1e2eb8;
+      --btn-border: rgba(109, 40, 217, 0.38); --btn-hover-bg: #ede9fe; --btn-hover-border: #7c3aed;
+      --btn-active-bg: #d1fae5; --btn-active-border: #059669; --btn-active-fg: #065f46;
+      --btn-audio-bg: #e0f2fe; --btn-audio-border: #0284c7; --btn-audio-fg: #075985;
+      --btn-theme-bg: #1e293b; --btn-theme-border: #0f172a; --btn-theme-fg: #f8fafc;
+      --stage-bg: #f8fafc; --stage-border: rgba(100, 116, 139, 0.48); --stage-shadow: 0 10px 28px rgba(15, 23, 42, 0.14);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg-grad); color: var(--fg-main); font-family: Consolas, "Courier New", monospace; min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 8px 14px 16px; transition: background 0.15s, color 0.15s; }
+    .topbar { width: 100%; max-width: var(--deck-w); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: space-between; background: var(--bar-bg); border: 1px solid var(--top-border); padding: 6px 10px; margin-bottom: 5px; }
+    .bands, .dish-box { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+    .btn { background: var(--btn-bg); color: var(--btn-fg); border: 1px solid var(--btn-border); padding: 4px 9px; font: bold 11.5px Consolas, monospace; cursor: pointer; transition: 0.12s; white-space: nowrap; text-decoration: none; display: inline-flex; align-items: center; }
+    .btn:hover { background: var(--btn-hover-bg); border-color: var(--btn-hover-border); }
+    .btn.active { background: var(--btn-active-bg); border-color: var(--btn-active-border); color: var(--btn-active-fg); }
+    .btn.audio-on { background: var(--btn-audio-bg); border-color: var(--btn-audio-border); color: var(--btn-audio-fg); }
+    .btn.theme-on { background: var(--btn-theme-bg); border-color: var(--btn-theme-border); color: var(--btn-theme-fg); }
+    .btn.mm-home { border-color: #ff66ff; color: #ffb3ff; }
+    .stage { width: 100%; max-width: var(--deck-w); aspect-ratio: 16 / 9; border: 1px solid var(--stage-border); box-shadow: var(--stage-shadow); background: var(--stage-bg); }
+    canvas { width: 100%; height: 100%; display: block; cursor: default; }
+    .foot { width: 100%; max-width: var(--deck-w); display: flex; flex-wrap: wrap; gap: 6px; justify-content: space-between; color: var(--fg-foot); font-size: 11px; margin-top: 5px; padding: 0 2px; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="bands" id="bandTabs"></div>
+    <div class="dish-box">
+      <span id="sseBadge" style="font-size:11px;font-weight:bold;margin-right:4px;">DIALING...</span>
+      <button class="btn active" id="sensBtn" title="Toggle Standard /8 (255.x.x.x) vs High-Sensitivity /16 (255.255.x.x) Dual-Gain Aperture">SENS: /16 HIGH (255.255.x.x)</button>
+      <button class="btn" id="themeBtn" title="Toggle Dark Phosphor / Negative-Screen Plotter">NEG: OFF</button>
+      <button class="btn" id="audioBtn" title="Cycle Audio: Wave Surf + Synth Tones / Synth Tones Only / Mute">AUDIO: MUTE</button>
+      <a class="btn mm-home" href="/">&#8592; CRT TERMINAL</a>
+    </div>
+  </div>
+  <div class="stage"><canvas id="setiCanvas" width="1280" height="720"></canvas></div>
+  <div class="foot">
+    <span id="footLeft">Midnight Manifesto SETI v0.4.0 • Public Terrestrial Firehoses (MQTT / Nostr / RIPE BGP) • Salted /8 &amp; /16 Dual-Gain Dispersion</span>
+    <span id="footRight">RX=0 • SLOT #0</span>
+  </div>
+  <script src="./ephemeris_core.js"></script>
+  <script src="./viewing_ports.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
