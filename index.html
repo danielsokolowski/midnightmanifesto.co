@@ -200,7 +200,7 @@
     const DISCORD_URL = "https://discord.gg/2H7Qshhqhx";
     const YOUTUBE_URL = "https://www.youtube.com/@MidnightManifesto-MNX";
     const UFO_SIGHTINGS_URL = "https://midnightmanifesto.co/ufo-sightings/";
-    const SETI_URL = "https://midnightmanifesto.co/seti/";
+    const GHOST_URL = "https://midnightmanifesto.co/ghost/";
     const WELCOME_MESSAGE = ((document.querySelector('meta[name="description"]')?.getAttribute("content") || "").trim() + " ");
     const ENCODED_USER = "ZGVja2VyLm1hYy5yZXNlYXJjaA==";
     const ENCODED_DOMAIN = "Z21haWwuY29t";              
@@ -503,7 +503,7 @@
         "<span class=\"cmd-chip\" data-cmd=\"youtube\">[ youtube ]</span> " +
         "<span class=\"cmd-chip\" data-cmd=\"contact\">[ contact ]</span> " +
         "<span class=\"cmd-chip\" data-cmd=\"help\">[ help ]</span> " +
-        "<a href=\"" + UFO_SIGHTINGS_URL + "\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cmd-chip\" data-cmd=\"#ufo-sightings\">[ #ufo-sightings ]</a> <a href=\"" + SETI_URL + "\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cmd-chip\" data-cmd=\"#seti\">[ #seti ]</a>" +
+        "<a href=\"" + UFO_SIGHTINGS_URL + "\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cmd-chip\" data-cmd=\"#ufo-sightings\">[ #ufo-sightings ]</a> <a href=\"" + GHOST_URL + "\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cmd-chip\" data-cmd=\"#ghost-in-the-machine\">[ #ghost-in-the-machine ]</a>" +
         "</div>",
         "line system"
       );
@@ -526,11 +526,11 @@
         printLine(out, "line system");
       } else if (cmd === "stop" || cmd === "pause") {
         mediaPlayer.pause(); printLine(">> TRANSMISSION PAUSED.", "line");
-      } else if (cmd === "#seti" || cmd === "seti" || cmd === "/seti" || cmd === "antenna") {
-        printLine(">> TUNING TERRESTRIAL FIREHOSE ANTENNA... LAUNCHING SETI OBSERVATORY &#128225;", "line system");
-        window.open(SETI_URL, "_blank", "noopener,noreferrer");
+      } else if (cmd === "#ghost-in-the-machine" || cmd === "ghost-in-the-machine" || cmd === "ghost in the machine" || cmd === "#ghost" || cmd === "ghost" || cmd === "/ghost") {
+        printLine(">> TUNING PACKET FIREHOSE... LAUNCHING GHOST IN THE MACHINE &#128225;", "line system");
+        window.open(GHOST_URL, "_blank", "noopener,noreferrer");
       } else if (cmd === "#ufo-sightings" || cmd === "ufo-sightings" || cmd === "ufo sightings" || cmd === "sightings") {
-        printLine(c.dataset.cmd === "#seti" ? ">> TUNING TERRESTRIAL FIREHOSE ANTENNA... LAUNCHING SETI OBSERVATORY &#128225;" : ">> ROUTING TO #ufo-sightings... LAUNCHING SIGHTINGS PORTAL &#128760;", "line system");
+        printLine(">> ROUTING TO #ufo-sightings... LAUNCHING SIGHTINGS PORTAL &#128760;", "line system");
         window.open(UFO_SIGHTINGS_URL, "_blank", "noopener,noreferrer");
       } else if (cmd === "join discord" || cmd === "discord" || cmd === "join" || cmd === "2") {
         printLine(">> ROUTING TO #rules-guidelines... LAUNCHING DISCORD PORTAL &#128760;", "line system");
@@ -567,8 +567,9 @@
       if (!c) return;
       if (c.tagName === "A") {
         ensureAudio(); beep(880, 0.03, "square", 0.03);
-        printLine("midnighter@manifesto:~$ " + (c.dataset.cmd || "#ufo-sightings"), "line dim");
-        printLine(">> ROUTING TO #ufo-sightings... LAUNCHING SIGHTINGS PORTAL &#128760;", "line system");
+        const tag = c.dataset.cmd || "#ufo-sightings";
+        printLine("midnighter@manifesto:~$ " + tag, "line dim");
+        printLine(tag === "#ghost-in-the-machine" ? ">> TUNING PACKET FIREHOSE... LAUNCHING GHOST IN THE MACHINE &#128225;" : ">> ROUTING TO #ufo-sightings... LAUNCHING SIGHTINGS PORTAL &#128760;", "line system");
         return;
       }
       if (c.dataset.cmd) {

@@ -1,7 +1,7 @@
 "use strict";
 (function(root, factory) {
   if (typeof module === "object" && module.exports) module.exports = factory(require("./ephemeris_core.js"));
-  else root.ProjectSETIPorts = factory(root.ProjectSETICore);
+  else root.GhostPorts = factory(root.GhostCore);
 })(typeof globalThis !== "undefined" ? globalThis : this, function(core) {
   function utf8Enc(str) {
     const s = String(str || ""); const out = [];
@@ -94,7 +94,7 @@
         try { ws.binaryType = "arraybuffer"; } catch (_) {}
         ws.onopen = () => {
           onStatus("LIVE // " + sBand); onOpen();
-          const cid = "seti-" + Math.random().toString(16).slice(2, 10);
+          const cid = "ghost-" + Math.random().toString(16).slice(2, 10);
           ws.send(buildMqttConnect(cid, c.user, c.pass));
           setTimeout(() => { if (!closed && ws.readyState === 1) ws.send(buildMqttSub(1, c.topic)); }, 140);
           pingTimer = setInterval(() => { if (!closed && ws.readyState === 1) ws.send(new Uint8Array([0xc0, 0x00])); }, 20000);
@@ -104,7 +104,7 @@
         const c = oCfg.viewingPorts.NOSTR;
         onStatus("DIALING NOSTR");
         ws = new WS(c.url);
-        ws.onopen = () => { onStatus("LIVE // NOSTR"); onOpen(); ws.send(JSON.stringify(["REQ", "seti-ephem", { kinds: c.kinds, limit: 35 }])); };
+        ws.onopen = () => { onStatus("LIVE // NOSTR"); onOpen(); ws.send(JSON.stringify(["REQ", "ghost-ephem", { kinds: c.kinds, limit: 35 }])); };
         ws.onmessage = (ev) => {
           try {
             const msg = JSON.parse(String(ev.data));

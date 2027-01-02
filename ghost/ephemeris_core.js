@@ -1,7 +1,7 @@
 "use strict";
 (function(root, factory) {
   if (typeof module === "object" && module.exports) module.exports = factory();
-  else root.ProjectSETICore = factory();
+  else root.GhostCore = factory();
 })(typeof globalThis !== "undefined" ? globalThis : this, function() {
   const PORT_BASE = 32768;
   const PORT_SPAN = 32768;
@@ -209,7 +209,7 @@
       : (" FLOOR_/16 : mu=" + mu16.toFixed(2) + " sigma=" + sigma16.toFixed(2) + " (4.5s multi-/16 gate standby in /8 STANDARD)");
     const lines = [
       "==============================================================================",
-      " PROJECT SETI // TERRESTRIAL NUMBERS STATION // 512-SYM EPHEMERIS v0.4.0",
+      " GHOST IN THE MACHINE // TERRESTRIAL NUMBERS STATION // 512-SYM EPHEMERIS v0.4.2",
       "==============================================================================",
       " UTC_NOW   : " + new Date(nowMs).toISOString(),
       " UTC_SLOT  : " + slot + "  (slot = floor(unix_utc_ms / " + slotMs + "))",

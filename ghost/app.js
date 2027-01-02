@@ -1,7 +1,7 @@
 "use strict";
 (() => {
-  const core = window.ProjectSETICore;
-  const ports = window.ProjectSETIPorts;
+  const core = window.GhostCore;
+  const ports = window.GhostPorts;
   const PORT_BASE = core.PORT_BASE, PORT_SPAN = core.PORT_SPAN, WATERFALL_COLS = core.WATERFALL_COLS, WATERFALL_ROWS = core.WATERFALL_ROWS;
   const TONE_LABELS = core.TONE_LABELS;
   const TONE_MAP = core.TONE_HZ_MAP;
@@ -13,7 +13,7 @@
       MQTT_EMQX: { url: "wss://broker.emqx.io:8084/mqtt", proto: "mqtt", topic: "+/+/#", user: "", pass: "" },
       MQTT_MOSQ: { url: "wss://test.mosquitto.org:8081", proto: "mqtt", topic: "+/+/#", user: "", pass: "" },
       NOSTR: { url: "wss://nos.lol", kinds: [5000, 5001, 5050, 6000, 20000, 20001, 21000, 24133] },
-      RIPE_BGP: { url: "wss://ris-live.ripe.net/v1/ws/?client=project-seti-mnx", host: "rrc21", type: "UPDATE" }
+      RIPE_BGP: { url: "wss://ris-live.ripe.net/v1/ws/?client=midnight-manifesto-ghost", host: "rrc21", type: "UPDATE" }
     }
   };
   const CLUTTER_PORTS = [34910, 41205, 48812, 55904, 62118];
@@ -91,7 +91,7 @@ const PALETTES = {
   };
 
   
-  const canvas = document.getElementById("setiCanvas");
+  const canvas = document.getElementById("ghostCanvas");
   const ctx = canvas.getContext("2d");
   const width = 1280, height = 720;
   const bandTabs = document.getElementById("bandTabs");
@@ -103,7 +103,7 @@ const PALETTES = {
   let state = null, lastSlotHeard = -1, localSlotAt = performance.now();
   let audioCtx = null, audioOn = false, audioMode = "MUTE", surfNodes = null, sweepPolarity = 1, waveAgcEma = 0.08, sseLive = true;
   let themeMode = "dark";
-  try { if (localStorage.getItem("projectseti_pub_theme") === "light") themeMode = "light"; } catch (_) {}
+  try { if (localStorage.getItem("mm_ghost_theme") === "light") themeMode = "light"; } catch (_) {}
   function applyTheme() {
     const isLight = themeMode === "light";
     document.body.classList.toggle("theme-light", isLight);
@@ -114,7 +114,7 @@ const PALETTES = {
   }
   themeBtn.addEventListener("click", () => {
     themeMode = themeMode === "dark" ? "light" : "dark";
-    try { localStorage.setItem("projectseti_pub_theme", themeMode); } catch (_) {}
+    try { localStorage.setItem("mm_ghost_theme", themeMode); } catch (_) {}
     applyTheme();
   });
   applyTheme();
@@ -441,7 +441,7 @@ function clampNum(v, lo, hi, fallback) {
     const variance = Math.max(0, (sumSq / Math.max(1, kept)) - mu * mu);
     return { mu, sigma: Math.sqrt(Math.max(variance, mu)), activePorts: nonZero };
   }
-  const SPIRIT_LS_KEY = "projectseti_spirit_archive_v1"; let spiritArchive = []; try { const r = JSON.parse(localStorage.getItem(SPIRIT_LS_KEY) || "[]"); if (Array.isArray(r)) spiritArchive = r.slice(-300); } catch (_) {}
+  const SPIRIT_LS_KEY = "mm_ghost_spirit_archive_v1"; let spiritArchive = []; try { const r = JSON.parse(localStorage.getItem(SPIRIT_LS_KEY) || "[]"); if (Array.isArray(r)) spiritArchive = r.slice(-300); } catch (_) {}
   function pushPublicSpiritArchive(a) { if (!a || !a.length) return; spiritArchive = spiritArchive.concat(a).slice(-300); try { localStorage.setItem(SPIRIT_LS_KEY, JSON.stringify(spiritArchive)); } catch (_) {} }
   function loadPublicSpiritBand(b) { const o = []; for (let i = spiritArchive.length - 1; i >= 0 && o.length < 6; i--) if (!b || spiritArchive[i].band === b) o.push(spiritArchive[i]); return o; }
   const engine = {
@@ -470,7 +470,7 @@ function clampNum(v, lo, hi, fallback) {
   }
   function syncHeaderControls(st) {
     const P = PALETTES[themeMode];
-    document.title = "MIDNIGHT MANIFESTO // SETI [" + st.band + "]";
+    document.title = "Ghost in the Machine [" + st.band + "] — Midnight Manifesto";
     if (bandTabs.childElementCount !== st.bandOrder.length) {
       bandTabs.innerHTML = "";
       for (const b of st.bandOrder) {
@@ -728,7 +728,7 @@ function drawPanel(x, y, w, h, borderCol, fillCol) {
 
     drawPanel(18, 12, 1244, 52, P.hdrBorder);
     ctx.fillStyle = P.title; ctx.font = "bold 18px Consolas, monospace";
-    ctx.fillText("MIDNIGHT MANIFESTO // PUBLIC SETI FIREHOSE ANTENNA v0.4.1", 34, 34);
+    ctx.fillText("GHOST IN THE MACHINE // MIDNIGHT MANIFESTO v0.4.2", 34, 34);
     ctx.fillStyle = P.sub; ctx.font = "12px Consolas, monospace";
     ctx.fillText("APERTURE: " + state.bandStatus + " • RX=" + state.liveTotalPkts + " • " + (state.lastWireSample || "512-SYM DUAL-PAGE • 1,024 PINS"), 34, 52);
 
