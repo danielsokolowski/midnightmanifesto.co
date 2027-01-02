@@ -428,12 +428,28 @@ function clampNum(v, lo, hi, fallback) {
     const sigma = Math.sqrt(Math.max(0.25, (sumSq / Math.max(1, kept)) - mu * mu, mu));
     return { mu, sigma };
   }
+  function ambientNoiseStats(hist, totalCount) {
+    const nonZero = Math.max(0, totalCount - (hist[0] || 0));
+    const trimDrop = Math.min(Math.floor(totalCount * 0.005), Math.floor(nonZero * 0.05));
+    const keepTarget = Math.max(1, totalCount - trimDrop);
+    let kept = 0, sum = 0, sumSq = 0;
+    for (let b = 0; b < hist.length && kept < keepTarget; b++) {
+      const take = Math.min(hist[b], keepTarget - kept);
+      kept += take; sum += take * b; sumSq += take * b * b;
+    }
+    const mu = sum / Math.max(1, kept);
+    const variance = Math.max(0, (sumSq / Math.max(1, kept)) - mu * mu);
+    return { mu, sigma: Math.sqrt(Math.max(variance, mu)), activePorts: nonZero };
+  }
+  const SPIRIT_LS_KEY = "projectseti_spirit_archive_v1"; let spiritArchive = []; try { const r = JSON.parse(localStorage.getItem(SPIRIT_LS_KEY) || "[]"); if (Array.isArray(r)) spiritArchive = r.slice(-300); } catch (_) {}
+  function pushPublicSpiritArchive(a) { if (!a || !a.length) return; spiritArchive = spiritArchive.concat(a).slice(-300); try { localStorage.setItem(SPIRIT_LS_KEY, JSON.stringify(spiritArchive)); } catch (_) {} }
+  function loadPublicSpiritBand(b) { const o = []; for (let i = spiritArchive.length - 1; i >= 0 && o.length < 6; i--) if (!b || spiritArchive[i].band === b) o.push(spiritArchive[i]); return o; }
   const engine = {
     band: "SIM", bandOrder: BAND_ORDER, bandStatus: "LOCAL CALIBRATION", viewMode: "DUAL", sensitivityMode: "SLASH16",
     conduitMode: "PUBLIC_ANTENNA", decodedChars: "", slot: core.getUtcSlot(SLOT_MS) - 34, slotDurationMs: SLOT_MS,
     forceSweepNext: false, txQueue: [], preambleHits: [null, null, null, null, null], preambleStage: 0, preambleUnlocked: false,
     contactLog: [], spiritLog: [], waterfall: [], latestSpectrum: new Array(WATERFALL_COLS).fill(0),
-    latestMu: 0.62, latestSigma: 0.81, latestMu16: 0.58, latestSigma16: 0.76, slotSlash8Total: 0, slotSlash16Total: 0,
+    latestMu: 0.62, latestSigma: 0.81, latestMu16: 0.58, latestSigma16: 0.76, noiseMu: 0.62, noiseSigma: 0.80, slotSlash8Total: 0, slotSlash16Total: 0,
     latestChord: null, latestRejected: null, liveCounts: new Uint16Array(PORT_SPAN),
     liveTracker: core.createDualGainTracker(PORT_SPAN, 256), liveSlotPkts: 0, liveTotalPkts: 0, lastWireSample: ""
   };
@@ -446,7 +462,7 @@ function clampNum(v, lo, hi, fallback) {
       liveSlotPkts: engine.liveSlotPkts, liveTotalPkts: engine.liveTotalPkts,
       slotSlash8Total: engine.slotSlash8Total, slotSlash16Total: engine.slotSlash16Total,
       lastWireSample: engine.lastWireSample, latestMu: engine.latestMu, latestSigma: engine.latestSigma,
-      latestMu16: engine.latestMu16, latestSigma16: engine.latestSigma16, latestSpectrum: engine.latestSpectrum,
+      latestMu16: engine.latestMu16, latestSigma16: engine.latestSigma16, noiseMu: engine.noiseMu, noiseSigma: engine.noiseSigma, spiritArchiveCount: spiritArchive.length, latestSpectrum: engine.latestSpectrum,
       latestChord: engine.latestChord, latestRejected: engine.latestRejected, preambleHits: engine.preambleHits,
       preambleStage: engine.preambleStage, preambleUnlocked: engine.preambleUnlocked,
       contactLog: engine.contactLog, spiritLog: engine.spiritLog, waterfall: engine.waterfall
@@ -476,7 +492,7 @@ function clampNum(v, lo, hi, fallback) {
       sseBadge.textContent = st.bandStatus;
       sseBadge.style.color = ok ? P.sseOk : P.sseWait;
     }
-    if (footRight) footRight.textContent = "RX=" + st.liveTotalPkts + " • " + st.slotSlash16Total + "x/16 (" + st.slotSlash8Total + "x/8) • SLOT #" + st.slot;
+    if (footRight) footRight.textContent = "RX=" + st.liveTotalPkts + " • " + st.slotSlash16Total + "x/16 (" + st.slotSlash8Total + "x/8) • SPIRIT ARCHIVE: " + (st.spiritArchiveCount || 0) + " • SLOT #" + st.slot;
   }
   function stepSlot(opts = {}) {
     const isHigh16 = engine.sensitivityMode === "SLASH16";
@@ -523,8 +539,10 @@ function clampNum(v, lo, hi, fallback) {
     }
     const stRaw = trimmedStats(hist, ctrlTotal), st16 = trimmedStats(hist16, ctrlTotal);
     const mu = stRaw.mu, sigma = stRaw.sigma, mu16 = st16.mu, sigma16 = st16.sigma;
-    engine.latestMu = Number(mu.toFixed(3)); engine.latestSigma = Number(sigma.toFixed(3));
-    engine.latestMu16 = Number(mu16.toFixed(3)); engine.latestSigma16 = Number(sigma16.toFixed(3));
+    const stAmb = ambientNoiseStats(hist, ctrlTotal);
+    engine.latestMu = Number(mu.toFixed(4)); engine.latestSigma = Number(sigma.toFixed(3));
+    engine.latestMu16 = Number(mu16.toFixed(4)); engine.latestSigma16 = Number(sigma16.toFixed(3));
+    engine.noiseMu = Number(stAmb.mu.toFixed(5)); engine.noiseSigma = Number(stAmb.sigma.toFixed(4));
     const rowBins = new Array(WATERFALL_COLS).fill(0);
     for (let off = 0; off < PORT_SPAN; off++) {
       const bin = Math.min(WATERFALL_COLS - 1, Math.floor((off / PORT_SPAN) * WATERFALL_COLS));
@@ -534,7 +552,7 @@ function clampNum(v, lo, hi, fallback) {
       if (z > rowBins[bin]) rowBins[bin] = Number(z.toFixed(2));
     }
     engine.latestSpectrum = rowBins;
-    let bestContact = null, bestRejected = null, latestSpirit = null;
+    let bestContact = null, bestRejected = null, latestSpirit = null; const slotSpirits = [];
     for (let s = 0; s < core.VOCAB.length; s++) {
       const cA = pinCounts[s * 2], cB = pinCounts[s * 2 + 1];
       const s8A = pinSlash8[s * 2] || (cA > 0 ? 1 : 0), s8B = pinSlash8[s * 2 + 1] || (cB > 0 ? 1 : 0);
@@ -553,16 +571,16 @@ function clampNum(v, lo, hi, fallback) {
       } else if (zMax >= 6.5 && zRawChord < 1.8) {
         if (!bestRejected || zMax > bestRejected.zMax) bestRejected = { symId: s, word: core.VOCAB[s], pSpike: zRawA >= zRawB ? pA : pB, zMax: Number(zMax.toFixed(2)), zChord: Number(zRawChord.toFixed(2)) };
       } else if (s >= core.CORE_START && s < core.CORE_END && zChord >= 1.85) {
-        latestSpirit = { word: core.VOCAB[s], z: Number(zChord.toFixed(2)), slot: slotNum, pA, pB };
-        engine.spiritLog.unshift(latestSpirit); if (engine.spiritLog.length > 6) engine.spiritLog.pop();
+        latestSpirit = { word: core.VOCAB[s], z: Number(zChord.toFixed(2)), slot: slotNum, pA, pB, band: engine.band };
+        engine.spiritLog.unshift(latestSpirit); slotSpirits.push(latestSpirit); if (engine.spiritLog.length > 6) engine.spiritLog.pop();
       }
     }
     if (!latestSpirit && rng() < 0.32) {
       const pick = core.CORE_START + Math.floor(rng() * (core.CORE_END - core.CORE_START));
       const zSoft = Math.max((pinCounts[pick * 2] - mu) / sigma, (pinCounts[pick * 2 + 1] - mu) / sigma);
       if (zSoft >= 2.15) {
-        latestSpirit = { word: core.VOCAB[pick], z: Number(zSoft.toFixed(2)), slot: slotNum };
-        engine.spiritLog.unshift(latestSpirit); if (engine.spiritLog.length > 6) engine.spiritLog.pop();
+        latestSpirit = { word: core.VOCAB[pick], z: Number(zSoft.toFixed(2)), slot: slotNum, band: engine.band, singlePin: true };
+        engine.spiritLog.unshift(latestSpirit); slotSpirits.push(latestSpirit); if (engine.spiritLog.length > 6) engine.spiritLog.pop();
       }
     }
     engine.latestChord = bestContact; engine.latestRejected = bestRejected;
@@ -578,10 +596,13 @@ function clampNum(v, lo, hi, fallback) {
         const gChar = core.decodeGlyphChar(bestContact.word); if (gChar) engine.decodedChars = (engine.decodedChars + gChar).slice(-64);
       } else {
         if (engine.spiritLog[0] && engine.spiritLog[0].slot === slotNum && engine.spiritLog[0].word === bestContact.word) engine.spiritLog.shift();
-        engine.spiritLog.unshift({ word: bestContact.word, z: bestContact.zChord, slot: slotNum, pA: bestContact.pA, pB: bestContact.pB, ungated: true, slash8: bestContact.slash8, slash16: bestContact.slash16, tier: bestContact.tier });
+        for (let k = slotSpirits.length - 1; k >= 0; k--) if (slotSpirits[k].word === bestContact.word) slotSpirits.splice(k, 1);
+        const ug = { word: bestContact.word, z: bestContact.zChord, slot: slotNum, pA: bestContact.pA, pB: bestContact.pB, band: engine.band, ungated: true, slash8: bestContact.slash8, slash16: bestContact.slash16, tier: bestContact.tier };
+        engine.spiritLog.unshift(ug); slotSpirits.push(ug);
         while (engine.spiritLog.length > 6) engine.spiritLog.pop();
       }
     }
+    if (!opts.silent && engine.band !== "SIM" && slotSpirits.length > 0) { const tsIso = new Date().toISOString(); pushPublicSpiritArchive(slotSpirits.map(sp => Object.assign({ ts: tsIso }, sp))); }
     engine.waterfall.unshift({ slot: slotNum, bins: rowBins, isSweep, chord: bestContact, isTone: isPreambleTone });
     if (engine.waterfall.length > WATERFALL_ROWS) engine.waterfall.pop();
     state = snapshotState();
@@ -596,20 +617,25 @@ function clampNum(v, lo, hi, fallback) {
       syncHeaderControls(state);
     }
   }
-  function switchBand(nextBand) {
+  function switchBand(nextBand, opts = {}) {
     if (!BAND_ORDER.includes(nextBand)) return;
+    const isRedial = Boolean(opts && opts.redial) && engine.band === nextBand;
     if (portHandle) { portHandle.close(); portHandle = null; }
     clearTimeout(redialTimer);
     engine.band = nextBand; engine.txQueue = []; engine.forceSweepNext = false;
-    engine.liveCounts.fill(0); engine.liveTracker.resetSlot(); engine.liveSlotPkts = 0; engine.lastWireSample = "";
-    if (nextBand === "SIM") { engine.bandStatus = "LOCAL CALIBRATION"; state = snapshotState(); triggerSpectrumWave(state, false, true); syncHeaderControls(state); return; }
-    engine.preambleHits = [null, null, null, null, null]; engine.preambleStage = 0; engine.preambleUnlocked = false; engine.contactLog = []; engine.decodedChars = "";
+    engine.liveCounts.fill(0); engine.liveTracker.resetSlot(); engine.liveSlotPkts = 0; if (!isRedial) engine.lastWireSample = "";
+    if (!isRedial) { engine.latestChord = null; engine.latestRejected = null; engine.latestSpectrum = new Array(WATERFALL_COLS).fill(0); }
+    if (nextBand === "SIM") { engine.spiritLog = []; engine.bandStatus = "LOCAL CALIBRATION"; stepSlot({ silent: true }); triggerSpectrumWave(state, false, true); syncHeaderControls(state); return; }
+    if (!isRedial) {
+      engine.spiritLog = loadPublicSpiritBand(nextBand); engine.latestMu = 0; engine.latestSigma = 0.5; engine.latestMu16 = 0; engine.latestSigma16 = 0.5; engine.noiseMu = 0; engine.noiseSigma = 0;
+      engine.preambleHits = [null, null, null, null, null]; engine.preambleStage = 0; engine.preambleUnlocked = false; engine.contactLog = []; engine.decodedChars = "";
+    }
     portHandle = ports.openViewingPort(nextBand, PUB_CFG, {
       onStatus: (txt) => {
         engine.bandStatus = txt; state = snapshotState(); syncHeaderControls(state);
         if (txt.indexOf("CLOSED") === 0 || txt.indexOf("WAIT/OFFLINE") === 0) {
           clearTimeout(redialTimer);
-          redialTimer = setTimeout(() => { if (engine.band === nextBand) switchBand(nextBand); }, 4500);
+          redialTimer = setTimeout(() => { if (engine.band === nextBand && String(engine.bandStatus || "").indexOf("LIVE") !== 0) switchBand(nextBand, { redial: true }); }, 3500);
         }
       },
       onHit: (offsets, sample, weight = 1, _d8 = 0, originBucket8 = -1, _slot = undefined, _d16 = 0, originBucket16 = -1) => {
@@ -702,7 +728,7 @@ function drawPanel(x, y, w, h, borderCol, fillCol) {
 
     drawPanel(18, 12, 1244, 52, P.hdrBorder);
     ctx.fillStyle = P.title; ctx.font = "bold 18px Consolas, monospace";
-    ctx.fillText("MIDNIGHT MANIFESTO // PUBLIC SETI FIREHOSE ANTENNA v0.4.0", 34, 34);
+    ctx.fillText("MIDNIGHT MANIFESTO // PUBLIC SETI FIREHOSE ANTENNA v0.4.1", 34, 34);
     ctx.fillStyle = P.sub; ctx.font = "12px Consolas, monospace";
     ctx.fillText("APERTURE: " + state.bandStatus + " • RX=" + state.liveTotalPkts + " • " + (state.lastWireSample || "512-SYM DUAL-PAGE • 1,024 PINS"), 34, 52);
 
@@ -710,7 +736,7 @@ function drawPanel(x, y, w, h, borderCol, fillCol) {
     const pills = [
       { text: "SLOT #" + state.slot, col: P.pillSlotCol, bg: P.pillSlotBg },
       { text: (state.sensitivityMode === "SLASH8" ? "/8 STD 6.0σ" : "/16 HIGH 4.5σ"), col: state.sensitivityMode === "SLASH8" ? P.pillCtrlCol : P.pillOkCol, bg: state.sensitivityMode === "SLASH8" ? P.pillCtrlBg : P.pillOkBg },
-      { text: "CTRL μ=" + state.latestMu.toFixed(2) + " σ=" + state.latestSigma.toFixed(2), col: P.pillCtrlCol, bg: P.pillCtrlBg },
+      { text: (function() { const m = state.noiseMu !== undefined ? Number(state.noiseMu) : Number(state.latestMu || 0); const s = state.noiseSigma !== undefined ? Number(state.noiseSigma) : Number(state.latestSigma || 0); const fm = m === 0 ? "0.00" : (m < 0.001 ? m.toFixed(4) : (m < 0.1 ? m.toFixed(3) : m.toFixed(2))); const fsig = s === 0 ? "0.00" : (s < 0.1 ? s.toFixed(3) : s.toFixed(2)); return "CTRL μ=" + fm + " σ=" + fsig; })(), col: P.pillCtrlCol, bg: P.pillCtrlBg },
       
       { text: state.preambleUnlocked ? "5-NOTE GATE: LOCKED" : "GATE: " + state.preambleStage + "/5", col: state.preambleUnlocked ? P.pillLockCol : P.pillWaitCol, bg: state.preambleUnlocked ? P.pillOkBg : P.pillWarnBg }
     ];
@@ -869,7 +895,7 @@ function drawPanel(x, y, w, h, borderCol, fillCol) {
 
     ctx.strokeStyle = P.divSpirit; ctx.beginPath(); ctx.moveTo(828, 486); ctx.lineTo(1248, 486); ctx.stroke();
     ctx.fillStyle = P.spiritTitle; ctx.font = "bold 12px Consolas, monospace"; ctx.fillText("SPIRIT BOX STREAM (~2.2σ AMBIENT DRIFT)", 828, 505);
-    ctx.fillStyle = P.spiritSub; ctx.font = "10px Consolas, monospace"; const spSub = "POISSON NOISE TAIL"; ctx.fillText(spSub, 1248 - ctx.measureText(spSub).width, 505);
+    ctx.fillStyle = P.spiritSub; ctx.font = "10px Consolas, monospace"; const spSub = (state.spiritArchiveCount > 0) ? ("ARCHIVED: " + state.spiritArchiveCount + " • NOISE TAIL") : "POISSON NOISE TAIL"; ctx.fillText(spSub, 1248 - ctx.measureText(spSub).width, 505);
     for (let i = 0; i < Math.min(5, state.spiritLog.length); i++) {
       const sp = state.spiritLog[i], sy = 515 + i * 24;
       ctx.fillStyle = P.spiritRowBg; ctx.fillRect(828, sy, 420, 20);
